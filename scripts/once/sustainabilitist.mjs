@@ -18,7 +18,11 @@ const root = path.resolve(import.meta.dirname, '../..');
 const planJson = path.join(root, 'data/sustainabilitist-plan.json');
 const planMd = path.join(root, 'SUSTAINABILITIST-PLAN.md');
 const matchedJson = path.join(root, 'data/sustainabilitist-matched.json');
-const TUMBLR = 'https://api.tumblr.com/v2/blog/sustainabilitist.tumblr.com/posts?api_key=OmMwFOoJB741CZxXe57kU8moYu0iMzKMtlDKZdE3djCKqJVWgY';
+// The Tumblr API key lives in .env (TUMBLR_API_KEY=...), never in this file.
+const tumblrKey = process.env.TUMBLR_API_KEY
+	?? fs.readFileSync(path.join(root, '.env'), 'utf8').match(/^\s*TUMBLR_API_KEY\s*=\s*"?([^"\n]+)"?/m)?.[1].trim();
+if (!tumblrKey) throw new Error('TUMBLR_API_KEY is not set (put it in .env)');
+const TUMBLR = `https://api.tumblr.com/v2/blog/sustainabilitist.tumblr.com/posts?api_key=${tumblrKey}`;
 
 const decode = (s) => s
 	.replace(/<[^>]+>/g, '')
