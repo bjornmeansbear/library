@@ -8,6 +8,8 @@
 //
 //   node scripts/once/tumblr-library.mjs ookb <posts-raw.json>           make the plan → OOKB-PLAN.md
 //   node scripts/once/tumblr-library.mjs ookb <posts-raw.json> --apply   add the books the plan says to add
+//   node scripts/once/tumblr-library.mjs ookb <posts-raw.json> --tag-matched
+//                      give the blog's tag to the books that were already in Notion
 //
 // <posts-raw.json> is the saved export: a JSON list of posts, exactly as
 // Tumblr's API returned them. The backups live outside this repo.
@@ -66,6 +68,7 @@ const splitAuthors = (s) => s.split(/\s*(?:;|&| and )\s*/).filter(Boolean)
 const NOT_BOOKS = { 'Discreet Music': 'Music', 'Ambient 1/Music For Airports': 'Music', 'Thank You for Smoking': 'Film', 'Gerhard Richter Painting': 'Film' };
 
 if (process.argv.includes('--apply')) await applyPlan();
+else if (process.argv.includes('--tag-matched')) await tagMatched();
 else await makePlan();
 
 async function tumblrBooks() {
@@ -207,4 +210,24 @@ async function applyPlan() {
 		console.log(`+ ${r.title} (${r.where})`);
 	}
 	console.log(`\nAdded ${n} books. Run \`npm run sync\` and push, or wait for the nightly sync.`);
+}
+
+// The books the plan found already in Notion get the blog's tag too, so the
+// tag shows everything the old blog listed. Their other tags are kept.
+async function tagMatched() {
+	const matched = JSON.parse(fs.readFileSync(matchedJson, 'utf8'));
+	const tag = (await queryAll(DS.tags)).find((p) => titleOf(p) === blog.tag);
+	if (!tag) throw new Error(`No "${blog.tag}" tag in Notion`);
+	let added = 0;
+	for (const { id, title } of matched) {
+		const page = await api('GET', `pages/${id}`);
+		const rel = page.properties['🏷️ Tags'];
+		if (rel.has_more) { console.log(`! ${title}: over 25 tags, left alone`); continue; }
+		const ids = rel.relation.map((r) => r.id.replace(/-/g, ''));
+		if (ids.includes(tag.id.replace(/-/g, ''))) continue;
+		await api('PATCH', `pages/${id}`, { properties: { '🏷️ Tags': { relation: [...rel.relation, { id: tag.id }] } } });
+		added++;
+		console.log(`+ ${title}`);
+	}
+	console.log(`\nTagged ${added} of ${matched.length} (the rest had it already). Run \`npm run sync\` and push.`);
 }
