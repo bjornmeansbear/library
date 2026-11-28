@@ -38,8 +38,13 @@ data/isbn-fixes.json
 # The fill plan (rebuilt by npm run fill)
 FILL-PLAN.md
 data/fill-plan.json
+# Tumblr import plans (rebuilt by scripts/once/tumblr-library.mjs)
 SUSTAINABILITIST-PLAN.md
 data/sustainabilitist-plan.json
+data/sustainabilitist-matched.json
+OOKB-PLAN.md
+data/ookb-plan.json
+data/ookb-matched.json
 TAG-PLAN.md
 data/tag-plan.json
 TITLE-TYPOS.md

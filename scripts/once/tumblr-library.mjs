@@ -1,28 +1,41 @@
-// Bring the 95 books from the old thesustainabilitist.com/library (a Tumblr)
-// into Notion.
+// Bring the books from one of the two old Tumblr book blogs into Notion.
+// Both blogs were saved before they were deleted (November 2026), so this
+// reads a saved export, never Tumblr itself, and needs no Tumblr key:
 //
-//   node scripts/once/sustainabilitist.mjs            make the plan → SUSTAINABILITIST-PLAN.md
-//   node scripts/once/sustainabilitist.mjs --apply    add the books the plan says to add
+//   sustainabilitist   sustainabilitist.tumblr.com, "The Sustainabilitist Library"
+//                      (it fed thesustainabilitist.com/library)
+//   ookb               ookblibrary.tumblr.com, "A Design Library"
+//
+//   node scripts/once/tumblr-library.mjs ookb <posts-raw.json>           make the plan → OOKB-PLAN.md
+//   node scripts/once/tumblr-library.mjs ookb <posts-raw.json> --apply   add the books the plan says to add
+//
+// <posts-raw.json> is the saved export: a JSON list of posts, exactly as
+// Tumblr's API returned them. The backups live outside this repo.
 //
 // The plan matches every Tumblr book against Notion (by ISBN, then by title).
 // Books already there are left alone. The rest are listed with Open Library's
 // details and a Where, "Not mine (recommended)" unless you change it in
-// data/sustainabilitist-plan.json to "Personal Library (KB office)",
-// "MISSING!" (owned, lost), any other Where option, or "skip".
+// the plan's JSON to "Personal Library (KB office)", "MISSING!" (owned, lost),
+// any other Where option, or "skip". Added books get the blog's tag.
 import fs from 'node:fs';
 import path from 'node:path';
 import { DS, api, queryAll, text, titleOf, rich, nameIndex, findOrCreate, nameKey } from '../lib/notion.mjs';
 import { edition, isbn13 } from '../lib/openlibrary.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const planJson = path.join(root, 'data/sustainabilitist-plan.json');
-const planMd = path.join(root, 'SUSTAINABILITIST-PLAN.md');
-const matchedJson = path.join(root, 'data/sustainabilitist-matched.json');
-// The Tumblr API key lives in .env (TUMBLR_API_KEY=...), never in this file.
-const tumblrKey = process.env.TUMBLR_API_KEY
-	?? fs.readFileSync(path.join(root, '.env'), 'utf8').match(/^\s*TUMBLR_API_KEY\s*=\s*"?([^"\n]+)"?/m)?.[1].trim();
-if (!tumblrKey) throw new Error('TUMBLR_API_KEY is not set (put it in .env)');
-const TUMBLR = `https://api.tumblr.com/v2/blog/sustainabilitist.tumblr.com/posts?api_key=${tumblrKey}`;
+const BLOGS = {
+	sustainabilitist: { label: 'Sustainabilitist', tag: 'Sustainabilitist' },
+	ookb: { label: 'OOKB', tag: 'OOKB' }
+};
+const [name, postsFile] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const blog = BLOGS[name];
+if (!blog || !postsFile) {
+	console.error(`Usage: node scripts/once/tumblr-library.mjs <${Object.keys(BLOGS).join('|')}> <posts-raw.json> [--apply]`);
+	process.exit(1);
+}
+const planJson = path.join(root, `data/${name}-plan.json`);
+const planMd = path.join(root, `${blog.label.toUpperCase()}-PLAN.md`);
+const matchedJson = path.join(root, `data/${name}-matched.json`);
 
 const decode = (s) => s
 	.replace(/<[^>]+>/g, '')
@@ -50,23 +63,19 @@ function splitTitle(t) {
 const splitAuthors = (s) => s.split(/\s*(?:;|&| and )\s*/).filter(Boolean)
 	.map((a) => a.replace(/^([^,]+),\s*([^,]+)$/, '$2 $1').trim());
 // Albums and films the Tumblr also listed.
-const NOT_BOOKS = { 'Discreet Music': 'Music', 'Ambient 1/Music For Airports': 'Music', 'Thank You for Smoking': 'Film' };
+const NOT_BOOKS = { 'Discreet Music': 'Music', 'Ambient 1/Music For Airports': 'Music', 'Thank You for Smoking': 'Film', 'Gerhard Richter Painting': 'Film' };
 
 if (process.argv.includes('--apply')) await applyPlan();
 else await makePlan();
 
 async function tumblrBooks() {
 	const out = [];
-	for (let offset = 0; ; offset += 20) {
-		const r = (await (await fetch(`${TUMBLR}&offset=${offset}`)).json()).response;
-		for (const p of r.posts) {
-			const cap = p.caption ?? p.body ?? '';
-			const title = decode(cap.match(/<h1>(.*?)<\/h1>/s)?.[1] ?? p.summary ?? '');
-			const author = decode(cap.match(/<h2>(.*?)<\/h2>/s)?.[1] ?? '');
-			const asin = (p.link_url ?? '').match(/\/(?:ASIN|dp|product)\/([0-9X]{10})/i)?.[1];
-			if (title) out.push({ title, author, isbn: asin ? isbn13(asin) : null, post: p.post_url });
-		}
-		if (offset + 20 >= r.total_posts) break;
+	for (const p of JSON.parse(fs.readFileSync(postsFile, 'utf8'))) {
+		const cap = p.caption ?? p.body ?? '';
+		const title = decode(cap.match(/<h1>(.*?)<\/h1>/s)?.[1] ?? p.summary ?? '');
+		const author = decode(cap.match(/<h2>(.*?)<\/h2>/s)?.[1] ?? '');
+		const asin = (p.link_url ?? '').match(/\/(?:ASIN|dp|product)\/([0-9X]{10})/i)?.[1];
+		if (title) out.push({ title, author, isbn: asin ? isbn13(asin) : null, post: p.post_url });
 	}
 	return out;
 }
@@ -103,7 +112,8 @@ async function makePlan() {
 		if (twin) { have.push({ ...t, notion: titleOf(twin), url: twin.url }); continue; }
 
 		const ol = t.isbn ? await edition(t.isbn) : null;
-		const authorNames = (ol?.authors?.length ? ol.authors : [t.author]).flatMap(splitAuthors);
+		// Open Library sometimes lists one author twice; keep the first of each.
+		const authorNames = [...new Set((ol?.authors?.length ? ol.authors : [t.author]).flatMap(splitAuthors))];
 		const authors = [];
 		for (const a of authorNames) authors.push(await person(a));
 		const pubName = ol?.publishers?.[0];
@@ -129,10 +139,10 @@ async function makePlan() {
 	}
 
 	fs.writeFileSync(planJson, JSON.stringify(add, null, '\t') + '\n');
-	// The books already in Notion, for tagging them Sustainabilitist.
+	// The books already in Notion, for tagging them with the blog's tag.
 	fs.writeFileSync(matchedJson, JSON.stringify(have.map((h) => ({ id: h.url.slice(-32), title: h.notion })), null, '\t') + '\n');
 	const line = (r) => `| ${r.n} | ${r.where === 'skip' ? '~~' : ''}**${r.title}**${r.where === 'skip' ? '~~' : ''}${r.subtitle ? `: ${r.subtitle}` : ''}<br>${r.authors.map((a) => a.name + (a.new ? ' (new)' : '')).join(', ') || '—'} · ${r.publisher ? r.publisher.name + (r.publisher.new ? ' (new)' : '') : '**no publisher**'}${r.year ? ` · ${r.year}` : ''}${r.note ? `<br>*${r.note}*` : ''} | ${r.openLibrary ? `[OL](${r.openLibrary})` : 'not on OL'} |`;
-	fs.writeFileSync(planMd, `# Sustainabilitist books: import plan
+	fs.writeFileSync(planMd, `# ${blog.label} books: import plan
 
 Generated ${new Date().toISOString().slice(0, 10)}. Nothing has been written to Notion yet.
 
@@ -148,7 +158,7 @@ Every book below will be added as **Not mine (recommended)** unless you say othe
 - **lost**: you had it, it's gone → MISSING!
 - **skip**: don't add it at all
 
-Then: "apply the Sustainabilitist plan".
+Then: "apply the ${blog.label} plan".
 
 ${add.filter((r) => !r.publisher).length ? `${add.filter((r) => !r.publisher).length} have no publisher on Open Library (marked **no publisher**); they'll be added without one and show up in 🔎 Needs info.\n\n` : ''}## To add (${add.length})
 
@@ -160,7 +170,7 @@ ${add.map(line).join('\n')}
 
 ${have.map((h) => `- ${h.title} → [${h.notion}](${h.url})`).join('\n')}
 `);
-	console.log(`${posts.length} posts, ${seen.size} books: ${have.length} already in Notion, ${add.length} to add → SUSTAINABILITIST-PLAN.md`);
+	console.log(`${posts.length} posts, ${seen.size} books: ${have.length} already in Notion, ${add.length} to add → ${path.basename(planMd)}`);
 }
 
 async function applyPlan() {
@@ -169,8 +179,8 @@ async function applyPlan() {
 	const titles = new Set(books.map((p) => key(titleOf(p))));
 	const people = await nameIndex('people');
 	const publishers = await nameIndex('publishers');
-	// Every book from the old library gets your existing Sustainabilitist tag.
-	const tag = (await queryAll(DS.tags)).find((p) => titleOf(p) === 'Sustainabilitist');
+	// Every book from the old blog gets its tag (Sustainabilitist or OOKB).
+	const tag = (await queryAll(DS.tags)).find((p) => titleOf(p) === blog.tag);
 	let n = 0;
 	for (const r of plan) {
 		if (r.where === 'skip') continue;
