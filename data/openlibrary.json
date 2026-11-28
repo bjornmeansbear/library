@@ -1482,5 +1482,77 @@
 	"9781888869026": {
 		"pages": 159,
 		"dimensions": null
+	},
+	"9780470168738": {
+		"pages": 624,
+		"dimensions": null
+	},
+	"9780470648216": {
+		"pages": null,
+		"dimensions": null
+	},
+	"9780982597712": {
+		"pages": 194,
+		"dimensions": null
+	},
+	"9780262540292": {
+		"pages": 194,
+		"dimensions": null
+	},
+	"9781589482616": {
+		"pages": 456,
+		"dimensions": null
+	},
+	"9781580930420": {
+		"pages": 494,
+		"dimensions": null
+	},
+	"9780520242265": {
+		"pages": 352,
+		"dimensions": "8.7 x 5.9 x 1 inches"
+	},
+	"9780891011217": {
+		"pages": 440,
+		"dimensions": null
+	},
+	"9780262527200": {
+		"pages": 472,
+		"dimensions": null
+	},
+	"9780816632589": {
+		"pages": 188,
+		"dimensions": null
+	},
+	"9780262526708": {
+		"pages": 296,
+		"dimensions": null
+	},
+	"9783960982548": {
+		"pages": 200,
+		"dimensions": null
+	},
+	"9783721209129": {
+		"pages": 444,
+		"dimensions": null
+	},
+	"9781579123680": {
+		"pages": 488,
+		"dimensions": "13.7 x 10.5 x 1.3 inches"
+	},
+	"9781579128371": {
+		"pages": 496,
+		"dimensions": null
+	},
+	"9780792269090": {
+		"pages": 192,
+		"dimensions": "11.8 x 10.2 x 0.8 inches"
+	},
+	"9780375756467": {
+		"pages": 256,
+		"dimensions": null
+	},
+	"9780375505072": {
+		"pages": 262,
+		"dimensions": null
 	}
 }

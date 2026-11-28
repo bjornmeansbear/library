@@ -1,5 +1,5 @@
 {
-	"generated": "2026-11-27",
+	"generated": "2026-11-28",
 	"shelves": [
 		{
 			"id": "14a55aa28d71817cb7ebc05d94efa1d3",
@@ -196,7 +196,12 @@
 				"high-fidelity",
 				"fever-pitch",
 				"fargo-rock-city",
-				"chuck-klosterman-iv"
+				"chuck-klosterman-iv",
+				"american-music",
+				"women",
+				"last-stand",
+				"garden-wisdom-knowhow-everything-you-need-to-know-to-plant-g",
+				"country-wisdom-and-know-how"
 			]
 		},
 		{
@@ -319,6 +324,11 @@
 		{
 			"name": "Publication Design",
 			"count": 17,
+			"intro": null
+		},
+		{
+			"name": "OOKB",
+			"count": 16,
 			"intro": null
 		},
 		{
@@ -1202,6 +1212,40 @@
 			"shelf": "GT1S1",
 			"position": 34,
 			"face": "crimson-pro"
+		},
+		{
+			"id": "42655aa28d7181099c09f235595a9065",
+			"slug": "american-music",
+			"title": "American music",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Annie Leibovitz"
+			],
+			"publishers": [
+				"Random House"
+			],
+			"tags": [],
+			"year": "2003",
+			"isbn10": "0375505075",
+			"isbn13": "9780375505072",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 262,
+			"height": 12.2,
+			"thickness": 0.81,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "blue-3",
+			"shelf": "LR001",
+			"position": 14,
+			"face": "space-mono"
 		},
 		{
 			"id": "14a55aa28d718141a213d57ae9db80e8",
@@ -2529,6 +2573,43 @@
 			"shelf": "GT1S2",
 			"position": 30,
 			"face": "newsreader"
+		},
+		{
+			"id": "42655aa28d718166805bcc23d5530de6",
+			"slug": "beyond-the-new-on-the-agency-of-things",
+			"title": "Beyond the New on the Agency of Things",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Louise Schouwenberg",
+				"Angelika Nollert"
+			],
+			"publishers": [
+				"Verlag der Buchhandlung Walther Konig"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2018",
+			"isbn10": "3960982542",
+			"isbn13": "9783960982548",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "MICA Decker",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 200,
+			"height": 8.62,
+			"thickness": 0.65,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "pink-2",
+			"shelf": null,
+			"position": null,
+			"face": "league-gothic"
 		},
 		{
 			"id": "14a55aa28d71811abc97e6389f4dbeab",
@@ -3875,6 +3956,40 @@
 			"face": "crimson-pro"
 		},
 		{
+			"id": "42655aa28d7181ba9a79c278f7c46ce7",
+			"slug": "country-wisdom-and-know-how",
+			"title": "Country Wisdom & Know-How",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"The Editors of Storey Publishing’s Country Wisdom Boards"
+			],
+			"publishers": [
+				"Black Dog & Leventhal Publishers"
+			],
+			"tags": [],
+			"year": "2004",
+			"isbn10": "1579123686",
+			"isbn13": "9781579123680",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 488,
+			"height": 13.7,
+			"thickness": 1.3,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "goldenrod-1",
+			"shelf": "LR001",
+			"position": 18,
+			"face": "league-gothic"
+		},
+		{
 			"id": "42555aa28d7181779cf2e9bd1478b703",
 			"slug": "the-courage-to-be-disliked",
 			"title": "The Courage To Be Disliked",
@@ -4051,6 +4166,40 @@
 			"shelf": null,
 			"position": null,
 			"face": "plex-mono"
+		},
+		{
+			"id": "42655aa28d7181aaacb4dd49a940c2bc",
+			"slug": "cult-ure",
+			"title": "CULT-URE",
+			"format": "book",
+			"subtitle": "Ideas can be dangerous",
+			"authors": [
+				"Rian Hughes"
+			],
+			"publishers": [],
+			"tags": [
+				"OOKB"
+			],
+			"year": null,
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Personal Library (KB office)",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 9.09,
+			"thickness": 0.63,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "purple-3",
+			"shelf": null,
+			"position": null,
+			"face": "newsreader"
 		},
 		{
 			"id": "14a55aa28d71812e8054f87e3746ae40",
@@ -4975,6 +5124,43 @@
 			"face": "league-gothic"
 		},
 		{
+			"id": "42655aa28d7181a1a194c24aa5dbfc1e",
+			"slug": "the-design-way",
+			"title": "The Design Way",
+			"format": "book",
+			"subtitle": "Intentional Change in an Unpredictable World",
+			"authors": [
+				"Harold G. Nelson",
+				"Erik Stolterman"
+			],
+			"publishers": [
+				"The MIT Press"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2014",
+			"isbn10": "0262526700",
+			"isbn13": "9780262526708",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "MICA Decker",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 296,
+			"height": 9.72,
+			"thickness": 0.89,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "cornflower-1",
+			"shelf": null,
+			"position": null,
+			"face": "bricolage"
+		},
+		{
 			"id": "15e55aa28d7180c4b8d1d2d535c5d81a",
 			"slug": "design-with-nature",
 			"title": "Design With Nature",
@@ -5004,7 +5190,7 @@
 			"tint": "brown-1",
 			"shelf": "GT1S3",
 			"position": 32,
-			"face": "bricolage"
+			"face": "gentium"
 		},
 		{
 			"id": "14a55aa28d71814e96c4ee5c0f408ff7",
@@ -6919,6 +7105,43 @@
 			"face": "libre-franklin"
 		},
 		{
+			"id": "42655aa28d7181b796b0ef5cc9adcf39",
+			"slug": "experimental-design",
+			"title": "Experimental Design",
+			"format": "book",
+			"subtitle": "Visual Methods and Systematic Play",
+			"authors": [
+				"Armin Lindauer",
+				"Betina Müller"
+			],
+			"publishers": [
+				"Niggli"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2015",
+			"isbn10": "3721209125",
+			"isbn13": "9783721209129",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "MICA Decker",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 444,
+			"height": 9.21,
+			"thickness": 1.26,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "pink-3",
+			"shelf": null,
+			"position": null,
+			"face": "gentium"
+		},
+		{
 			"id": "14a55aa28d71819bb2ece560e7831c0d",
 			"slug": "the-experimenters-chance-and-design-at-black-mountain-colleg",
 			"title": "The Experimenters: Chance and Design at Black Mountain College",
@@ -6952,7 +7175,7 @@
 			"tint": "gray-2",
 			"shelf": null,
 			"position": null,
-			"face": "plex-mono"
+			"face": "libre-franklin"
 		},
 		{
 			"id": "42555aa28d718164abc9de1cef5eeb45",
@@ -7819,6 +8042,40 @@
 			"face": "basteleur"
 		},
 		{
+			"id": "42655aa28d71815d8578d7d67293d3a8",
+			"slug": "garden-wisdom-knowhow-everything-you-need-to-know-to-plant-g",
+			"title": "Garden Wisdom Knowhow Everything You Need To Know To Plant Grow And Harvest",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Judy Pray"
+			],
+			"publishers": [
+				"Black Dog & Leventhal Publishers"
+			],
+			"tags": [],
+			"year": "2010",
+			"isbn10": "1579128378",
+			"isbn13": "9781579128371",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 496,
+			"height": 8.95,
+			"thickness": 1.39,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "goldenrod-2",
+			"shelf": "LR001",
+			"position": 17,
+			"face": "league-gothic"
+		},
+		{
 			"id": "14a55aa28d71810e95d4d062b4bb8da7",
 			"slug": "geometry-of-design",
 			"title": "Geometry of Design",
@@ -7853,7 +8110,41 @@
 			"tint": "pink-2",
 			"shelf": null,
 			"position": null,
-			"face": "league-gothic"
+			"face": "basteleur"
+		},
+		{
+			"id": "42655aa28d7181beb9afc26e4d3b8905",
+			"slug": "gerhard-richter-painting",
+			"title": "Gerhard Richter Painting",
+			"format": "film",
+			"subtitle": null,
+			"authors": [
+				"Corinna Belz"
+			],
+			"publishers": [],
+			"tags": [
+				"OOKB"
+			],
+			"year": null,
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Personal Library (KB office)",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 7.5,
+			"thickness": 0.55,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "red-3",
+			"shelf": null,
+			"position": null,
+			"face": "libre-franklin"
 		},
 		{
 			"id": "14a55aa28d7181dc85e6d486af2110cf",
@@ -8623,6 +8914,40 @@
 			"face": "gentium"
 		},
 		{
+			"id": "42655aa28d7181d5bf9fe8ba25fb4f3e",
+			"slug": "the-haystack-reader",
+			"title": "The Haystack Reader",
+			"format": "book",
+			"subtitle": "Collected Essays on Craft, 1991–2009",
+			"authors": [],
+			"publishers": [
+				"University of Maine Press/Haystack Mountain School of Crafts"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2010",
+			"isbn10": "0891011218",
+			"isbn13": "9780891011217",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "MICA Decker",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 440,
+			"height": 8.17,
+			"thickness": 1.25,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "pink-1",
+			"shelf": null,
+			"position": null,
+			"face": "league-gothic"
+		},
+		{
 			"id": "42555aa28d7181bda23dd017551d4e1d",
 			"slug": "height-of-fashion",
 			"title": "Height of fashion",
@@ -8654,7 +8979,7 @@
 			"tint": "blue-3",
 			"shelf": "LR003",
 			"position": 18,
-			"face": "league-gothic"
+			"face": "basteleur"
 		},
 		{
 			"id": "42455aa28d7181abb83fe4b8303a92a6",
@@ -10665,6 +10990,40 @@
 			"face": "bricolage"
 		},
 		{
+			"id": "42655aa28d71816fbd47fd42e9ea5d44",
+			"slug": "last-stand",
+			"title": "Last Stand",
+			"format": "book",
+			"subtitle": "America’s Virgin Lands",
+			"authors": [
+				"Barbara Kingsolver"
+			],
+			"publishers": [
+				"National Geographic"
+			],
+			"tags": [],
+			"year": "2002",
+			"isbn10": "0792269098",
+			"isbn13": "9780792269090",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 192,
+			"height": 11.81,
+			"thickness": 0.79,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "red-3",
+			"shelf": "LR001",
+			"position": 16,
+			"face": "basteleur"
+		},
+		{
 			"id": "14a55aa28d718188bf2dfdca044b7192",
 			"slug": "the-laws-of-simplicity",
 			"title": "The Laws of Simplicity",
@@ -10697,10 +11056,10 @@
 			"tall": "recorded",
 			"thick": "recorded",
 			"sized": "open-library",
-			"tint": "gray-2",
+			"tint": "cornflower-2",
 			"shelf": null,
 			"position": null,
-			"face": "gentium"
+			"face": "bricolage"
 		},
 		{
 			"id": "14a55aa28d718176a1dced90e2e53d8d",
@@ -10734,7 +11093,7 @@
 			"tall": "guessed",
 			"thick": "guessed",
 			"sized": "guessed",
-			"tint": "cornflower-3",
+			"tint": "gray-3",
 			"shelf": null,
 			"position": null,
 			"face": "fraunces"
@@ -10775,7 +11134,7 @@
 			"tall": "recorded",
 			"thick": "pages",
 			"sized": "library-of-congress",
-			"tint": "gray-3",
+			"tint": "cornflower-3",
 			"shelf": null,
 			"position": null,
 			"face": "bricolage"
@@ -11311,6 +11670,42 @@
 			"shelf": null,
 			"position": null,
 			"face": "space-mono"
+		},
+		{
+			"id": "42655aa28d7181e7a4eec7c3a0c9c605",
+			"slug": "meggs-history-of-graphic-design",
+			"title": "Meggs’ History of Graphic Design",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Philip B. Meggs"
+			],
+			"publishers": [
+				"John Wiley & Sons"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2012",
+			"isbn10": "0470168730",
+			"isbn13": "9780470168738",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Personal Library (KB office)",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 624,
+			"height": 9.5,
+			"thickness": 1.71,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "orange-1",
+			"shelf": null,
+			"position": null,
+			"face": "crimson-pro"
 		},
 		{
 			"id": "14a55aa28d71814b9bfbfc0cba33700d",
@@ -12800,6 +13195,42 @@
 			"face": "work-sans"
 		},
 		{
+			"id": "42655aa28d7181c08a57f161aa056d66",
+			"slug": "pentagram-book-five",
+			"title": "Pentagram Book Five",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Pentagram"
+			],
+			"publishers": [
+				"Monacelli Pr"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "1999",
+			"isbn10": "1580930425",
+			"isbn13": "9781580930420",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Personal Library (KB office)",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 494,
+			"height": 8.15,
+			"thickness": 1.39,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "cornflower-2",
+			"shelf": null,
+			"position": null,
+			"face": "gentium"
+		},
+		{
 			"id": "14a55aa28d71819f86c8cab09550a873",
 			"slug": "people-penguins-and-plastic-trees-basic-issues-in-environmen",
 			"title": "People, Penguins, And Plastic Trees: Basic issues in Environmental Ethics",
@@ -13363,6 +13794,42 @@
 			"face": "young-serif"
 		},
 		{
+			"id": "42655aa28d718100a297e220dbd82a57",
+			"slug": "primer-of-visual-literacy",
+			"title": "Primer of Visual Literacy",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Donis A. Dondis"
+			],
+			"publishers": [
+				"The MIT Press"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "1974",
+			"isbn10": "0262540290",
+			"isbn13": "9780262540292",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "MISSING!",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 194,
+			"height": 9.29,
+			"thickness": 0.64,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "cornflower-2",
+			"shelf": null,
+			"position": null,
+			"face": "bricolage"
+		},
+		{
 			"id": "14a55aa28d718111bab9f925d9a5fc3d",
 			"slug": "principles-of-architectural-history-the-four-phases-of-archi",
 			"title": "Principles of Architectural History: The Four Phases of Architectural Style, 1420-1900",
@@ -13393,10 +13860,10 @@
 			"tall": "guessed",
 			"thick": "guessed",
 			"sized": "guessed",
-			"tint": "cornflower-2",
+			"tint": "gray-2",
 			"shelf": null,
 			"position": null,
-			"face": "bricolage"
+			"face": "gentium"
 		},
 		{
 			"id": "18955aa28d718015baa8d8b15874b43b",
@@ -13433,7 +13900,7 @@
 			"tint": "red-3",
 			"shelf": null,
 			"position": null,
-			"face": "gentium"
+			"face": "bricolage"
 		},
 		{
 			"id": "14a55aa28d7181f5ada5c60b95f5a576",
@@ -13540,6 +14007,42 @@
 			"shelf": null,
 			"position": null,
 			"face": "space-mono"
+		},
+		{
+			"id": "42655aa28d7181b5b534cff6f0897770",
+			"slug": "proust-and-signs",
+			"title": "Proust and Signs",
+			"format": "book",
+			"subtitle": "The Complete Text",
+			"authors": [
+				"Gilles Deleuze"
+			],
+			"publishers": [
+				"University of Minnesota Press"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2000",
+			"isbn10": "0816632588",
+			"isbn13": "9780816632589",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "MICA Decker",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 188,
+			"height": 7.6,
+			"thickness": 0.62,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "gray-1",
+			"shelf": null,
+			"position": null,
+			"face": "bricolage"
 		},
 		{
 			"id": "14a55aa28d7181668289cb5cdb85f740",
@@ -14091,6 +14594,42 @@
 			"face": "young-serif"
 		},
 		{
+			"id": "42655aa28d7181c5bad8c818db220b46",
+			"slug": "semiology-of-graphics",
+			"title": "Semiology of Graphics",
+			"format": "book",
+			"subtitle": "Diagrams, Networks, Maps",
+			"authors": [
+				"Jacques Bertin"
+			],
+			"publishers": [
+				"ESRI Press"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2010",
+			"isbn10": "1589482611",
+			"isbn13": "9781589482616",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Personal Library (KB office)",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 456,
+			"height": 8.73,
+			"thickness": 1.29,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "purple-2",
+			"shelf": null,
+			"position": null,
+			"face": "libre-franklin"
+		},
+		{
 			"id": "14a55aa28d718167bd75cd62283b75ea",
 			"slug": "the-senior-library-2004-advertising-graphic-design-3d-design",
 			"title": "The Senior Library 2004: Advertising, Graphic Design, 3D Design & Motion Graphics from the School of Visual Arts, New York City",
@@ -14126,7 +14665,7 @@
 			"tint": "goldenrod-3",
 			"shelf": null,
 			"position": null,
-			"face": "work-sans"
+			"face": "young-serif"
 		},
 		{
 			"id": "14a55aa28d7181e18ca1c283eb2ce6a0",
@@ -15895,6 +16434,42 @@
 			"face": "space-mono"
 		},
 		{
+			"id": "42655aa28d7181908c1ee48aea9a594a",
+			"slug": "thinking-things-through",
+			"title": "Thinking Things Through",
+			"format": "book",
+			"subtitle": "An Introduction to Philosophical Issues and Achievements",
+			"authors": [
+				"Clark N. Glymour"
+			],
+			"publishers": [
+				"The MIT Press"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2015",
+			"isbn10": "0262527200",
+			"isbn13": "9780262527200",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "MICA Decker",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 472,
+			"height": 8.81,
+			"thickness": 1.33,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "cornflower-1",
+			"shelf": null,
+			"position": null,
+			"face": "bricolage"
+		},
+		{
 			"id": "14a55aa28d71817fa0d1da15f492f669",
 			"slug": "thinking-through-craft",
 			"title": "Thinking Through Craft",
@@ -16587,6 +17162,42 @@
 			"face": "league-gothic"
 		},
 		{
+			"id": "42655aa28d71813d8750daaf31dcfe81",
+			"slug": "typographic-design",
+			"title": "Typographic Design",
+			"format": "book",
+			"subtitle": "Form and Communication",
+			"authors": [
+				"Rob Carter"
+			],
+			"publishers": [
+				"John Wiley & Sons"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2011",
+			"isbn10": "047064821X",
+			"isbn13": "9780470648216",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Not mine (recommended)",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 9.84,
+			"thickness": 0.97,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "orange-1",
+			"shelf": null,
+			"position": null,
+			"face": "crimson-pro"
+		},
+		{
 			"id": "14a55aa28d7181acaf2ec84a12050684",
 			"slug": "typographic-systems",
 			"title": "Typographic Systems",
@@ -16619,10 +17230,10 @@
 			"tall": "recorded",
 			"thick": "recorded",
 			"sized": "open-library",
-			"tint": "orange-1",
+			"tint": "pink-1",
 			"shelf": null,
 			"position": null,
-			"face": "basteleur"
+			"face": "league-gothic"
 		},
 		{
 			"id": "14a55aa28d718127a696c3b898873237",
@@ -17173,6 +17784,42 @@
 			"face": "league-gothic"
 		},
 		{
+			"id": "42655aa28d7181009f57d503707e91c9",
+			"slug": "visual-thinking",
+			"title": "Visual Thinking",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Rudolf Arnheim"
+			],
+			"publishers": [
+				"University of California Press"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2004",
+			"isbn10": "0520242262",
+			"isbn13": "9780520242265",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Personal Library (KB office)",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 352,
+			"height": 8.7,
+			"thickness": 1,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "orange-2",
+			"shelf": null,
+			"position": null,
+			"face": "space-mono"
+		},
+		{
 			"id": "14a55aa28d718165ac60f63c8c20f12e",
 			"slug": "wabi-sabi-for-artists-designers-poets-and-philosophers",
 			"title": "Wabi Sabi: For artists, designers, poets, & philosophers",
@@ -17555,6 +18202,44 @@
 			"face": "young-serif"
 		},
 		{
+			"id": "42655aa28d7181d59b12d8ce75320d6d",
+			"slug": "what-was-the-hipster",
+			"title": "What Was The Hipster?",
+			"format": "book",
+			"subtitle": "A Sociological Investigation",
+			"authors": [
+				"Mark Greif",
+				"Kathleen Ross",
+				"Dayna Tortorici"
+			],
+			"publishers": [
+				"n+1 Foundation"
+			],
+			"tags": [
+				"OOKB"
+			],
+			"year": "2010",
+			"isbn10": "0982597711",
+			"isbn13": "9780982597712",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Personal Library (KB office)",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 194,
+			"height": 8.9,
+			"thickness": 0.64,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "orange-1",
+			"shelf": null,
+			"position": null,
+			"face": "work-sans"
+		},
+		{
 			"id": "14a55aa28d7181158281c7badcb54094",
 			"slug": "what-we-see-when-we-read",
 			"title": "What We See When We Read",
@@ -17833,6 +18518,41 @@
 			"shelf": null,
 			"position": null,
 			"face": "bricolage"
+		},
+		{
+			"id": "42655aa28d718113ae5cf69d1026636b",
+			"slug": "women",
+			"title": "Women",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Annie Leibovitz",
+				"Susan Sontag"
+			],
+			"publishers": [
+				"Random House"
+			],
+			"tags": [],
+			"year": "2000",
+			"isbn10": "0375756469",
+			"isbn13": "9780375756467",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 256,
+			"height": 9.25,
+			"thickness": 0.79,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "blue-2",
+			"shelf": "LR001",
+			"position": 15,
+			"face": "crimson-pro"
 		},
 		{
 			"id": "42455aa28d71817a8612d2b479d6c34e",
@@ -18367,6 +19087,40 @@
 			"shelf": null,
 			"position": null,
 			"face": "libre-franklin"
+		},
+		{
+			"id": "42655aa28d7181a39739c489e0add0e9",
+			"slug": "zen-and-the-art-of-motorcycle-maintenance",
+			"title": "Zen and the Art of Motorcycle Maintenance",
+			"format": "book",
+			"subtitle": "An Inquiry into Values",
+			"authors": [
+				"Robert M. Pirsig"
+			],
+			"publishers": [],
+			"tags": [
+				"OOKB"
+			],
+			"year": null,
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Personal Library (KB office)",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 8.2,
+			"thickness": 0.75,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "cornflower-1",
+			"shelf": null,
+			"position": null,
+			"face": "young-serif"
 		},
 		{
 			"id": "14a55aa28d71815a9d46ecfd44e211e6",
