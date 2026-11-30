@@ -1,12 +1,18 @@
 {
-	"generated": "2026-11-28",
+	"generated": "2026-11-30",
 	"shelves": [
 		{
 			"id": "14a55aa28d71817cb7ebc05d94efa1d3",
 			"name": "BR01",
 			"room": "Bedroom",
 			"books": [
-				"the-hobbit"
+				"the-hobbit",
+				"a-wizard-of-earthsea",
+				"the-electric-kool-aid-acid-test",
+				"stranger-in-a-strange-land",
+				"slaughterhouse-five-or-the-children-s-crusade",
+				"the-sioux-chef-s-indigenous-kitchen",
+				"the-moosewood-cookbook"
 			]
 		},
 		{
@@ -97,7 +103,9 @@
 				"blueprint-for-counter-education",
 				"the-cathedral-and-the-bazaar",
 				"canterbury-tales-a-selection",
-				"critical-response-process"
+				"critical-response-process",
+				"the-chair",
+				"creativity-begins-with-you"
 			]
 		},
 		{
@@ -172,11 +180,31 @@
 			]
 		},
 		{
+			"id": "14a55aa28d71806aa45fd4c8af8e659b",
+			"name": "GT2S3",
+			"room": "Office (BR319)",
+			"books": [
+				"odyssey-works"
+			]
+		},
+		{
+			"id": "14a55aa28d71803a9138eebc35241050",
+			"name": "GT2S5",
+			"room": "Office (BR319)",
+			"books": [
+				"the-field-guide-to-human-centered-design",
+				"the-essential-earthman"
+			]
+		},
+		{
 			"id": "14a55aa28d71813e8ca4e5bad0a8048b",
 			"name": "KS01",
 			"room": "Kitchen",
 			"books": [
-				"faviken"
+				"faviken",
+				"north-wild-kitchen",
+				"isbn-9798390595701",
+				"an-edge-in-the-kitchen"
 			]
 		},
 		{
@@ -254,7 +282,8 @@
 				"height-of-fashion",
 				"floret-farm-s-cut-flower-garden",
 				"chesapeake-bay",
-				"black-panthers"
+				"black-panthers",
+				"gather-journal"
 			]
 		},
 		{
@@ -3238,6 +3267,40 @@
 			"face": "basteleur"
 		},
 		{
+			"id": "42855aa28d718121bfd7c67a836785d1",
+			"slug": "the-chair",
+			"title": "The chair",
+			"format": "book",
+			"subtitle": "rethinking culture, body, and design",
+			"authors": [
+				"Galen Cranz"
+			],
+			"publishers": [
+				"W.W. Norton"
+			],
+			"tags": [],
+			"year": "1998",
+			"isbn10": "0393046559",
+			"isbn13": "9780393046557",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 288,
+			"height": 8.66,
+			"thickness": 0.87,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "gray-1",
+			"shelf": "GT1S2",
+			"position": 35,
+			"face": "gentium"
+		},
+		{
 			"id": "14a55aa28d718196a102e140aa50af6f",
 			"slug": "change-by-design",
 			"title": "Change by Design",
@@ -3272,7 +3335,7 @@
 			"tint": "purple-3",
 			"shelf": "GT1S2",
 			"position": 27,
-			"face": "gentium"
+			"face": "league-gothic"
 		},
 		{
 			"id": "42555aa28d71816ab9e4e06b8cd6305a",
@@ -4104,6 +4167,41 @@
 			"face": "work-sans"
 		},
 		{
+			"id": "42855aa28d71815d9fb6e53375bba5ad",
+			"slug": "creativity-begins-with-you",
+			"title": "Creativity Begins with You",
+			"format": "book",
+			"subtitle": "31 Practical Workshops to Explore Your Creative Potential",
+			"authors": [
+				"Andy Neal",
+				"Dion Star"
+			],
+			"publishers": [
+				"Orion Publishing Group"
+			],
+			"tags": [],
+			"year": "2022",
+			"isbn10": "1529420229",
+			"isbn13": "9781529420227",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 9.43,
+			"thickness": 1,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "goldenrod-3",
+			"shelf": "GT1S2",
+			"position": 36,
+			"face": "bricolage"
+		},
+		{
 			"id": "15e55aa28d71808db2b1c022d3766f23",
 			"slug": "critical-response-process",
 			"title": "Critical Response Process",
@@ -4134,7 +4232,7 @@
 			"tint": "brown-3",
 			"shelf": "GT1S2",
 			"position": 34,
-			"face": "bricolage"
+			"face": "gentium"
 		},
 		{
 			"id": "14a55aa28d7181878f44dc43e9b7fdfa",
@@ -6436,6 +6534,40 @@
 			"face": "libre-franklin"
 		},
 		{
+			"id": "42755aa28d7181149f1ad9ddaa558cd9",
+			"slug": "an-edge-in-the-kitchen",
+			"title": "An Edge in the Kitchen",
+			"format": "book",
+			"subtitle": "The Ultimate Guide to Kitchen Knives -- How to Buy Them, Keep Them Razor Sharp, and Use Them Like a Pro",
+			"authors": [
+				"Chad Ward"
+			],
+			"publishers": [
+				"William Morrow Cookbooks"
+			],
+			"tags": [],
+			"year": "2008",
+			"isbn10": "0061188484",
+			"isbn13": "9780061188480",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 224,
+			"height": 9.21,
+			"thickness": 0.79,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "orange-1",
+			"shelf": "KS01",
+			"position": 4,
+			"face": "newsreader"
+		},
+		{
 			"id": "14a55aa28d71811c86d0dd958a627865",
 			"slug": "the-education-of-a-graphic-designer",
 			"title": "The Education of a Graphic Designer",
@@ -6510,6 +6642,40 @@
 			"shelf": null,
 			"position": null,
 			"face": "newsreader"
+		},
+		{
+			"id": "42755aa28d71815ebc8cc3633bed11e2",
+			"slug": "the-electric-kool-aid-acid-test",
+			"title": "The Electric Kool-Aid Acid Test",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Tom Wolfe"
+			],
+			"publishers": [
+				"Bantam Books"
+			],
+			"tags": [],
+			"year": "1999",
+			"isbn10": "0553380648",
+			"isbn13": "9780553380644",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 416,
+			"height": 9.93,
+			"thickness": 1.19,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "brown-3",
+			"shelf": "BR01",
+			"position": 3,
+			"face": "basteleur"
 		},
 		{
 			"id": "14a55aa28d7181f7abfbfd4a020c65ae",
@@ -6838,6 +7004,40 @@
 			"shelf": "GT1S1",
 			"position": 14,
 			"face": "fraunces"
+		},
+		{
+			"id": "42855aa28d7181f5bdaed84ff366918f",
+			"slug": "the-essential-earthman",
+			"title": "The Essential Earthman",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Henry Mitchell"
+			],
+			"publishers": [
+				"Houghton Mifflin (P)"
+			],
+			"tags": [],
+			"year": "1994",
+			"isbn10": "0395686326",
+			"isbn13": "9780395686324",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 240,
+			"height": 9.45,
+			"thickness": 0.75,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "brown-3",
+			"shelf": "GT2S5",
+			"position": 2,
+			"face": "basteleur"
 		},
 		{
 			"id": "14a55aa28d7181489a4ee7a85db495d7",
@@ -7332,6 +7532,40 @@
 			"shelf": "LR001",
 			"position": 11,
 			"face": "work-sans"
+		},
+		{
+			"id": "42855aa28d7181cd934ee6dee3c82243",
+			"slug": "the-field-guide-to-human-centered-design",
+			"title": "The Field Guide to Human-Centered Design",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"IDEO.org"
+			],
+			"publishers": [
+				"IDEO.org / Design Kit"
+			],
+			"tags": [],
+			"year": "2015",
+			"isbn10": "0991406311",
+			"isbn13": "9780991406319",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 192,
+			"height": 8.48,
+			"thickness": 0.63,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "goldenrod-3",
+			"shelf": "GT2S5",
+			"position": 1,
+			"face": "young-serif"
 		},
 		{
 			"id": "14a55aa28d718154a9b7ccfb58c81970",
@@ -8094,6 +8328,38 @@
 			"face": "league-gothic"
 		},
 		{
+			"id": "42755aa28d7181eeb55bd49fdc60f2b7",
+			"slug": "gather-journal",
+			"title": "Gather journal",
+			"format": "journal",
+			"subtitle": null,
+			"authors": [],
+			"publishers": [
+				"Gather Media"
+			],
+			"tags": [],
+			"year": "2012",
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 7.54,
+			"thickness": 0.81,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "purple-1",
+			"shelf": "LR003",
+			"position": 22,
+			"face": "libre-franklin"
+		},
+		{
 			"id": "14a55aa28d71810e95d4d062b4bb8da7",
 			"slug": "geometry-of-design",
 			"title": "Geometry of Design",
@@ -8128,7 +8394,7 @@
 			"tint": "pink-2",
 			"shelf": null,
 			"position": null,
-			"face": "basteleur"
+			"face": "league-gothic"
 		},
 		{
 			"id": "42655aa28d7181beb9afc26e4d3b8905",
@@ -10665,6 +10931,36 @@
 			"face": "young-serif"
 		},
 		{
+			"id": "42755aa28d7181908c88ee7cce514771",
+			"slug": "isbn-9798390595701",
+			"title": "ISBN 9798390595701",
+			"format": "book",
+			"subtitle": null,
+			"authors": [],
+			"publishers": [],
+			"tags": [],
+			"year": null,
+			"isbn10": null,
+			"isbn13": "9798390595701",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 9.64,
+			"thickness": 0.88,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "brown-1",
+			"shelf": "KS01",
+			"position": 3,
+			"face": "eb-garamond"
+		},
+		{
 			"id": "14a55aa28d7181759200f076a131c448",
 			"slug": "ishmael-an-adventure-of-the-mind-and-spirit",
 			"title": "Ishmael: An Adventure of the Mind and Spirit",
@@ -11998,6 +12294,40 @@
 			"face": "newsreader"
 		},
 		{
+			"id": "42755aa28d718186a43af1ad14a0eebf",
+			"slug": "the-moosewood-cookbook",
+			"title": "The Moosewood cookbook",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Mollie Katzen"
+			],
+			"publishers": [
+				"Ten Speed Press"
+			],
+			"tags": [],
+			"year": "1992",
+			"isbn10": "0898155037",
+			"isbn13": "9780898155037",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 237,
+			"height": 11.42,
+			"thickness": 0.74,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "blue-1",
+			"shelf": "BR01",
+			"position": 7,
+			"face": "libre-franklin"
+		},
+		{
 			"id": "14a55aa28d7181b6a67eec68255969dc",
 			"slug": "more-alive-with-color-personal-colors",
 			"title": "More Alive with Color: Personal Colors",
@@ -12689,6 +13019,40 @@
 			"face": "crimson-pro"
 		},
 		{
+			"id": "42755aa28d718140b3b5e6500ae73bcd",
+			"slug": "north-wild-kitchen",
+			"title": "North Wild Kitchen",
+			"format": "book",
+			"subtitle": "Home Cooking from the Heart of Norway",
+			"authors": [
+				"Nevada Berg"
+			],
+			"publishers": [
+				"Prestel"
+			],
+			"tags": [],
+			"year": "2018",
+			"isbn10": "3791384139",
+			"isbn13": "9783791384139",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 208,
+			"height": 10.63,
+			"thickness": 0.67,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "cornflower-1",
+			"shelf": "KS01",
+			"position": 2,
+			"face": "young-serif"
+		},
+		{
 			"id": "42555aa28d7181b39975c80b0e2afcb5",
 			"slug": "norway-norge-norwegen-noruega",
 			"title": "Norway (Norge, Norwegen, Noruega)",
@@ -12758,6 +13122,42 @@
 			"shelf": null,
 			"position": null,
 			"face": "newsreader"
+		},
+		{
+			"id": "42855aa28d71817ca4adcc8dbbd21290",
+			"slug": "odyssey-works",
+			"title": "Odyssey Works",
+			"format": "book",
+			"subtitle": "transformative experiences for an audience of one",
+			"authors": [
+				"Abraham Burickson",
+				"Ayden LeRoux",
+				"Rick Moody"
+			],
+			"publishers": [
+				"Princeton Architectural Press"
+			],
+			"tags": [],
+			"year": "2016",
+			"isbn10": "1616895152",
+			"isbn13": "9781616895150",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 224,
+			"height": 9.45,
+			"thickness": 0.71,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "pink-1",
+			"shelf": "GT2S3",
+			"position": 1,
+			"face": "league-gothic"
 		},
 		{
 			"id": "42455aa28d7181fa9a82c7c75bd4d7fc",
@@ -15067,6 +15467,40 @@
 			"face": "newsreader"
 		},
 		{
+			"id": "42755aa28d71813ea2b6cce979d820ef",
+			"slug": "the-sioux-chef-s-indigenous-kitchen",
+			"title": "The Sioux Chef’s Indigenous Kitchen",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Sean Sherman"
+			],
+			"publishers": [
+				"University of Minnesota Press"
+			],
+			"tags": [],
+			"year": "2017",
+			"isbn10": "0816699798",
+			"isbn13": "9780816699797",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 225,
+			"height": 10.24,
+			"thickness": 0.71,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "gray-3",
+			"shelf": "BR01",
+			"position": 6,
+			"face": "bricolage"
+		},
+		{
 			"id": "14a55aa28d71814ba60ced762e612a71",
 			"slug": "six-memos-for-the-next-millennium",
 			"title": "Six Memos for the Next Millennium",
@@ -15211,6 +15645,40 @@
 			"shelf": null,
 			"position": null,
 			"face": "league-gothic"
+		},
+		{
+			"id": "42755aa28d71814abcb1dfc56ca4998d",
+			"slug": "slaughterhouse-five-or-the-children-s-crusade",
+			"title": "Slaughterhouse-five, or, The children’s crusade",
+			"format": "book",
+			"subtitle": "a duty-dance with death",
+			"authors": [
+				"Kurt Vonnegut"
+			],
+			"publishers": [
+				"Delacorte Press/Seymour Lawrence"
+			],
+			"tags": [],
+			"year": "1994",
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 205,
+			"height": 8.27,
+			"thickness": 0.66,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "goldenrod-2",
+			"shelf": "BR01",
+			"position": 5,
+			"face": "newsreader"
 		},
 		{
 			"id": "14a55aa28d7181f99342f5dc63bf2d3b",
@@ -15746,6 +16214,40 @@
 			"face": "gentium"
 		},
 		{
+			"id": "42755aa28d718143ae1cfabbc546773b",
+			"slug": "stranger-in-a-strange-land",
+			"title": "Stranger in a Strange Land",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Robert A. Heinlein"
+			],
+			"publishers": [
+				"G. P. Putnam’s Sons"
+			],
+			"tags": [],
+			"year": "1961",
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 438,
+			"height": 9.54,
+			"thickness": 1.24,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "cornflower-3",
+			"shelf": "BR01",
+			"position": 4,
+			"face": "work-sans"
+		},
+		{
 			"id": "14a55aa28d71810baa03c92482b14a16",
 			"slug": "strategy-for-sustainability",
 			"title": "Strategy for Sustainability",
@@ -15776,7 +16278,7 @@
 			"tall": "recorded",
 			"thick": "pages",
 			"sized": "library-of-congress",
-			"tint": "cornflower-2",
+			"tint": "gray-2",
 			"shelf": null,
 			"position": null,
 			"face": "newsreader"
@@ -18548,6 +19050,40 @@
 			"shelf": "LR003",
 			"position": 2,
 			"face": "libre-franklin"
+		},
+		{
+			"id": "42755aa28d7181fca3e6f9ac8336c29d",
+			"slug": "a-wizard-of-earthsea",
+			"title": "A wizard of Earthsea",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Ursula K. Le Guin"
+			],
+			"publishers": [
+				"Graphia"
+			],
+			"tags": [],
+			"year": null,
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 251,
+			"height": 8.27,
+			"thickness": 0.78,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "orange-2",
+			"shelf": "BR01",
+			"position": 2,
+			"face": "newsreader"
 		},
 		{
 			"id": "14a55aa28d718149a2b7de2124321b86",
