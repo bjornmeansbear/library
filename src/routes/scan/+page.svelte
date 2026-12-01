@@ -10,7 +10,7 @@
 
 	type Book_ = { title: string | null; subtitle: string | null; authors: string[]; publisher: string | null; year: string | null; pages: number | null; heightCm?: number | null; widthCm?: number | null };
 	type Result = Book_ & { source: string; twin: { title: string; url: string } | null };
-	type ShelfOption = { id: string; name: string; room: string };
+	type ShelfOption = { id: string; name: string; room: string; where: string };
 	type Found = {
 		isbn?: string;
 		/** picked from a title search: no ISBN */
@@ -128,6 +128,13 @@
 	function keepChoices() {
 		if (found?.where?.length && !found.where.includes(where)) where = '';
 		if (found?.shelves && !found.shelves.some((s) => s.id === shelf)) shelf = '';
+	}
+
+	// Picking a shelf fills in where it lives, from the shelf's room. Where
+	// can still be changed after.
+	function shelfPicked() {
+		const w = found?.shelves?.find((s) => s.id === shelf)?.where;
+		if (w && found?.where?.includes(w)) where = w;
 	}
 
 	async function searchTitles() {
@@ -314,22 +321,22 @@
 			</p>
 		{/if}
 		<div class="flex flex-wrap gap-x-4 gap-y-3">
-			<label class="flex flex-[1_1_12rem] flex-col gap-1 text-sm">
-				Where it lives
-				<select bind:value={where} class="w-full border-2 border-[var(--wjerk-black)] bg-[var(--wjerk-white)] px-2 py-2 text-base text-[var(--wjerk-black)]">
-					<option value="">Not set</option>
-					{#each found?.where ?? [] as w (w)}<option value={w}>{w}</option>{/each}
-				</select>
-			</label>
 			<label class="flex flex-[1_1_9rem] flex-col gap-1 text-sm">
 				Shelf
-				<select bind:value={shelf} class="w-full border-2 border-[var(--wjerk-black)] bg-[var(--wjerk-white)] px-2 py-2 text-base text-[var(--wjerk-black)]">
+				<select bind:value={shelf} onchange={shelfPicked} class="w-full border-2 border-[var(--wjerk-black)] bg-[var(--wjerk-white)] px-2 py-2 text-base text-[var(--wjerk-black)]">
 					<option value="">Not set</option>
 					{#each rooms(found?.shelves ?? []) as [room, list] (room)}
 						<optgroup label={room || 'No room set'}>
 							{#each list as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
 						</optgroup>
 					{/each}
+				</select>
+			</label>
+			<label class="flex flex-[1_1_12rem] flex-col gap-1 text-sm">
+				Where it lives
+				<select bind:value={where} class="w-full border-2 border-[var(--wjerk-black)] bg-[var(--wjerk-white)] px-2 py-2 text-base text-[var(--wjerk-black)]">
+					<option value="">Not set</option>
+					{#each found?.where ?? [] as w (w)}<option value={w}>{w}</option>{/each}
 				</select>
 			</label>
 			<label class="flex flex-[0_1_9rem] flex-col gap-1 text-sm">

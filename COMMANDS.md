@@ -59,8 +59,8 @@ Notion, when you don't want to wait for the nightly sync.
 
 ## Add books
 
-**From the phone:** library.wjerk.shop/scan. Scan the barcode, pick where
-it lives and the shelf, done. It goes straight into Notion.
+**From the phone:** library.wjerk.shop/scan. Scan the barcode and pick the
+shelf (that fills in where it lives), done. It goes straight into Notion.
 
 **From the laptop**, by ISBN (a USB barcode scanner types the number):
 
@@ -104,16 +104,23 @@ that's filled in wrong, see **Fix typos**.
 A real measurement beats both catalogs: type it into Height or Thickness
 in Notion and set "Size from" to Measured.
 
-### ISBNs that look wrong
+### Missing or wrong ISBNs
 
-1. `npm run isbn-fixes`
-   - **You'll see** `likely N, choose N, not found N, not books N →
-     ISBN-FIXES.md`.
-2. Read `ISBN-FIXES.md`. "Likely" ones are almost certainly typos; "choose"
-   ones need someone holding the book, since only the copy says which
-   edition it is.
-3. Fix them in Notion's ISBN-13 field, or for a book with no ISBN at all,
-   add an `isbn:` line to `fixes.txt` (see **Fix typos**).
+Every book should have an ISBN-13 (films, music and journals don't need one).
+
+1. `npm run isbn-fixes` (a few minutes: it asks Open Library about each book)
+   - **You'll see** a counter, then `found N, check N, not found N, no ISBN
+     needed N → ISBN-FIXES.md`.
+2. Read `ISBN-FIXES.md`.
+   - **Found** ones are a typo in the old ISBN column repaired to one of the
+     book's real ISBNs, or the only edition from the publisher and year
+     Notion already has. They come as `isbn:` lines: paste them into
+     `fixes.txt`.
+   - **Check the copyright page** ones need someone holding the book: only
+     the copy says which edition it is. Write each as an `isbn:` line too.
+   - **Not on Open Library**: check the copyright page. Books from before
+     about 1970 often have none; leave those empty.
+3. `npm run fix`, then `npm run fix -- --apply` (see **Fix typos**).
 
 ## Fix typos
 
@@ -152,6 +159,24 @@ one finds likely typos, the other fixes them from a list.
 
 Leave fixed lines in `fixes.txt` as a record: running it again just reports
 them "already done".
+
+## Fill in Where from the shelf
+
+Every shelf is in a room, and every room means a Where (Office (BR319) is
+GD Office; Bedroom, Kitchen and Living Room are Home). /scan fills it in
+when you pick a shelf; this catches books shelved in Notion by hand.
+
+1. `npm run where`
+   - **You'll see** `· Title → GD Office (GT2S1)` for each book with a shelf
+     but no Where, then `N books to fill in.`
+   - **"These disagree with their shelf"** lists books whose Where says one
+     place and shelf another. It never changes those: fix whichever is
+     wrong in Notion.
+   - **"These shelves' rooms have no Where"** means a new room: add it to
+     `WHERE_OF_ROOM` in `scripts/lib/ids.mjs`.
+2. `npm run where -- --apply`
+   - **You'll see** the same lines with `✓`.
+3. Then **Get new or changed books onto the site**.
 
 ## Tag books onto shelves
 

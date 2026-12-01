@@ -83,3 +83,18 @@ ok: Norge in Norway
 # The Medium Is the Massage came in lowercase from Open Library
 title: The medium is the massage → The Medium Is the Massage
 title: an inventory of effects → An Inventory of Effects
+
+# found by npm run isbn-fixes, 2026-11-30 (a typo repaired, or the only edition
+# from the publisher and year Notion already has)
+isbn: American Modernism: Graphic Design, 1920 to 1960 → 9780300098167
+isbn: Art of the Printed Book: 1455-1955 → 9780875980416
+isbn: Design Studies: Theory and Research in Graphic Design, A Reader → 9781568985862
+isbn: Distributed Work → 9780262083058
+isbn: Energy Alternatives → 9780809434947
+isbn: Esthetics Contemporary → 9780879751050
+isbn: How to Thrive in the Next Economy → 9780500518083
+isbn: Leap Dialogues: Career Pathways in Design for Social Innovation → 9780996196420
+isbn: New British Design → 9780500274460
+isbn: The Poetics of Space → 9780807064733
+isbn: The Uninhabitable Earth: Life After Warming → 9780525576709
+isbn: Third Generation: The Changing Meaning of Architecture → 9783775700238

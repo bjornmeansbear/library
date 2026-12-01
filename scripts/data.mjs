@@ -9,8 +9,8 @@
 //      data/openlibrary.json so a rebuild only asks about new books
 //   3. clean up and write library.json
 //
-// Private fields (Borrower, On loan, Personal Rating, the email-notes link,
-// PDFs) are never read, so they can't end up on the site.
+// Private fields (Personal Rating, the email-notes link)
+// are never read, so they can't end up on the site.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -164,6 +164,7 @@ async function readNotion() {
 			// Yes / No once checked by hand (the 🛒 view); null until then.
 			onBookshop: pr['On Bookshop']?.select?.name ?? null,
 			copies: pr['Copies']?.number ?? null,
+			series: pr['Series']?.select?.name ?? '',
 			format: pr['Format']?.select?.name ?? '',
 			heightMm: pr['Height (mm)']?.number ?? null,
 			thicknessMm: pr['Thickness (mm)']?.number ?? null,
@@ -254,6 +255,7 @@ async function build(raw, cache) {
 			onBookshop: b.onBookshop === 'Yes' ? true : b.onBookshop === 'No' ? false : null,
 			// One page per edition; a second copy of the same one is a number.
 			copies: b.copies > 1 ? b.copies : null,
+			series: b.series || null,
 			where: b.where || null,
 			notes: b.notes || null,
 			bjornpaedia: wiki[b.id] ?? null,
@@ -323,15 +325,16 @@ const HUES = ['red', 'orange', 'yellow', 'goldenrod', 'green', 'blue', 'cornflow
 const TINTS = HUES.flatMap((hue) => [1, 2, 3].map((step) => `${hue}-${step}`));
 
 // Spine colors, the way a real shelf looks:
-//   - a series (same publisher, same first word: "Dirty Furniture 1…6",
-//     "Codex…", "Are.na Annual…") is one color, like a matched set;
+//   - a series is one color, like a matched set: the Series column in
+//     Notion ("Design Briefs"), or else same first words ("Dirty Furniture
+//     1…6", "Codex…", "Are.na Annual…");
 //   - a publisher keeps its own hue across the library, lightness varies;
 //   - two neighbors never share a hue unless they're the same series.
 function color(rows) {
 	// "Dirty Furniture 3: Toilet" → "dirty furniture", "Are.na Annual 2022" →
 	// "are.na annual", "Codex: The Journal…" → "codex". Titles with no number,
 	// colon or comma stay their own series (two copies of a book still match).
-	const series = (b) => sortKey(b.title).split(/[\d:,]/)[0].trim() || b.id;
+	const series = (b) => (b.series ? `series: ${b.series}` : sortKey(b.title).split(/[\d:,]/)[0].trim() || b.id);
 	const seriesTint = new Map();
 	const pick = (b) => {
 		const key = series(b);

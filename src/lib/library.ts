@@ -18,6 +18,8 @@ export type Book = {
 	onBookshop?: boolean | null;
 	/** More than one copy of this edition; null means one. */
 	copies?: number | null;
+	// A publisher's series ("Design Briefs"): one color on the shelf.
+	series?: string | null;
 	where: string | null;
 	notes: string | null;
 	/** Its page on bjornpaedia.wjerk.shop, when the wiki has one. */

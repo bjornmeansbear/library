@@ -17,3 +17,22 @@ export function roomOf(shelf, roomNames) {
 	const linked = (shelf.properties['🛖 Room-Grid view']?.relation ?? []).map((r) => roomNames.get(r.id)).filter(Boolean);
 	return linked.join(' / ') || shelf.properties['Room']?.select?.name || '';
 }
+
+// Each room's Where: picking a shelf says where the book lives. A room
+// missing here leaves Where for you to pick. Add a room here when you add
+// one to Rooms in Notion.
+export const WHERE_OF_ROOM = {
+	'Office (BR319)': 'GD Office',
+	'GD Office (BR303)': 'GD Office',
+	'Decker Library': 'MICA Decker',
+	Bedroom: 'Home',
+	Kitchen: 'Home',
+	'Living Room': 'Home',
+	'Solveig’s Room': 'Home',
+	"Lachlan's Room": 'Home'
+};
+// A shelf's Where, from its room; '' when its rooms disagree or aren't mapped.
+export function whereOf(room) {
+	const all = new Set((room ?? '').split(' / ').map((r) => WHERE_OF_ROOM[r] ?? ''));
+	return all.size === 1 ? [...all][0] : '';
+}
