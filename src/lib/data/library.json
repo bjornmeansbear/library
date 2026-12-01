@@ -16,6 +16,26 @@
 			]
 		},
 		{
+			"id": "14a55aa28d7181e2aaf1c30c7a403da2",
+			"name": "BR04",
+			"room": "Bedroom",
+			"books": [
+				"braiding-sweetgrass",
+				"do-pause",
+				"wilderness-essays",
+				"against-creativity",
+				"procrastination-equation",
+				"design-as-an-attitude",
+				"children-of-ash-and-elm-a-history-of-the-vikings",
+				"the-impossible-will-take-a-little-while",
+				"extraordinary-in-the-ordinary",
+				"the-uninhabitable-earth",
+				"the-rest-is-noise",
+				"the-boy-who-harnessed-the-wind",
+				"a-short-history-of-nearly-everything"
+			]
+		},
+		{
 			"id": "14a55aa28d718078974adc87fb068e0c",
 			"name": "GT1S1",
 			"room": "Office (BR319)",
@@ -1175,6 +1195,41 @@
 			"face": "space-mono"
 		},
 		{
+			"id": "42955aa28d7181aa800cfebfe387a70a",
+			"slug": "against-creativity",
+			"title": "Against Creativity",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Oli Mould"
+			],
+			"publishers": [
+				"Verso Books"
+			],
+			"tags": [],
+			"year": "2020",
+			"isbn10": "1786636506",
+			"isbn13": "9781786636508",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 240,
+			"height": 8.59,
+			"thickness": 0.75,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "yellow-3",
+			"shelf": "BR04",
+			"position": 4,
+			"face": "work-sans"
+		},
+		{
 			"id": "42855aa28d7181acb3b4ecb5670388e8",
 			"slug": "alexandre-wollner",
 			"title": "Alexandre Wollner",
@@ -1207,7 +1262,7 @@
 			"tint": "brown-3",
 			"shelf": "GT1S1",
 			"position": 44,
-			"face": "libre-franklin"
+			"face": "space-mono"
 		},
 		{
 			"id": "14a55aa28d7181a69b88f9205f362687",
@@ -3204,6 +3259,76 @@
 			"face": "bricolage"
 		},
 		{
+			"id": "42955aa28d7181d1b45de6622ec55581",
+			"slug": "the-boy-who-harnessed-the-wind",
+			"title": "The Boy Who Harnessed the Wind",
+			"format": "book",
+			"subtitle": "Creating Currents of Electricity and Hope",
+			"authors": [
+				"William Kamkwamba"
+			],
+			"publishers": [
+				"William Morrow & Company"
+			],
+			"tags": [],
+			"year": "2009",
+			"isbn10": "0061730327",
+			"isbn13": "9780061730320",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 273,
+			"height": 9.45,
+			"thickness": 0.83,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "purple-3",
+			"shelf": "BR04",
+			"position": 12,
+			"face": "libre-franklin"
+		},
+		{
+			"id": "42955aa28d71817d9ef1c567df62e9d1",
+			"slug": "braiding-sweetgrass",
+			"title": "Braiding Sweetgrass",
+			"format": "book",
+			"subtitle": "Indigenous Wisdom, Scientific Knowledge, and the Teachings of Plants",
+			"authors": [
+				"Robin Wall Kimmerer"
+			],
+			"publishers": [
+				"Milkweed Editions"
+			],
+			"tags": [],
+			"year": "2013",
+			"isbn10": "1571313567",
+			"isbn13": "9781571313560",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 408,
+			"height": 9.01,
+			"thickness": 1.17,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "red-3",
+			"shelf": "BR04",
+			"position": 1,
+			"face": "league-gothic"
+		},
+		{
 			"id": "14a55aa28d718156ba78e12dfa0314af",
 			"slug": "bricks-from-the-kiln",
 			"title": "Bricks from the Kiln",
@@ -3811,6 +3936,41 @@
 			"face": "libre-franklin"
 		},
 		{
+			"id": "42955aa28d71812bab71df0fabba2427",
+			"slug": "children-of-ash-and-elm-a-history-of-the-vikings",
+			"title": "Children of Ash and Elm: A History of the Vikings",
+			"format": "book",
+			"subtitle": "a history of the Vikings",
+			"authors": [
+				"Neil Price"
+			],
+			"publishers": [
+				"Basic Book"
+			],
+			"tags": [],
+			"year": "2020",
+			"isbn10": "0465096980",
+			"isbn13": "9780465096985",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 599,
+			"height": 9.84,
+			"thickness": 1.65,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "pink-2",
+			"shelf": "BR04",
+			"position": 7,
+			"face": "basteleur"
+		},
+		{
 			"id": "42555aa28d71812eb385f76abab5eacd",
 			"slug": "chuck-klosterman-iv",
 			"title": "Chuck Klosterman IV",
@@ -3840,7 +4000,7 @@
 			"tall": "recorded",
 			"thick": "recorded",
 			"sized": "open-library",
-			"tint": "goldenrod-2",
+			"tint": "gray-2",
 			"shelf": "LR001",
 			"position": 13,
 			"face": "eb-garamond"
@@ -5077,6 +5237,42 @@
 			"shelf": "GT1S3",
 			"position": 5,
 			"face": "fraunces"
+		},
+		{
+			"id": "42955aa28d7181d480e9ef7a93c7e2e0",
+			"slug": "design-as-an-attitude",
+			"title": "Design as an Attitude",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Alice Rawsthorn",
+				"Clément Dirié"
+			],
+			"publishers": [
+				"JRP | Ringier"
+			],
+			"tags": [],
+			"year": "2018",
+			"isbn10": "3037645210",
+			"isbn13": "9783037645215",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 192,
+			"height": 7.68,
+			"thickness": 0.63,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "orange-1",
+			"shelf": "BR04",
+			"position": 6,
+			"face": "libre-franklin"
 		},
 		{
 			"id": "14a55aa28d718159b934d5d1be473736",
@@ -6892,6 +7088,41 @@
 			"face": "basteleur"
 		},
 		{
+			"id": "42955aa28d7181308b7bd6194a1cce88",
+			"slug": "do-pause",
+			"title": "Do Pause",
+			"format": "book",
+			"subtitle": "You Are Not a to Do List",
+			"authors": [
+				"Robert Poynton"
+			],
+			"publishers": [
+				"Do Book Co."
+			],
+			"tags": [],
+			"year": "2019",
+			"isbn10": "1907974636",
+			"isbn13": "9781907974632",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 144,
+			"height": 9.38,
+			"thickness": 0.51,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "pink-2",
+			"shelf": "BR04",
+			"position": 2,
+			"face": "space-mono"
+		},
+		{
 			"id": "14a55aa28d7181afb33cf40089a1e1aa",
 			"slug": "don-t-make-me-think-a-common-sense-approach-to-web-usability",
 			"title": "Don’t Make Me Think: A Common Sense Approach to Web Usability",
@@ -8248,6 +8479,41 @@
 			"face": "libre-franklin"
 		},
 		{
+			"id": "42955aa28d718117bcabfe62aae31352",
+			"slug": "extraordinary-in-the-ordinary",
+			"title": "Extraordinary in the Ordinary",
+			"format": "book",
+			"subtitle": "The Aesthetics of Everyday Life",
+			"authors": [
+				"Thomas Leddy"
+			],
+			"publishers": [
+				"Broadview Press"
+			],
+			"tags": [],
+			"year": "2012",
+			"isbn10": "155111478X",
+			"isbn13": "9781551114781",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 288,
+			"height": 9.06,
+			"thickness": 0.87,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "pink-3",
+			"shelf": "BR04",
+			"position": 9,
+			"face": "work-sans"
+		},
+		{
 			"id": "42555aa28d718164abc9de1cef5eeb45",
 			"slug": "fargo-rock-city",
 			"title": "Fargo Rock City",
@@ -8277,7 +8543,7 @@
 			"tall": "recorded",
 			"thick": "recorded",
 			"sized": "open-library",
-			"tint": "goldenrod-2",
+			"tint": "gray-2",
 			"shelf": "LR001",
 			"position": 12,
 			"face": "eb-garamond"
@@ -11777,7 +12043,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": "GD Office",
+			"where": "Home",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 422,
@@ -11788,8 +12054,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "pink-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "BR04",
+			"position": 8,
 			"face": "basteleur"
 		},
 		{
@@ -16185,6 +16451,41 @@
 			"face": "space-mono"
 		},
 		{
+			"id": "42955aa28d7181e9b960ff788b0100c5",
+			"slug": "procrastination-equation",
+			"title": "Procrastination Equation",
+			"format": "book",
+			"subtitle": "How to Stop Putting Things off and Start Getting Stuff Done",
+			"authors": [
+				"Piers Steel"
+			],
+			"publishers": [
+				"HarperCollins Publishers"
+			],
+			"tags": [],
+			"year": "2012",
+			"isbn10": "0061703621",
+			"isbn13": "9780061703621",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 8.16,
+			"thickness": 0.96,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "yellow-3",
+			"shelf": "BR04",
+			"position": 5,
+			"face": "work-sans"
+		},
+		{
 			"id": "42655aa28d7181b5b534cff6f0897770",
 			"slug": "proust-and-signs",
 			"title": "Proust and Signs",
@@ -16569,6 +16870,41 @@
 			"shelf": null,
 			"position": null,
 			"face": "crimson-pro"
+		},
+		{
+			"id": "42955aa28d718106bb2cef4b448d660b",
+			"slug": "the-rest-is-noise",
+			"title": "The Rest Is Noise",
+			"format": "book",
+			"subtitle": "Listening to the Twentieth Century",
+			"authors": [
+				"Alex Ross"
+			],
+			"publishers": [
+				"Farrar, Straus and Giroux"
+			],
+			"tags": [],
+			"year": "2007",
+			"isbn10": "0374249393",
+			"isbn13": "9780374249397",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 640,
+			"height": 9.29,
+			"thickness": 1.42,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "cornflower-3",
+			"shelf": "BR04",
+			"position": 11,
+			"face": "libre-franklin"
 		},
 		{
 			"id": "42555aa28d7181e19628e45d30ad0a8c",
@@ -17227,6 +17563,41 @@
 			"shelf": null,
 			"position": null,
 			"face": "crimson-pro"
+		},
+		{
+			"id": "42955aa28d718142b37bcab7f35bd751",
+			"slug": "a-short-history-of-nearly-everything",
+			"title": "A short history of nearly everything",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Bill Bryson"
+			],
+			"publishers": [
+				"Broadway Books"
+			],
+			"tags": [],
+			"year": "2003",
+			"isbn10": "0767908171",
+			"isbn13": "9780767908177",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 560,
+			"height": 9.84,
+			"thickness": 1.55,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "blue-2",
+			"shelf": "BR04",
+			"position": 13,
+			"face": "newsreader"
 		},
 		{
 			"id": "14a55aa28d7181fd8085e708771a9a5f",
@@ -20110,7 +20481,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "Home",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 310,
@@ -20121,8 +20492,8 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "red-2",
-			"shelf": null,
-			"position": null,
+			"shelf": "BR04",
+			"position": 10,
 			"face": "fraunces"
 		},
 		{
@@ -21478,6 +21849,41 @@
 			"shelf": null,
 			"position": null,
 			"face": "fraunces"
+		},
+		{
+			"id": "42955aa28d71814fa465e62ed303756a",
+			"slug": "wilderness-essays",
+			"title": "Wilderness essays",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"John Muir"
+			],
+			"publishers": [
+				"Gibbs Smith"
+			],
+			"tags": [],
+			"year": "2011",
+			"isbn10": "1423607120",
+			"isbn13": "9781423607120",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 263,
+			"height": 8.27,
+			"thickness": 0.81,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "brown-2",
+			"shelf": "BR04",
+			"position": 3,
+			"face": "gentium"
 		},
 		{
 			"id": "42555aa28d71813681d5e15a7d5f6bb4",

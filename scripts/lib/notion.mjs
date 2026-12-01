@@ -1,6 +1,6 @@
-// A small Notion API client for the library scripts: reads NOTION_TOKEN from
-// .env (or the environment), retries on rate limits, and paces writes to
-// stay under Notion's ~3 requests a second.
+// The Notion API for the library scripts: reads NOTION_TOKEN from .env (or
+// the environment), then hands it to the shared client in notion-client.mjs,
+// pacing writes to stay under Notion's ~3 requests a second.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -13,45 +13,12 @@ if (!process.env.NOTION_TOKEN && fs.existsSync(envFile)) {
 
 export { DS } from './ids.mjs';
 import { DS } from './ids.mjs';
+import { notionClient } from './notion-client.mjs';
+export { text, titleOf, rich } from './notion-client.mjs';
+import { titleOf } from './notion-client.mjs';
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-export async function api(method, url, body) {
-	if (!process.env.NOTION_TOKEN) throw new Error('NOTION_TOKEN is not set (put it in .env)');
-	for (let attempt = 0; ; attempt++) {
-		const res = await fetch(`https://api.notion.com/v1/${url}`, {
-			method,
-			headers: {
-				Authorization: `Bearer ${process.env.NOTION_TOKEN}`,
-				'Notion-Version': '2025-09-03',
-				'Content-Type': 'application/json'
-			},
-			body: body && JSON.stringify(body)
-		});
-		if ((res.status === 429 || res.status >= 500) && attempt < 6) {
-			await sleep(Number(res.headers.get('retry-after') ?? 1.5) * 1000);
-			continue;
-		}
-		if (!res.ok) throw new Error(`Notion ${res.status} on ${method} ${url}: ${(await res.text()).slice(0, 300)}`);
-		if (method === 'PATCH' || (method === 'POST' && url === 'pages')) await sleep(340);
-		return res.json();
-	}
-}
-
-export async function queryAll(dataSource) {
-	const out = [];
-	let cursor;
-	do {
-		const r = await api('POST', `data_sources/${dataSource}/query`, { page_size: 100, start_cursor: cursor });
-		out.push(...r.results);
-		cursor = r.has_more ? r.next_cursor : undefined;
-	} while (cursor);
-	return out;
-}
-
-export const text = (p) => (p?.title ?? p?.rich_text ?? []).map((t) => t.plain_text).join('').trim();
-export const titleOf = (page) => text(Object.values(page.properties).find((p) => p.type === 'title'));
-export const rich = (s) => ({ rich_text: [{ text: { content: s } }] });
+export const { api, queryAll } = notionClient(process.env.NOTION_TOKEN, { pace: 340 });
 
 export { nameKey, shortPublisher } from './names.mjs';
 import { nameKey, shortPublisher } from './names.mjs';

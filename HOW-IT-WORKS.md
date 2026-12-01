@@ -1,5 +1,21 @@
 # How this works
 
+The big picture. The commands themselves are in [COMMANDS.md](COMMANDS.md).
+
+## Three places a book exists
+
+On the **shelf**, in **Notion**, and on the **site** (and in the printed
+book, *A Library*). Notion is the record; the shelf is the truth; the site
+is a copy of the record.
+
+Every tool here either moves a book forward (the barcode into Notion, Notion
+onto the site) or checks one place against another (an inventory checks the
+shelf against Notion; `isbn-fixes` checks Notion against the copy in hand;
+the sync keeps the site in step with Notion). When something's wrong, it's
+almost always two of these places disagreeing.
+
+## From Notion to the site
+
 Six boxes, left to right. A book you type into Notion passes through each one
 on its way to library.wjerk.shop. When something breaks, the first question is
 always *which box?*
@@ -34,13 +50,22 @@ one file. Run it by hand with `npm run sync`.
 `npm run …` is shorthand: the names are listed under `"scripts"` in
 `package.json`, each standing for a longer command.
 
-Its helpers sit next to it: `scripts/lib/notion.mjs` (talking to Notion),
-`scripts/lib/openlibrary.mjs` (talking to Open Library),
-`scripts/lib/sizes.mjs` (the Library of Congress catalog, for heights and
-page counts). The other scripts, `add`, `fill`, `sizes`, `tags` and
-`isbn-fixes`, use the same helpers but write *into* Notion instead of
-reading out of it. The careful ones (`fill`, `tags`) write a plan file
-first and only change Notion when run with `--apply`.
+Its helpers sit next to it in `scripts/lib/`: `notion.mjs` and
+`notion-client.mjs` (talking to Notion), `openlibrary.mjs` (Open Library),
+`sizes.mjs` (the Library of Congress catalog, for heights and page counts),
+`isbn.mjs` (check digits), `names.mjs` (matching author and publisher
+names) and `ids.mjs` (the Notion databases, and which Where each room
+means). Each exists once; the scripts and the /scan page share them.
+
+The other scripts use the same helpers to work on Notion itself. `add`,
+`fill`, `sizes`, `where`, `tags` and `fix` write into it; each shows its
+plan first (the longer plans go in `plans/`, which git ignores) and only
+changes Notion when run with `--apply`. `typos` and `isbn-fixes` only read,
+and list what a person should look at.
+
+The sync refuses to write when something looks wrong: no Notion key, or
+far fewer books than the site already has. A site that suddenly lost half
+its books would be worse than one a day out of date.
 
 It also reads `data/bjornpaedia.json`: each book's page on
 bjornpaedia.wjerk.shop, when the wiki has one, which becomes the "My notes on
@@ -113,14 +138,26 @@ by hand from your machine.
 commit gets a red ✗ beside it; in Cloudflare, Workers & Pages → wjerk-library
 → Deployments shows the failed build and its log.
 
+## /scan: the one way in from outside
+
+Everything above runs on a computer with the Notion key. The /scan page is
+the exception: a phone adds a book, or marks one seen on its shelf, from
+anywhere. It works because the page itself holds nothing secret. The phone
+sends the barcode to the Worker (`src/routes/api/scan`), and the Worker,
+which holds the Notion key as a Cloudflare *secret*, writes to Notion. A
+passphrase keeps strangers out; the phone remembers it.
+
+A book added this way is in Notion right away and on the site after the
+next sync.
+
 ## The whole trip, for one edit
 
 You fix a typo in Notion. That night GitHub's sync fetches it (box 2), sees
 the snapshot changed (3), commits and pushes (5). The push tells Cloudflare,
 which builds (4) and publishes (6). Next morning it's live. Nothing to run.
 
-In a hurry: `npm run sync`, then `git commit -am "Update books"` and
-`git push`. Live in about two minutes.
+In a hurry: [Publish](COMMANDS.md#publish) by hand. Live in about two
+minutes.
 
 ## Words you'll meet
 

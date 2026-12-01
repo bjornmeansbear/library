@@ -1848,5 +1848,49 @@
 	"9789492095817": {
 		"pages": 528,
 		"dimensions": null
+	},
+	"9780767908177": {
+		"pages": 560,
+		"dimensions": null
+	},
+	"9780061730320": {
+		"pages": 273,
+		"dimensions": null
+	},
+	"9780374249397": {
+		"pages": 640,
+		"dimensions": "9.3 x 6.3 x 1.4 inches"
+	},
+	"9781551114781": {
+		"pages": 288,
+		"dimensions": null
+	},
+	"9780465096985": {
+		"pages": null,
+		"dimensions": null
+	},
+	"9783037645215": {
+		"pages": 192,
+		"dimensions": null
+	},
+	"9780061703621": {
+		"pages": null,
+		"dimensions": null
+	},
+	"9781786636508": {
+		"pages": 240,
+		"dimensions": null
+	},
+	"9781423607120": {
+		"pages": 263,
+		"dimensions": null
+	},
+	"9781907974632": {
+		"pages": 144,
+		"dimensions": null
+	},
+	"9781571313560": {
+		"pages": 408,
+		"dimensions": null
 	}
 }

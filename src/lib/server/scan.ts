@@ -2,49 +2,19 @@
 // printed before ISBNs, search by title) and add it to the Notion library,
 // the same way `npm run add` does (scripts/add.mjs), from the Worker. The Notion token and the page's passphrase are Worker
 // secrets (NOTION_TOKEN, SCAN_KEY), never in the code or the browser.
-import { edition, isbn13, olSearch } from '../../../scripts/lib/openlibrary.mjs';
+import { edition, olSearch } from '../../../scripts/lib/openlibrary.mjs';
+import { isbn13 } from '../../../scripts/lib/isbn.mjs';
+import { notionClient, text, titleOf, rich } from '../../../scripts/lib/notion-client.mjs';
 import { locRecord, locSearch, sizeProps } from '../../../scripts/lib/sizes.mjs';
 import { nameKey, shortPublisher } from '../../../scripts/lib/names.mjs';
 import { DS, roomOf, whereOf } from '../../../scripts/lib/ids.mjs';
 
 type Page = { id: string; url: string; properties: Record<string, any> };
 
-export function notion(token: string) {
-	async function api(method: string, url: string, body?: unknown): Promise<any> {
-		for (let attempt = 0; ; attempt++) {
-			const res = await fetch(`https://api.notion.com/v1/${url}`, {
-				method,
-				headers: {
-					Authorization: `Bearer ${token}`,
-					'Notion-Version': '2025-09-03',
-					'Content-Type': 'application/json'
-				},
-				body: body ? JSON.stringify(body) : undefined
-			});
-			if ((res.status === 429 || res.status >= 500) && attempt < 4) {
-				await new Promise((r) => setTimeout(r, Number(res.headers.get('retry-after') ?? 1) * 1000));
-				continue;
-			}
-			if (!res.ok) throw new Error(`Notion ${res.status}: ${(await res.text()).slice(0, 200)}`);
-			return res.json();
-		}
-	}
-	async function queryAll(ds: string): Promise<Page[]> {
-		const out: Page[] = [];
-		let cursor: string | undefined;
-		do {
-			const r = await api('POST', `data_sources/${ds}/query`, { page_size: 100, start_cursor: cursor });
-			out.push(...r.results);
-			cursor = r.has_more ? r.next_cursor : undefined;
-		} while (cursor);
-		return out;
-	}
-	return { api, queryAll };
-}
+export const notion = (token: string) =>
+	notionClient(token) as { api: (method: string, url: string, body?: unknown) => Promise<any>; queryAll: (ds: string) => Promise<Page[]> };
 
-const plain = (p: any) => (p?.title ?? p?.rich_text ?? []).map((t: any) => t.plain_text).join('').trim();
-const titleOf = (page: Page) => plain(Object.values(page.properties).find((p: any) => p.type === 'title'));
-const rich = (s: string) => ({ rich_text: [{ text: { content: s } }] });
+const plain = text as (p: any) => string;
 // The page that already has this ISBN.
 const withIsbn = (books: Page[], isbn: string) => books.find((p) => isbn13(plain(p.properties['ISBN-13'])) === isbn);
 // A leading "The"/"A" and anything after a colon don't count when matching titles.

@@ -87,7 +87,8 @@ book with no barcode, search by title on the same page.
    - **You'll see** `+ 978… added “Title” …` and a Notion link for each.
    - **`? … looks like it's already here as “…”`**: a book with that title
      exists under another ISBN. It's usually the same book. Put the new
-     ISBN in that page's ISBN-13 field in Notion instead.
+     ISBN in that page's ISBN-13 field in Notion instead. If it really is a
+     different book, add `--force`.
    - **A book nobody knows** goes in as "ISBN 978…". Add `--title "…"` (and
      `--publisher "…"`), or rename it in Notion.
 2. [Publish](#publish).
@@ -108,8 +109,9 @@ time, on the phone, at library.wjerk.shop/scan.
      empty.
    - **A book Notion doesn't have**: **Add it to the library**.
 3. When the walk is done, the books Notion has but nobody has seen are the
-   missing ones. In Notion, make a view of the books filtered to *Last seen
-   is empty* (or before the day the walk started).
+   missing ones: the **🔍 Not seen yet** view in Notion lists them, by
+   Where. (For a second walk later, filter Last seen to before the day it
+   started.)
 
 ---
 

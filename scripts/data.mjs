@@ -20,7 +20,6 @@ const root = path.resolve(import.meta.dirname, '..');
 const out = path.join(root, 'src/lib/data/library.json');
 const cachePath = path.join(root, 'data/openlibrary.json');
 
-loadEnv(path.join(root, '.env'));
 const useSeed = process.argv.includes('--seed');
 // Without the token this would quietly build the 134-book sample, and the
 // next push would publish it in place of the whole library.
@@ -89,38 +88,9 @@ function readSeed() {
 }
 
 import { DS, roomOf } from './lib/ids.mjs';
+import { api as notion, queryAll, text, titleOf } from './lib/notion.mjs';
+import { isbn13, to10 } from './lib/isbn.mjs';
 import { typeset } from './lib/typeset.mjs';
-
-async function notion(method, url, body) {
-	for (let attempt = 0; ; attempt++) {
-		const res = await fetch(`https://api.notion.com/v1/${url}`, {
-			method,
-			headers: {
-				Authorization: `Bearer ${process.env.NOTION_TOKEN}`,
-				'Notion-Version': '2025-09-03',
-				'Content-Type': 'application/json'
-			},
-			body: body && JSON.stringify(body)
-		});
-		if (res.status === 429 && attempt < 5) {
-			await sleep(Number(res.headers.get('retry-after') ?? 1) * 1000);
-			continue;
-		}
-		if (!res.ok) throw new Error(`Notion ${res.status} on ${url}: ${await res.text()}`);
-		return res.json();
-	}
-}
-
-async function queryAll(dataSource) {
-	const pages = [];
-	let cursor;
-	do {
-		const r = await notion('POST', `data_sources/${dataSource}/query`, { page_size: 100, start_cursor: cursor });
-		pages.push(...r.results);
-		cursor = r.has_more ? r.next_cursor : undefined;
-	} while (cursor);
-	return pages;
-}
 
 // A page's relation list stops at 25 entries; past that, ask for the rest.
 async function relation(page, name) {
@@ -138,8 +108,6 @@ async function relation(page, name) {
 	return ids;
 }
 
-const text = (p) => (p?.title ?? p?.rich_text ?? []).map((t) => t.plain_text).join('').trim();
-const titleOf = (page) => text(Object.values(page.properties).find((p) => p.type === 'title'));
 const bare = (id) => id.replaceAll('-', '');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -425,45 +393,10 @@ function joinNames(list) {
 
 // ISBNs were stored as numbers, so leading zeros and a trailing X are gone,
 // and a few are typos. Keep only ones whose check digit works out.
+// An ISBN as the site shows it: both forms, or null when it isn't one.
 function normalizeIsbn(s) {
-	const d = (s ?? '').replace(/\D/g, '');
-	if (!d) return null;
-	const tries = [];
-	if (d.length === 13 && d.startsWith('977')) return null; // a magazine's ISSN barcode, not an ISBN
-	if (d.length === 13) tries.push(d);
-	if (d.length === 12) tries.push('9' + d);
-	if (d.length <= 10) {
-		tries.push(d.padStart(10, '0'));
-		if (d.length <= 9) tries.push(d.padStart(9, '0') + 'X');
-	}
-	for (const t of tries) {
-		if (t.length === 13 && valid13(t)) return { isbn13: t, isbn10: t.startsWith('978') ? to10(t) : null };
-		if (t.length === 10 && valid10(t)) return { isbn10: t, isbn13: to13(t) };
-	}
-	return null;
-}
-function valid10(s) {
-	let sum = 0;
-	for (let i = 0; i < 10; i++) sum += (s[i] === 'X' ? 10 : Number(s[i])) * (10 - i);
-	return sum % 11 === 0;
-}
-function valid13(s) {
-	let sum = 0;
-	for (let i = 0; i < 13; i++) sum += Number(s[i]) * (i % 2 ? 3 : 1);
-	return sum % 10 === 0;
-}
-function to13(isbn10) {
-	const core = '978' + isbn10.slice(0, 9);
-	let sum = 0;
-	for (let i = 0; i < 12; i++) sum += Number(core[i]) * (i % 2 ? 3 : 1);
-	return core + ((10 - (sum % 10)) % 10);
-}
-function to10(isbn13) {
-	const core = isbn13.slice(3, 12);
-	let sum = 0;
-	for (let i = 0; i < 9; i++) sum += Number(core[i]) * (10 - i);
-	const c = (11 - (sum % 11)) % 11;
-	return core + (c === 10 ? 'X' : c);
+	const i = isbn13(s);
+	return i ? { isbn13: i, isbn10: to10(i) } : null;
 }
 
 function slugify(t) {
@@ -484,11 +417,3 @@ function hash(s) {
 const round = (n) => Math.round(n * 100) / 100;
 
 await main();
-
-function loadEnv(file) {
-	if (!fs.existsSync(file)) return;
-	for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
-		const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/);
-		if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
-	}
-}

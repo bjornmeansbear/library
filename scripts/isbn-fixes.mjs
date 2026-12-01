@@ -14,24 +14,9 @@
 // Anything else is a list of editions to check against the copyright page.
 import fs from 'node:fs';
 import { DS, queryAll, text, titleOf } from './lib/notion.mjs';
+import { get as ol } from './lib/openlibrary.mjs';
+import { valid13, valid10, to13 } from './lib/isbn.mjs';
 
-const UA = { 'User-Agent': 'library-site-build (static site generator)' };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function ol(path) {
-	for (let attempt = 0; attempt < 3; attempt++) {
-		try {
-			const r = await fetch(`https://openlibrary.org${path}`, { headers: UA });
-			await sleep(350);
-			if (r.ok) return await r.json();
-			if (r.status === 404) return null;
-		} catch { await sleep(1000); }
-	}
-	return null;
-}
-
-const valid13 = (s) => /^97[89]\d{10}$/.test(s) && [...s].reduce((t, d, i) => t + d * (i % 2 ? 3 : 1), 0) % 10 === 0;
-const valid10 = (s) => /^\d{9}[\dX]$/.test(s) && [...s].reduce((t, d, i) => t + (d === 'X' ? 10 : +d) * (10 - i), 0) % 11 === 0;
-const to13 = (s) => { const c = '978' + s.slice(0, 9); return c + (10 - ([...c].reduce((t, d, i) => t + d * (i % 2 ? 3 : 1), 0) % 10)) % 10; };
 const as13 = (s) => (valid13(s) ? s : valid10(s) ? to13(s) : null);
 
 // Every ISBN-13 one slip away from what was typed.

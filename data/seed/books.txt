@@ -5,7 +5,7 @@
 14955aa28d7180d69224fed325d600f4|Caps Lock||14955aa28d7180a98e43d42b057bf32d||||GD Office|
 14a55aa28d718100a717c1403e94ec64|Design Like You Give a Damn||14a55aa28d7181298a3ef8aa6893cbaa|14a55aa28d71812899d4f5c8bdc3d041|2006|9781933045252|GD Office|
 14a55aa28d718100b0d1c71f4322620b|Ecological Design||14a55aa28d7181d08ca5f81c5006f367,14a55aa28d7181f1803ae0aa9dd158ab|14a55aa28d7181c9932ad97a4d1c658f|2007|978||
-14a55aa28d7181079a15faeebdb5ad4e|Cathedral & The Bazaar, The||14a55aa28d7181d8a054deb2240b5ba9|14a55aa28d718168b256dbfac4ba0ca1|1999|780596001087|GD Office|
+14a55aa28d7181079a15faeebdb5ad4e|Cathedral & The Bazaar, The||14a55aa28d7181d8a054deb2240b5ba9|14a55aa28d718168b256dbfac4ba0ca1|1999|9780596001087|GD Office|
 14a55aa28d718109a278fdc1e68c7c2d|Creating Motion Graphics with After Effects||14a55aa28d71819a9657da0fd18326c9|14a55aa28d7181479ce3d8e7dadbbda7|0||GD Office|
 14a55aa28d71810d84aad442939b0e6b|Art of the Printed Book: 1455-1955|||14a55aa28d71811fb2fdd21696bbacf5|1973||GD Office|
 14a55aa28d71810fb37afd75d9fb0fcc|Autobiografia Conocimentos Y Recuerdos Sobre El Arte De La Encuadernacion||15255aa28d7180469a1be6fc31e5ff23||1986|8450550874|GD Office|Autobiografía. Conocimientos y recuerdos sobre el arte de la encuadernación. Palomino Olalla, Antolín. Publicado por Imprenta Artesanal del Ayuntamiento de Madrid, Madrid (1986)
@@ -22,7 +22,7 @@
 14a55aa28d7181378b94c8b9b5b12ccc|Cartographies of Time: A History of the Timeline||14a55aa28d71814889a6d1da222cc78f,14a55aa28d7181529c7de3ed0695b2e6|14a55aa28d718121bf7fc835dab761f7|2012|9781616890582|GD Office|
 14a55aa28d7181389371e97a077c9e3f|The Art of Computer Designing: A Black and White Approach||14a55aa28d7181308b2ac00bcf8e70af|14a55aa28d7181018e41c19c8e53ceff,14a55aa28d7181d8a512d8de29b70369|1993|9784766107364|GD Office|
 14a55aa28d718138a719ccf0fc8752ca|Beautiful Evidence||14a55aa28d71819caa2ad368ad6b95ea|14a55aa28d71810bbf3bc23dcc79be8c|2006|9780961392178|GD Office|
-14a55aa28d71813daff2d0377ada9ad4|Dirty Furniture 1: Couch|When Design Leaves the Showroom|||0|20557051|GD Office|
+14a55aa28d71813daff2d0377ada9ad4|Dirty Furniture 1: Couch|When Design Leaves the Showroom|||0|9780020557050|GD Office|
 14a55aa28d718141a213d57ae9db80e8|American Signs: Form and Meaning on Route 66||14a55aa28d7181a8955ad1adb5ffdb39|14a55aa28d7181659486c5c6e3f26b3c|2002|9781580931199|GD Office|
 14a55aa28d7181458a38fa5f1722f2d8|Design is the Problem: The Future of Design Must be Sustainable||14a55aa28d71816b841fdf1b2e09975f|14a55aa28d718102a8cee651facbdea2|2009|9781933820002|GD Office|
 14a55aa28d718149a41ce7d0ccec270c|Cancer Edipemiology in Older Adolecents and Young Adults 15 to 29 Years of Age||14a55aa28d7181e58011c4b01286de81|14a55aa28d7181908adcd0a03a6e3a0a|2006||GD Office|
@@ -86,7 +86,7 @@
 14a55aa28d7181b89c5bf003857ba38d|D.I.Y.: Design it Yourself||14a55aa28d7181a39decf5237cb16f40|14a55aa28d718121bf7fc835dab761f7|2006|9781568985527|GD Office|
 14a55aa28d7181bbbc26f835f3e71337|Basic Design: The Dynamics of Visual Form||14a55aa28d718133adf4e0acee57f2b3|14a55aa28d71818d8f18d48ca5eb6ecd|1965|442111053|GD Office|
 14a55aa28d7181bc87cbdf55ed23916a|Common Wealth: Economics for a Crowded Planet||14a55aa28d71812ca690fbfb3c6ce4c1|14a55aa28d7181c5a8bbe965c01baaab,14a55aa28d7181d8a512d8de29b70369|2008|9781594201271|GD Office|
-14a55aa28d7181be95e6fd8f92e324c1|Aristotle for Everybody||14a55aa28d71818bb030fa1d6562db71|14a55aa28d7181a5842ee9dfefedb2aa|1978|25031007|GD Office|
+14a55aa28d7181be95e6fd8f92e324c1|Aristotle for Everybody||14a55aa28d71818bb030fa1d6562db71|14a55aa28d7181a5842ee9dfefedb2aa|1978|9780025031005|GD Office|
 14a55aa28d7181bfa069fa5e51680f6d|Design Studies: Theory and Research in Graphic Design, A Reader||14a55aa28d7181eca3fae4f70b1fb04a|14a55aa28d718121bf7fc835dab761f7|2006|9781658985862|GD Office|
 14a55aa28d7181bfa94ee954184ab430|Design By Numbers||14a55aa28d7181c0ab2bf81f2a5b3634|14a55aa28d7181ffbdf8ca574a6efec8|0||GD Office|
 14a55aa28d7181c8a395dd6e7c2e705a|Beyond Engineering: Essays and Other Attempts to Figure Without Equations||14a55aa28d71815b81e3c14af7e78634|14a55aa28d71817cbd8ccfa98233a8aa|1986|312077858|GD Office|
@@ -96,7 +96,7 @@
 14a55aa28d7181d0be0dd0cb9b4ee377|20 Years: Contemporary Museum||14a55aa28d7181c99892c767e0c89551,14a55aa28d7181c1899ac8cfd08e1d26|14a55aa28d718157b531ed6bb888f7c5|2011|9780970098610|GD Office|
 14a55aa28d7181d2ac84d37d0b7e99f1|Art on the Edge and Over||14a55aa28d7181569c20d5fe443a42dc|14a55aa28d718124b47fd945a7aa2a03,14a55aa28d71813dbec1e58b402f2bab|1996|9780965198813|GD Office|
 14a55aa28d7181d2bf1cd17cd1204366|Design for the Real World||14a55aa28d718103a903dc9b91bb9861|14a55aa28d7181ae913fdc8e98e130c7|1971|394470362|GD Office|
-14a55aa28d7181d5901bc767326f151a|Design Encyclopedia, The||14a55aa28d71815b9aadf3c56813ab2c|14a55aa28d7181cdbd6aeec19fbce3bb|1994|87070012|GD Office|
+14a55aa28d7181d5901bc767326f151a|Design Encyclopedia, The||14a55aa28d71815b9aadf3c56813ab2c|14a55aa28d7181cdbd6aeec19fbce3bb|1994|9780870700125|GD Office|
 14a55aa28d7181d59d0fc3b4ae77e2fe|A Country of Cities: A Manifesto for an Urban America||14a55aa28d718133bd9ef0e00bf96467|14a55aa28d71812899d4f5c8bdc3d041|2013|9781935202172|GD Office|
 14a55aa28d7181d686c5de6351162317|Dirty Furniture 4: closet|When Design Leaves the Showroom||14a55aa28d7181b5a277cc80d2be73c6|2018|9780993351136|GD Office|
 14a55aa28d7181db9848f90870dfbb28|Design: The Invention of Desire||14a55aa28d7181e18047c2633b765bea|14a55aa28d718184bc90f20566c771c6|2016|9780300205091|GD Office|

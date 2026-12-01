@@ -5,7 +5,7 @@
 const UA = { 'User-Agent': 'library-site-build (static site generator)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function get(path) {
+export async function get(path) {
 	for (let attempt = 0; attempt < 3; attempt++) {
 		try {
 			const res = await fetch(`https://openlibrary.org${path}`, { headers: UA, redirect: 'follow' });
@@ -54,35 +54,7 @@ export async function edition(isbn) {
 	};
 }
 
-// ISBN check digits, and 10 → 13.
-export function valid13(s) {
-	if (!/^\d{13}$/.test(s)) return false;
-	let t = 0;
-	for (let i = 0; i < 13; i++) t += Number(s[i]) * (i % 2 ? 3 : 1);
-	return t % 10 === 0;
-}
-export function valid10(s) {
-	if (!/^\d{9}[\dX]$/.test(s)) return false;
-	let t = 0;
-	for (let i = 0; i < 10; i++) t += (s[i] === 'X' ? 10 : Number(s[i])) * (10 - i);
-	return t % 11 === 0;
-}
-export function to13(s10) {
-	const c = '978' + s10.slice(0, 9);
-	let t = 0;
-	for (let i = 0; i < 12; i++) t += Number(c[i]) * (i % 2 ? 3 : 1);
-	return c + ((10 - (t % 10)) % 10);
-}
-// Whatever was typed or scanned → a checked ISBN-13, or null. Nine
-// characters are an SBN, the Standard Book Number on books from before
-// about 1974: the same as the ISBN-10 without its leading 0.
-export function isbn13(input) {
-	const s = String(input).toUpperCase().replace(/[^\dX]/g, '');
-	if (valid13(s)) return s;
-	if (valid10(s)) return to13(s);
-	if (s.length === 9 && valid10('0' + s)) return to13('0' + s);
-	return null;
-}
+export { isbn13 } from './isbn.mjs';
 
 // Open Library's subject headings for an ISBN: the edition's and its work's,
 // which is where most of them live. [] when it doesn't know the book.
