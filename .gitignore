@@ -27,24 +27,10 @@ vite.config.ts.timestamp-*
 .dev.vars
 .dev.vars.*
 
-# Personal to-do lists that link into Notion (rebuilt by scripts/isbn-fixes.mjs)
-ISBN-FIXES.md
-data/isbn-fixes.json
-
 # Kept in git on purpose, though generated: src/lib/data/library.json (the
 # site is built from it, without a Notion token) and data/openlibrary.json
 # (the Open Library cache, so rebuilds don't re-ask about every book).
 
-# The fill plan (rebuilt by npm run fill)
-FILL-PLAN.md
-data/fill-plan.json
-# Tumblr import plans (rebuilt by scripts/once/tumblr-library.mjs)
-SUSTAINABILITIST-PLAN.md
-data/sustainabilitist-plan.json
-data/sustainabilitist-matched.json
-OOKB-PLAN.md
-data/ookb-plan.json
-data/ookb-matched.json
-TAG-PLAN.md
-data/tag-plan.json
-TITLE-TYPOS.md
+# Plans the scripts write for you to read before --apply (fill, tags,
+# isbn-fixes). Not in git: they link into Notion.
+/plans/

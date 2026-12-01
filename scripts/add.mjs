@@ -46,10 +46,8 @@ if (!inputs.length) {
 const books = await queryAll(DS.books);
 const have = new Map();
 for (const p of books) {
-	for (const raw of [text(p.properties['ISBN-13']), p.properties['ISBN']?.number]) {
-		const i = raw != null && raw !== '' ? isbn13(String(raw)) : null;
-		if (i) have.set(i, p);
-	}
+	const i = isbn13(text(p.properties['ISBN-13']));
+	if (i) have.set(i, p);
 }
 const people = await nameIndex('people');
 const publishers = await nameIndex('publishers');

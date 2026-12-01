@@ -1398,7 +1398,7 @@
 			"slug": "american-modernism-graphic-design-1920-to-1960",
 			"title": "American Modernism: Graphic Design, 1920 to 1960",
 			"format": "book",
-			"subtitle": null,
+			"subtitle": "Graphic Design, 1920-1960",
 			"authors": [
 				"R. Roger Remington"
 			],
@@ -2230,8 +2230,10 @@
 			"slug": "art-of-the-printed-book-1455-1955",
 			"title": "Art of the Printed Book: 1455-1955",
 			"format": "book",
-			"subtitle": null,
-			"authors": [],
+			"subtitle": "masterpieces of typography through five centuries from the collections of the Pierpont Morgan Library.",
+			"authors": [
+				"Pierpont Morgan Library"
+			],
 			"publishers": [
 				"The Pierpont Morgan Library"
 			],
@@ -3061,11 +3063,13 @@
 			"authors": [
 				"Anna Held Audette"
 			],
-			"publishers": [],
+			"publishers": [
+				"Shambhala"
+			],
 			"tags": [
 				"Art"
 			],
-			"year": null,
+			"year": "1993",
 			"isbn10": "0877739382",
 			"isbn13": "9780877739388",
 			"bookshopIsbn": null,
@@ -3082,10 +3086,10 @@
 			"tall": "guessed",
 			"thick": "pages",
 			"sized": "pages",
-			"tint": "green-1",
+			"tint": "purple-1",
 			"shelf": "GT1S2",
 			"position": 15,
-			"face": "basteleur"
+			"face": "fraunces"
 		},
 		{
 			"id": "14a55aa28d7181678b9eeabc42cf7f48",
@@ -3117,7 +3121,7 @@
 			"tall": "guessed",
 			"thick": "pages",
 			"sized": "pages",
-			"tint": "purple-2",
+			"tint": "red-2",
 			"shelf": "GT1S2",
 			"position": 10,
 			"face": "work-sans"
@@ -3128,12 +3132,21 @@
 			"title": "Blueprint for Counter Education",
 			"format": "book",
 			"subtitle": null,
-			"authors": [],
-			"publishers": [],
+			"authors": [
+				"Maurice Stein",
+				"Marshall Henrichs",
+				"Paul Cronin",
+				"Adam Michaels",
+				"Jeffrey T. Schnapp",
+				"Larry Miller"
+			],
+			"publishers": [
+				"Inventory Books"
+			],
 			"tags": [
 				"Pedagogy"
 			],
-			"year": null,
+			"year": "2016",
 			"isbn10": "1941753094",
 			"isbn13": "9781941753095",
 			"bookshopIsbn": null,
@@ -3150,10 +3163,10 @@
 			"tall": "guessed",
 			"thick": "pages",
 			"sized": "pages",
-			"tint": "orange-2",
+			"tint": "blue-2",
 			"shelf": "GT1S2",
 			"position": 31,
-			"face": "space-mono"
+			"face": "newsreader"
 		},
 		{
 			"id": "42855aa28d71815c8326d6832223b136",
@@ -3513,7 +3526,7 @@
 			"slug": "caps-lock",
 			"title": "Caps Lock",
 			"format": "book",
-			"subtitle": null,
+			"subtitle": "How Capitalism Took Hold of Graphic Design, and How to Escape from It",
 			"authors": [
 				"Ruben Pater"
 			],
@@ -3521,7 +3534,7 @@
 				"Valiz"
 			],
 			"tags": [],
-			"year": null,
+			"year": "2021",
 			"isbn10": "9492095815",
 			"isbn13": "9789492095817",
 			"bookshopIsbn": null,
@@ -4624,9 +4637,11 @@
 				"Liz Lerman",
 				"John Borstel"
 			],
-			"publishers": [],
+			"publishers": [
+				"Liz Lerman Dance Exchange"
+			],
 			"tags": [],
-			"year": null,
+			"year": "2003",
 			"isbn10": "0972738509",
 			"isbn13": "9780972738507",
 			"bookshopIsbn": null,
@@ -4643,7 +4658,7 @@
 			"tall": "guessed",
 			"thick": "pages",
 			"sized": "pages",
-			"tint": "brown-3",
+			"tint": "pink-3",
 			"shelf": "GT1S2",
 			"position": 34,
 			"face": "gentium"
@@ -4730,11 +4745,13 @@
 			"authors": [
 				"Rian Hughes"
 			],
-			"publishers": [],
+			"publishers": [
+				"Fiell"
+			],
 			"tags": [
 				"OOKB"
 			],
-			"year": null,
+			"year": "2010",
 			"isbn10": "1906863288",
 			"isbn13": "9781906863289",
 			"bookshopIsbn": null,
@@ -4751,10 +4768,10 @@
 			"tall": "guessed",
 			"thick": "pages",
 			"sized": "pages",
-			"tint": "purple-3",
+			"tint": "gray-3",
 			"shelf": null,
 			"position": null,
-			"face": "newsreader"
+			"face": "space-mono"
 		},
 		{
 			"id": "14a55aa28d71812e8054f87e3746ae40",
@@ -4786,10 +4803,10 @@
 			"tall": "guessed",
 			"thick": "pages",
 			"sized": "pages",
-			"tint": "gray-2",
+			"tint": "goldenrod-2",
 			"shelf": "GT1S2",
 			"position": 24,
-			"face": "space-mono"
+			"face": "libre-franklin"
 		},
 		{
 			"id": "14a55aa28d7181b89c5bf003857ba38d",
@@ -11311,7 +11328,7 @@
 			"slug": "how-to-thrive-in-the-next-economy",
 			"title": "How to Thrive in the Next Economy",
 			"format": "book",
-			"subtitle": null,
+			"subtitle": "designing tomorrow’s world today",
 			"authors": [
 				"John Thackara"
 			],
@@ -14120,9 +14137,13 @@
 			"slug": "natur-und-bauen",
 			"title": "Natur und Bauen",
 			"format": "book",
-			"subtitle": null,
-			"authors": [],
-			"publishers": [],
+			"subtitle": "International youth competetion, nature and architecture",
+			"authors": [
+				"Universität Stuttgart."
+			],
+			"publishers": [
+				"Kramer [im Komm.]"
+			],
 			"tags": [],
 			"year": "1977",
 			"isbn10": "3782820266",
@@ -14141,10 +14162,10 @@
 			"tall": "guessed",
 			"thick": "pages",
 			"sized": "pages",
-			"tint": "goldenrod-3",
+			"tint": "brown-3",
 			"shelf": null,
 			"position": null,
-			"face": "work-sans"
+			"face": "eb-garamond"
 		},
 		{
 			"id": "14a55aa28d7181e1bf4ac4e20326368c",
@@ -18452,7 +18473,7 @@
 			"slug": "sustainable-cuisine",
 			"title": "Sustainable Cuisine",
 			"format": "book",
-			"subtitle": null,
+			"subtitle": "White Papers",
 			"authors": [
 				"Earth Pledge"
 			],

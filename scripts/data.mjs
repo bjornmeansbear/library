@@ -1,7 +1,8 @@
 // Builds src/lib/data/library.json, the only data the site reads.
 //
-//   node scripts/data.mjs            Notion if NOTION_TOKEN is set, else the seed
-//   node scripts/data.mjs --seed     always the seed in data/seed/
+//   node scripts/data.mjs            Notion (stops if NOTION_TOKEN isn't set)
+//   node scripts/data.mjs --seed     the small sample in data/seed/ instead
+//   … --force                        write even if many books went missing
 //
 // Three steps:
 //   1. read   Notion (or data/seed/*.txt) into plain records
@@ -20,7 +21,16 @@ const out = path.join(root, 'src/lib/data/library.json');
 const cachePath = path.join(root, 'data/openlibrary.json');
 
 loadEnv(path.join(root, '.env'));
-const useSeed = process.argv.includes('--seed') || !process.env.NOTION_TOKEN;
+const useSeed = process.argv.includes('--seed');
+// Without the token this would quietly build the 134-book sample, and the
+// next push would publish it in place of the whole library.
+if (!useSeed && !process.env.NOTION_TOKEN) {
+	console.error('NOTION_TOKEN is not set (put it in .env). Nothing written.');
+	process.exit(1);
+}
+// Books leave Notion one or two at a time. Many at once means a read went
+// wrong (or the seed), so stop before the site loses them.
+const MAX_DROP = 10;
 
 const cache = fs.existsSync(cachePath) ? JSON.parse(fs.readFileSync(cachePath, 'utf8')) : {};
 // Each book's page on bjornpaedia, by Notion id. Written by library-links.py
@@ -31,6 +41,14 @@ const wiki = fs.existsSync(wikiPath) ? JSON.parse(fs.readFileSync(wikiPath, 'utf
 async function main() {
 	const raw = useSeed ? readSeed() : await readNotion();
 	const library = await build(raw, cache);
+	const before = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')).books.length : 0;
+	if (before - library.books.length > MAX_DROP && !process.argv.includes('--force')) {
+		console.error(
+			`Only ${library.books.length} books, down from ${before}. Nothing written.\n` +
+				`If that's right (books deleted on purpose), run it again with --force.`
+		);
+		process.exit(1);
+	}
 	fs.writeFileSync(cachePath, JSON.stringify(cache, null, '\t') + '\n');
 	fs.mkdirSync(path.dirname(out), { recursive: true });
 	// Keep the old date when nothing else changed, so the nightly sync
@@ -156,7 +174,7 @@ async function readNotion() {
 			year: text(pr['Year']),
 			// The ISBN-13 text column (added 2026-11-26) wins; the old number
 			// column is the fallback until every book has the text one.
-			isbn: text(pr['ISBN-13']) || (pr['ISBN']?.number != null ? String(pr['ISBN'].number) : ''),
+			isbn: text(pr['ISBN-13']),
 			where: pr['Where']?.select?.name ?? '',
 			notes: text(pr['Personal Notes']),
 			// Only when Bookshop.org doesn't sell the edition you own.

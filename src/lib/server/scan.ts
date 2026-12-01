@@ -45,13 +45,8 @@ export function notion(token: string) {
 const plain = (p: any) => (p?.title ?? p?.rich_text ?? []).map((t: any) => t.plain_text).join('').trim();
 const titleOf = (page: Page) => plain(Object.values(page.properties).find((p: any) => p.type === 'title'));
 const rich = (s: string) => ({ rich_text: [{ text: { content: s } }] });
-// The page that already has this ISBN, in ISBN-13 or the old ISBN number field.
-const withIsbn = (books: Page[], isbn: string) =>
-	books.find((p) =>
-		[plain(p.properties['ISBN-13']), p.properties['ISBN']?.number].some(
-			(raw) => raw != null && raw !== '' && isbn13(String(raw)) === isbn
-		)
-	);
+// The page that already has this ISBN.
+const withIsbn = (books: Page[], isbn: string) => books.find((p) => isbn13(plain(p.properties['ISBN-13'])) === isbn);
 // A leading "The"/"A" and anything after a colon don't count when matching titles.
 const titleKey = (t: string) => nameKey(t.replace(/^(the|a|an)\s+/i, '').split(/[:(]/)[0]);
 
@@ -87,7 +82,7 @@ export async function lookup(token: string, input: string) {
 	const [ctx, known] = await Promise.all([context(notion(token)), whatIsKnown(isbn)]);
 	const { where, formats, shelves } = ctx;
 	const same = withIsbn(ctx.books, isbn);
-	if (same) return { isbn, where, formats, shelves, have: { title: titleOf(same), url: same.url } };
+	if (same) return { isbn, where, formats, shelves, have: pageInfo(same) };
 	return { isbn, where, formats, shelves, book: known.book, twin: twinOf(ctx.books, known.book.title) };
 }
 
@@ -132,7 +127,38 @@ function twinOf(books: Page[], title: string | null) {
 		const a = titleKey(titleOf(p));
 		return a.length > 3 && (a === b || (b.startsWith(a) && a.length > 12) || (a.startsWith(b) && b.length > 12));
 	});
-	return p ? { title: titleOf(p), url: p.url } : null;
+	return p ? pageInfo(p) : null;
+}
+
+// What /scan shows about a book already in Notion: enough to mark it seen.
+function pageInfo(p: Page) {
+	return {
+		id: p.id,
+		title: titleOf(p),
+		url: p.url,
+		shelf: (p.properties['🗄️ Shelf']?.relation?.[0]?.id as string) ?? null,
+		seen: (p.properties['Last seen']?.date?.start as string) ?? null
+	};
+}
+
+// Inventory: the book is on this shelf today. Stamps Last seen, and moves
+// its Shelf and Where to what was picked. With an ISBN (a scanned barcode
+// on a book Notion has under no ISBN or another one), puts that in ISBN-13
+// too, but only if ISBN-13 is empty: it never overwrites a typed one.
+export async function seen(token: string, o: { id: string; shelf?: string; where?: string; isbn?: string; today: string }) {
+	const n = notion(token);
+	const page = (await n.api('GET', `pages/${o.id}`)) as Page;
+	const props: Record<string, any> = { 'Last seen': { date: { start: o.today } } };
+	if (o.shelf) props['🗄️ Shelf'] = { relation: [{ id: o.shelf }] };
+	if (o.where) props['Where'] = { select: { name: o.where } };
+	let isbnSet = false;
+	const isbn = o.isbn ? isbn13(o.isbn) : null;
+	if (isbn && !plain(page.properties['ISBN-13'])) {
+		props['ISBN-13'] = rich(isbn);
+		isbnSet = true;
+	}
+	await n.api('PATCH', `pages/${o.id}`, { properties: props });
+	return { seen: { title: titleOf(page), url: page.url, isbnSet } };
 }
 
 // For a book with no ISBN: editions the Library of Congress has (each with

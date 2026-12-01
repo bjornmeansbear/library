@@ -1,6 +1,6 @@
 // Fill in missing details in Notion from Open Library, by ISBN-13.
 //
-//   npm run fill             look everything up, write FILL-PLAN.md to read
+//   npm run fill             look everything up, write plans/FILL-PLAN.md to read
 //   npm run fill -- --apply  write exactly that plan to Notion
 //
 // Only ever fills EMPTY fields: Subtitle, Year, Author, Publisher and LOC
@@ -8,15 +8,15 @@
 // publishers are matched against the existing pages (ignoring case,
 // punctuation and "Inc."/"Press"); a page is created only when there's no
 // match, and the plan marks those "(new)". To skip a change, delete it from
-// data/fill-plan.json before applying.
+// plans/fill-plan.json before applying.
 import fs from 'node:fs';
 import path from 'node:path';
 import { DS, api, queryAll, text, titleOf, rich, nameIndex, findOrCreate, nameKey } from './lib/notion.mjs';
 import { edition } from './lib/openlibrary.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const planJson = path.join(root, 'data/fill-plan.json');
-const planMd = path.join(root, 'FILL-PLAN.md');
+const planJson = path.join(root, 'plans/fill-plan.json');
+const planMd = path.join(root, 'plans/FILL-PLAN.md');
 const cachePath = path.join(root, 'data/openlibrary-editions.json');
 
 if (process.argv.includes('--apply')) await applyPlan();
@@ -69,6 +69,7 @@ async function makePlan() {
 	}
 
 	fs.writeFileSync(cachePath, JSON.stringify(cache, null, '\t') + '\n');
+	fs.mkdirSync(path.dirname(planJson), { recursive: true });
 	fs.writeFileSync(planJson, JSON.stringify(plan, null, '\t') + '\n');
 
 	const count = (k) => plan.filter((r) => r.changes[k]).length;
@@ -97,11 +98,11 @@ Open Library has details for **${plan.length} books** that are empty in Notion. 
 
 ${looked} books with an ISBN-13 had something missing; Open Library didn't know ${unknown} of them.
 
-**To write it:** \`npm run fill -- --apply\`. To leave a change out, delete it from \`data/fill-plan.json\` first.
+**To write it:** \`npm run fill -- --apply\`. To leave a change out, delete it from \`plans/fill-plan.json\` first.
 
 ${plan.map(show).join('\n')}
 `);
-	console.log(`plan: ${plan.length} books (${count('subtitle')} subtitles, ${count('year')} years, ${count('authors')} authors, ${count('publisher')} publishers, ${count('lcc')} call numbers, ${newNames.size} new names) → FILL-PLAN.md`);
+	console.log(`plan: ${plan.length} books (${count('subtitle')} subtitles, ${count('year')} years, ${count('authors')} authors, ${count('publisher')} publishers, ${count('lcc')} call numbers, ${newNames.size} new names) → plans/FILL-PLAN.md`);
 }
 
 async function applyPlan() {

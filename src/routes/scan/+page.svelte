@@ -9,7 +9,9 @@
 	import type { Book } from '#lib/library.ts';
 
 	type Book_ = { title: string | null; subtitle: string | null; authors: string[]; publisher: string | null; year: string | null; pages: number | null; heightCm?: number | null; widthCm?: number | null };
-	type Result = Book_ & { source: string; twin: { title: string; url: string } | null };
+	/** A book already in Notion. */
+	type Have = { id: string; title: string; url: string; shelf: string | null; seen: string | null };
+	type Result = Book_ & { source: string; twin: Have | null };
 	type ShelfOption = { id: string; name: string; room: string; where: string };
 	type Found = {
 		isbn?: string;
@@ -19,9 +21,9 @@
 		where?: string[];
 		formats?: string[];
 		shelves?: ShelfOption[];
-		have?: { title: string; url: string };
+		have?: Have;
 		book?: Book_;
-		twin?: { title: string; url: string } | null;
+		twin?: Have | null;
 	};
 
 	const KEY = 'library-scan-key', WHERE = 'library-scan-where', SHELF = 'library-scan-shelf';
@@ -180,6 +182,32 @@
 		busy = adding = false;
 	}
 
+	// Inventory: a book already here is on the picked shelf today. For a
+	// twin (the same title under no ISBN or another), the scanned ISBN goes
+	// on that page too, if its ISBN-13 is empty.
+	async function markSeen(book: Have, withIsbn = false) {
+		busy = adding = true;
+		status = '';
+		try {
+			const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, on this phone's clock
+			const r = (await call('POST', { seen: book.id, shelf, where, today, isbn: withIsbn ? found?.isbn : undefined })) as {
+				seen: { title: string; isbnSet: boolean };
+			};
+			localStorage.setItem(WHERE, where);
+			localStorage.setItem(SHELF, shelf);
+			const on = found?.shelves?.find((s) => s.id === shelf)?.name;
+			status = `Seen: “${r.seen.title}”${on ? `, on ${on}` : ''}${r.seen.isbnSet ? ', with its ISBN' : ''}. Next one.`;
+			found = null;
+			isbn = '';
+		} catch (e) {
+			status = (e as Error).message;
+		}
+		busy = adding = false;
+	}
+
+	const shelfName = (id: string | null) => found?.shelves?.find((s) => s.id === id)?.name;
+	const when = (d: string) => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
 	function saveKey(e: SubmitEvent) {
 		e.preventDefault();
 		key = keyInput.trim();
@@ -271,7 +299,14 @@
 		<p class="mt-4 min-h-6 text-sm" aria-live="polite">{status}</p>
 
 		{#if found?.have}
-			<p class="mt-2">Already in the library: <a href={found.have.url}>{found.have.title}</a>.</p>
+			<div class="mt-2">
+				<p class="m-0">Already in the library: <a href={found.have.url}>{found.have.title}</a>.</p>
+				<p class="mt-1 mb-0 text-sm">
+					{shelfName(found.have.shelf) ? `Notion has it on ${shelfName(found.have.shelf)}.` : 'Notion has no shelf for it.'}
+					{found.have.seen ? `Last seen ${when(found.have.seen)}.` : 'Not seen in an inventory yet.'}
+				</p>
+				{@render controls(found.have)}
+			</div>
 		{:else if (found?.isbn || found?.picked) && found.book}
 			<div class="mt-8">
 				<BookCard book={asBook(found)}>
@@ -281,7 +316,7 @@
 						{/if}
 					{/snippet}
 					{#snippet bottom()}
-						{@render controls()}
+						{@render controls(null)}
 					{/snippet}
 				</BookCard>
 			</div>
@@ -313,11 +348,13 @@
 	{/if}
 </main>
 
-{#snippet controls()}
+<!-- Shelf, Where and Format, then the stamp: "Seen here" for a book
+     already in Notion (`have`), "Add it" for a new one. -->
+{#snippet controls(have: Have | null)}
 	<div class="mt-6 flex flex-col gap-4 border-t-2 border-[var(--wjerk-black)] pt-4">
-		{#if found?.twin}
+		{#if found?.twin && !have}
 			<p class="m-0 text-sm">
-				This might already be here as <a href={found.twin.url}>{found.twin.title}</a>{found.picked ? '' : ', under another ISBN'}.
+				This might already be here as <a href={found.twin.url}>{found.twin.title}</a>{found.picked ? '' : ', under another ISBN or none'}.
 			</p>
 		{/if}
 		<div class="flex flex-wrap gap-x-4 gap-y-3">
@@ -339,19 +376,34 @@
 					{#each found?.where ?? [] as w (w)}<option value={w}>{w}</option>{/each}
 				</select>
 			</label>
+			{#if !have}
 			<label class="flex flex-[0_1_9rem] flex-col gap-1 text-sm">
 				It’s a
 				<select bind:value={format} class="w-full border-2 border-[var(--wjerk-black)] bg-[var(--wjerk-white)] px-2 py-2 text-base text-[var(--wjerk-black)]">
 					{#each found?.formats?.length ? found.formats : ['Book'] as f (f)}<option value={f}>{f}</option>{/each}
 				</select>
 			</label>
+			{/if}
 		</div>
-		<button type="button" class="stamp-all self-start" onclick={addIt} aria-busy={adding}
-			disabled={busy}>
-			{adding ? 'Adding it…' : 'Add it to the library'}
-		</button>
+		{#if have}
+			<button type="button" class="stamp-all self-start" onclick={() => markSeen(have)} aria-busy={adding} disabled={busy}>
+				{adding ? 'Marking it…' : 'Seen here'}
+			</button>
+		{:else}
+			<div class="flex flex-wrap gap-3">
+				<button type="button" class="stamp-all" onclick={addIt} aria-busy={adding} disabled={busy}>
+					{adding && !found?.twin ? 'Adding it…' : 'Add it to the library'}
+				</button>
+				{#if found?.twin && found.isbn && !found.picked}
+					<button type="button" class="border-2 border-[var(--wjerk-black)] bg-[var(--wjerk-white)] px-4 py-2 text-base font-semibold text-[var(--wjerk-black)] hover:bg-[var(--wjerk-black)] hover:text-[var(--wjerk-white)]"
+						onclick={() => markSeen(found!.twin!, true)} disabled={busy}>
+						It’s that one: seen here, with this ISBN
+					</button>
+				{/if}
+			</div>
+		{/if}
 		<p class="m-0 text-sm" role="status">
-			{#if adding}Finding its size and putting it in Notion. This takes a few seconds.{:else if status && found}{status}{/if}
+			{#if adding && !have}Finding its size and putting it in Notion. This takes a few seconds.{:else if status && found}{status}{/if}
 		</p>
 	</div>
 {/snippet}

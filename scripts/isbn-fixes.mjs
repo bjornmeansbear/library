@@ -1,4 +1,4 @@
-// Finds an ISBN-13 for every book that has none, and writes ISBN-FIXES.md:
+// Finds an ISBN-13 for every book that has none, and writes plans/ISBN-FIXES.md:
 // what it's sure of (as `isbn:` lines to paste into fixes.txt), what needs
 // the book in hand, and what doesn't need an ISBN at all. Changes nothing.
 //
@@ -6,7 +6,7 @@
 //
 // For each book without an ISBN-13 it asks Open Library for the work's
 // editions, then tries two ways to be sure which one is yours:
-//   - a typo in the old ISBN column: one digit wrong, missing, extra or two
+//   - a typo in Old ISBN (what the retired number column held): one digit wrong, missing, extra or two
 //     swapped, a lost leading 0 or X, a "978" typed as "970" — repaired only
 //     when the result is one of this work's real ISBNs
 //   - your edition: the one edition whose publisher and year match what
@@ -63,7 +63,7 @@ const todo = all
 		title: titleOf(p),
 		url: p.url,
 		format: p.properties.Format?.select?.name ?? '',
-		old: p.properties.ISBN?.number ? String(p.properties.ISBN.number) : '',
+		old: text(p.properties['Old ISBN']).replace(/[^\dX]/gi, '').toUpperCase(),
 		authors: (p.properties.Author?.relation ?? []).map((r) => people.get(r.id)).filter(Boolean),
 		publisher: (p.properties.Publisher?.relation ?? []).map((r) => pubs.get(r.id)).filter(Boolean)[0] ?? '',
 		year: text(p.properties.Year).replace(/^0$/, '')
@@ -77,7 +77,7 @@ const rows = [];
 for (const [n, b] of todo.entries()) {
 	process.stdout.write(`\r${n + 1}/${todo.length} `);
 	if (NO_ISBN(b)) { rows.push({ ...b, verdict: 'none-needed' }); continue; }
-	if (as13(b.old)) { rows.push({ ...b, verdict: 'sure', isbn: as13(b.old), why: 'the old ISBN column has it' }); continue; }
+	if (as13(b.old)) { rows.push({ ...b, verdict: 'sure', isbn: as13(b.old), why: 'Old ISBN has it' }); continue; }
 
 	// The title before its colon, unless that's too short to mean anything
 	// ("365: AIGA Year in Design 28" would find a book called "365 Days").
@@ -132,7 +132,7 @@ Generated ${new Date().toISOString().slice(0, 10)} by \`npm run isbn-fixes\`: ev
 
 ## 1. Found (${sure.length})
 
-Either a typo in the old ISBN column, repaired to one of the book's real ISBNs, or the only edition from the publisher and year Notion already has. Glance at the list; to write them all, paste these lines into \`fixes.txt\` and run \`npm run fix\`, then \`npm run fix -- --apply\`:
+Either a typo in Old ISBN (what the retired number column held), repaired to one of the book's real ISBNs, or the only edition from the publisher and year Notion already has. Glance at the list; to write them all, paste these lines into \`fixes.txt\` and run \`npm run fix\`, then \`npm run fix -- --apply\`:
 
 \`\`\`
 ${sure.map(lineFor).join('\n')}
@@ -164,6 +164,8 @@ Films, music and journals. Nothing to do.
 
 ${none.map((r) => `- ${link(r)} (${r.format})`).join('\n')}
 `;
-fs.writeFileSync('ISBN-FIXES.md', md);
-fs.writeFileSync('data/isbn-fixes.json', JSON.stringify(rows, null, '\t') + '\n');
-console.log(`found ${sure.length}, check ${choose.length}, not found ${missing.length}, no ISBN needed ${none.length} → ISBN-FIXES.md`);
+const plans = new URL('../plans/', import.meta.url);
+fs.mkdirSync(plans, { recursive: true });
+fs.writeFileSync(new URL('ISBN-FIXES.md', plans), md);
+fs.writeFileSync(new URL('isbn-fixes.json', plans), JSON.stringify(rows, null, '\t') + '\n');
+console.log(`found ${sure.length}, check ${choose.length}, not found ${missing.length}, no ISBN needed ${none.length} → plans/ISBN-FIXES.md`);

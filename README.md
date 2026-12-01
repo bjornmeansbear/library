@@ -41,12 +41,12 @@ there, by ISBN or by a matching title (then it points at the existing page);
 
 ## Fill in what's missing
 
-    npm run fill                 # writes FILL-PLAN.md: what it would add
+    npm run fill                 # writes plans/FILL-PLAN.md: what it would add
     npm run fill -- --apply      # writes exactly that plan to Notion
 
 Fills only empty Subtitle, Year, Author, Publisher and LOC Call Number
 fields from Open Library, by ISBN-13; never changes what you typed. To leave
-a change out, delete it from `data/fill-plan.json` before applying.
+a change out, delete it from `plans/fill-plan.json` before applying.
 
 ## Sizes and page counts
 
@@ -61,7 +61,7 @@ Size from to Measured. Thickness left empty is estimated from Pages.
 
 ## Shelf tags
 
-    npm run tags                 # writes TAG-PLAN.md: suggested tags
+    npm run tags                 # writes plans/TAG-PLAN.md: suggested tags
     npm run tags -- --apply [--maybe m3,m7 | --maybe all]
 
 Suggests your existing shelf tags (Sustainabilitist, Typography, …) from
@@ -89,7 +89,7 @@ catalog knows the height of, A–Z like the shelves.
 - **Copies**: more than one of the same edition (empty means one). One
   page per edition; a different edition gets its own page.
 
-`node scripts/isbn-fixes.mjs` writes `ISBN-FIXES.md` (not in git): every
+`node scripts/isbn-fixes.mjs` writes `plans/ISBN-FIXES.md` (not in git): every
 book whose ISBN needs fixing, with Open Library's suggestion.
 
 ## Bookshop.org

@@ -2,10 +2,11 @@
 // GET  /api/scan?q=…      no ISBN: editions matching a title (and author)
 // POST /api/scan          { isbn, where, format }: add it, whatever is or isn't known
 // POST /api/scan          { book, where, format }: add an edition picked from a search
-// Both need the passphrase (the Worker secret SCAN_KEY) in the x-scan-key header.
+// POST /api/scan          { seen, shelf, where, isbn?, today }: inventory, a book already here is on this shelf
+// All need the passphrase (the Worker secret SCAN_KEY) in the x-scan-key header.
 import { json, error } from '@sveltejs/kit';
 import { env as workerEnv } from 'cloudflare:workers';
-import { lookup, add, search, addFound } from '#lib/server/scan.ts';
+import { lookup, add, search, addFound, seen } from '#lib/server/scan.ts';
 import type { RequestHandler } from './$types';
 
 // The Worker's own variables (its secrets), straight from the runtime.
@@ -33,5 +34,6 @@ export const GET: RequestHandler = async ({ url, request }) => {
 export const POST: RequestHandler = async ({ request }) => {
 	const token = secrets(request);
 	const body = (await request.json()) as any;
+	if (body.seen) return json(await seen(token, { ...body, id: body.seen }));
 	return json(body.book ? await addFound(token, body) : await add(token, body));
 };

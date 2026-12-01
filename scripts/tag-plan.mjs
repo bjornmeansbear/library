@@ -1,7 +1,7 @@
 // Suggest shelf tags for every book, from what Notion and Open Library
 // already know.
 //
-//   npm run tags                      write TAG-PLAN.md (nothing changes in Notion)
+//   npm run tags                      write plans/TAG-PLAN.md (nothing changes in Notion)
 //   npm run tags -- --apply           add the SURE tags
 //   npm run tags -- --apply --maybe 3,7,12   …plus those numbered maybes
 //   npm run tags -- --apply --maybe all      …plus every maybe
@@ -19,8 +19,8 @@ import { DS, api, queryAll, text, titleOf, nameKey } from './lib/notion.mjs';
 import { isbn13, subjects } from './lib/openlibrary.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const planJson = path.join(root, 'data/tag-plan.json');
-const planMd = path.join(root, 'TAG-PLAN.md');
+const planJson = path.join(root, 'plans/tag-plan.json');
+const planMd = path.join(root, 'plans/TAG-PLAN.md');
 const cachePath = path.join(root, 'data/openlibrary-subjects.json');
 
 // The shelves, in the order the plan lists them. `create` ones don't exist
@@ -171,6 +171,7 @@ async function makePlan() {
 	}
 	fs.writeFileSync(cachePath, JSON.stringify(cache, null, '\t') + '\n');
 	const shelves = Object.values(plan);
+	fs.mkdirSync(path.dirname(planJson), { recursive: true });
 	fs.writeFileSync(planJson, JSON.stringify(shelves, null, '\t') + '\n');
 
 	const sureCount = shelves.reduce((a, s) => a + s.sure.length, 0);
@@ -195,7 +196,7 @@ Sure: a call number or subject heading names the subject, or the title says it o
 - or name sure ones to leave out first
 
 ${shelves.map(section).join('\n')}`);
-	console.log(`${sureCount} sure, ${maybeCount} maybe → TAG-PLAN.md`);
+	console.log(`${sureCount} sure, ${maybeCount} maybe → plans/TAG-PLAN.md`);
 	for (const s of shelves) console.log(`  ${s.tag}: ${s.sure.length} sure, ${s.maybe.length} maybe`);
 }
 
