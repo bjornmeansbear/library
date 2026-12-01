@@ -1756,5 +1756,35 @@
 	"9780500518083": {
 		"pages": 192,
 		"dimensions": null
+	},
+	"9781914168130": {
+		"pages": null,
+		"dimensions": null
+	},
+	"9780979465406": {
+		"pages": 104,
+		"dimensions": "9.2 x 6.1 x 0.6 inches"
+	},
+	"9780143130444": {
+		"pages": 240,
+		"dimensions": null
+	},
+	"9780072325737": {
+		"pages": 745,
+		"dimensions": null
+	},
+	"9781941753194": {
+		"pages": 264,
+		"dimensions": null
+	},
+	"9780135334805": {
+		"pages": 991,
+		"dimensions": null
+	},
+	"9780993351112": null,
+	"9780993351150": null,
+	"9780993351143": {
+		"pages": null,
+		"dimensions": null
 	}
 }

@@ -109,7 +109,8 @@
 				"the-chair",
 				"creativity-begins-with-you",
 				"body-art-performing-the-subject",
-				"calculus"
+				"calculus",
+				"chemistry"
 			]
 		},
 		{
@@ -149,7 +150,9 @@
 				"the-design-of-the-unix-operating-system",
 				"the-design-encyclopedia",
 				"design-with-nature",
-				"the-detroit-printing-co-op"
+				"the-detroit-printing-co-op",
+				"dimensions-of-citizenship",
+				"introduction-to-differential-equations-and-dynamical-systems"
 			]
 		},
 		{
@@ -186,7 +189,10 @@
 				"from-me-to-we",
 				"geography-of-home",
 				"free-to-focus",
-				"food-for-thought"
+				"food-for-thought",
+				"drawdown",
+				"dot-dot-dot-15-dot-dot-dot",
+				"do-improvise"
 			]
 		},
 		{
@@ -457,6 +463,11 @@
 			"intro": null
 		},
 		{
+			"name": "Design",
+			"count": 7,
+			"intro": null
+		},
+		{
 			"name": "Circular Economy",
 			"count": 6,
 			"intro": null
@@ -553,11 +564,6 @@
 		},
 		{
 			"name": "Comics",
-			"count": 1,
-			"intro": null
-		},
-		{
-			"name": "Design",
 			"count": 1,
 			"intro": null
 		},
@@ -3677,6 +3683,41 @@
 			"face": "league-gothic"
 		},
 		{
+			"id": "42955aa28d7181988ca2d7fd33be677a",
+			"slug": "chemistry",
+			"title": "Chemistry",
+			"format": "book",
+			"subtitle": "the central science",
+			"authors": [
+				"Theodore L. Brown"
+			],
+			"publishers": [
+				"Prentice Hall"
+			],
+			"tags": [],
+			"year": "1997",
+			"isbn10": "0135334802",
+			"isbn13": "9780135334805",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 991,
+			"height": 10.24,
+			"thickness": 2.63,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "goldenrod-2",
+			"shelf": "GT1S2",
+			"position": 39,
+			"face": "gentium"
+		},
+		{
 			"id": "42555aa28d71816ab9e4e06b8cd6305a",
 			"slug": "chesapeake-bay",
 			"title": "Chesapeake Bay",
@@ -4581,7 +4622,7 @@
 			"isbn13": null,
 			"bookshopIsbn": null,
 			"onBookshop": null,
-			"copies": null,
+			"copies": 2,
 			"series": null,
 			"where": "GD Office",
 			"notes": null,
@@ -6362,6 +6403,44 @@
 			"face": "league-gothic"
 		},
 		{
+			"id": "42955aa28d7181439a4fe8ccaf157c3b",
+			"slug": "dimensions-of-citizenship",
+			"title": "Dimensions of Citizenship",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Ann Lui",
+				"Niall Atkinson",
+				"Bill Brown",
+				"Ingrid Burrington"
+			],
+			"publishers": [
+				"Inventory Books"
+			],
+			"tags": [],
+			"year": "2018",
+			"isbn10": "1941753191",
+			"isbn13": "9781941753194",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 264,
+			"height": 7.09,
+			"thickness": 0.81,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "blue-2",
+			"shelf": "GT1S3",
+			"position": 34,
+			"face": "newsreader"
+		},
+		{
 			"id": "14a55aa28d71813daff2d0377ada9ad4",
 			"slug": "dirty-furniture-1-couch",
 			"title": "Dirty Furniture 1: Couch",
@@ -6371,7 +6450,9 @@
 			"publishers": [
 				"Dirty Furniture"
 			],
-			"tags": [],
+			"tags": [
+				"Design"
+			],
 			"year": null,
 			"isbn10": "0020557051",
 			"isbn13": "9780020557050",
@@ -6383,12 +6464,12 @@
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": null,
-			"height": 9.03,
-			"thickness": 0.92,
-			"measured": false,
-			"tall": "guessed",
-			"thick": "guessed",
-			"sized": "guessed",
+			"height": 9.06,
+			"thickness": 0.43,
+			"measured": true,
+			"tall": "measured",
+			"thick": "measured",
+			"sized": "measured",
 			"tint": "green-2",
 			"shelf": "GT2S1",
 			"position": 11,
@@ -6399,15 +6480,17 @@
 			"slug": "dirty-furniture-2-table",
 			"title": "Dirty Furniture 2: Table",
 			"format": "journal",
-			"subtitle": null,
+			"subtitle": "When Design Leaves the Showroom",
 			"authors": [],
 			"publishers": [
 				"Dirty Furniture"
 			],
-			"tags": [],
+			"tags": [
+				"Design"
+			],
 			"year": null,
-			"isbn10": null,
-			"isbn13": null,
+			"isbn10": "0993351115",
+			"isbn13": "9780993351112",
 			"bookshopIsbn": null,
 			"onBookshop": null,
 			"copies": null,
@@ -6416,12 +6499,12 @@
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": null,
-			"height": 8.66,
-			"thickness": 0.97,
-			"measured": false,
-			"tall": "guessed",
-			"thick": "guessed",
-			"sized": "guessed",
+			"height": 9.06,
+			"thickness": 0.47,
+			"measured": true,
+			"tall": "measured",
+			"thick": "measured",
+			"sized": "measured",
 			"tint": "green-2",
 			"shelf": "GT2S1",
 			"position": 16,
@@ -6437,7 +6520,9 @@
 			"publishers": [
 				"Dirty Furniture"
 			],
-			"tags": [],
+			"tags": [
+				"Design"
+			],
 			"year": "2018",
 			"isbn10": "0993351123",
 			"isbn13": "9780993351129",
@@ -6449,12 +6534,12 @@
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": null,
-			"height": 8.11,
-			"thickness": 1.08,
-			"measured": false,
-			"tall": "guessed",
-			"thick": "guessed",
-			"sized": "guessed",
+			"height": 9.06,
+			"thickness": 0.43,
+			"measured": true,
+			"tall": "measured",
+			"thick": "measured",
+			"sized": "measured",
 			"tint": "green-2",
 			"shelf": "GT2S1",
 			"position": 13,
@@ -6470,7 +6555,9 @@
 			"publishers": [
 				"Dirty Furniture"
 			],
-			"tags": [],
+			"tags": [
+				"Design"
+			],
 			"year": "2018",
 			"isbn10": "0993351131",
 			"isbn13": "9780993351136",
@@ -6482,12 +6569,12 @@
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": null,
-			"height": 7.8,
-			"thickness": 0.68,
-			"measured": false,
-			"tall": "guessed",
-			"thick": "guessed",
-			"sized": "guessed",
+			"height": 9.06,
+			"thickness": 0.47,
+			"measured": true,
+			"tall": "measured",
+			"thick": "measured",
+			"sized": "measured",
 			"tint": "green-2",
 			"shelf": "GT2S1",
 			"position": 12,
@@ -6498,15 +6585,17 @@
 			"slug": "dirty-furniture-5-phone",
 			"title": "Dirty Furniture 5: Phone",
 			"format": "journal",
-			"subtitle": "When Design Leaves the Showroom",
+			"subtitle": "The Real Life Design Reader",
 			"authors": [],
 			"publishers": [
 				"Dirty Furniture"
 			],
-			"tags": [],
+			"tags": [
+				"Design"
+			],
 			"year": null,
-			"isbn10": null,
-			"isbn13": null,
+			"isbn10": "099335114X",
+			"isbn13": "9780993351143",
 			"bookshopIsbn": null,
 			"onBookshop": null,
 			"copies": null,
@@ -6515,12 +6604,12 @@
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": null,
-			"height": 9.72,
-			"thickness": 1.08,
-			"measured": false,
-			"tall": "guessed",
-			"thick": "guessed",
-			"sized": "guessed",
+			"height": 7.72,
+			"thickness": 0.33,
+			"measured": true,
+			"tall": "measured",
+			"thick": "measured",
+			"sized": "measured",
 			"tint": "green-2",
 			"shelf": "GT2S1",
 			"position": 14,
@@ -6531,15 +6620,17 @@
 			"slug": "dirty-furniture-6-bed",
 			"title": "Dirty Furniture 6: Bed",
 			"format": "journal",
-			"subtitle": "When Design Leaves the Showroom",
+			"subtitle": "The Real Life Design Reader",
 			"authors": [],
 			"publishers": [
 				"Dirty Furniture"
 			],
-			"tags": [],
+			"tags": [
+				"Design"
+			],
 			"year": null,
-			"isbn10": null,
-			"isbn13": null,
+			"isbn10": "0993351158",
+			"isbn13": "9780993351150",
 			"bookshopIsbn": null,
 			"onBookshop": null,
 			"copies": null,
@@ -6548,12 +6639,12 @@
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": null,
-			"height": 9.29,
-			"thickness": 0.88,
-			"measured": false,
-			"tall": "guessed",
-			"thick": "guessed",
-			"sized": "guessed",
+			"height": 7.72,
+			"thickness": 0.47,
+			"measured": true,
+			"tall": "measured",
+			"thick": "measured",
+			"sized": "measured",
 			"tint": "green-2",
 			"shelf": "GT2S1",
 			"position": 15,
@@ -6704,6 +6795,41 @@
 			"face": "bricolage"
 		},
 		{
+			"id": "42955aa28d71818692e5fac6e0b7927d",
+			"slug": "do-improvise",
+			"title": "Do Improvise",
+			"format": "book",
+			"subtitle": "Less Push. More Pause. Better Results. a New Approach to Work .",
+			"authors": [
+				"Robert Poynton"
+			],
+			"publishers": [
+				"Do Book Co."
+			],
+			"tags": [],
+			"year": "2023",
+			"isbn10": "1914168135",
+			"isbn13": "9781914168130",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 8.98,
+			"thickness": 1.03,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "pink-1",
+			"shelf": "GT2S1",
+			"position": 24,
+			"face": "space-mono"
+		},
+		{
 			"id": "14a55aa28d7181a6ab0bcc61709af689",
 			"slug": "do-it-scenarios-of-the-revolution",
 			"title": "Do It! Scenarios of the Revolution",
@@ -6775,6 +6901,41 @@
 			"face": "newsreader"
 		},
 		{
+			"id": "42955aa28d71818e8e90d32bc324fe46",
+			"slug": "dot-dot-dot-15-dot-dot-dot",
+			"title": "Dot Dot Dot 15 (Dot Dot Dot)",
+			"format": "journal",
+			"subtitle": null,
+			"authors": [
+				"Stuart Bailey"
+			],
+			"publishers": [
+				"Princeton Architectural Press"
+			],
+			"tags": [],
+			"year": "2007",
+			"isbn10": "0979465400",
+			"isbn13": "9780979465406",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 104,
+			"height": 9.21,
+			"thickness": 0.59,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "pink-2",
+			"shelf": "GT2S1",
+			"position": 23,
+			"face": "league-gothic"
+		},
+		{
 			"id": "14a55aa28d718182b32ae88907eecb5a",
 			"slug": "draw-it-with-your-eyes-closed-the-art-of-the-art-assignment",
 			"title": "Draw it with Your Eyes Closed: The Art of the Art Assignment",
@@ -6808,10 +6969,46 @@
 			"tall": "guessed",
 			"thick": "pages",
 			"sized": "pages",
-			"tint": "red-3",
+			"tint": "purple-3",
 			"shelf": "GT2S1",
 			"position": 6,
 			"face": "bricolage"
+		},
+		{
+			"id": "42955aa28d7181cf8e46f7248f898a69",
+			"slug": "drawdown",
+			"title": "Drawdown",
+			"format": "book",
+			"subtitle": "The Most Comprehensive Plan Ever Proposed to Reverse Global Warming",
+			"authors": [
+				"Paul Hawken",
+				"Christopher Solimene"
+			],
+			"publishers": [
+				"Penguin Books"
+			],
+			"tags": [],
+			"year": "2017",
+			"isbn10": "0143130447",
+			"isbn13": "9780143130444",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 240,
+			"height": 11.02,
+			"thickness": 0.75,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "goldenrod-1",
+			"shelf": "GT2S1",
+			"position": 22,
+			"face": "space-mono"
 		},
 		{
 			"id": "42555aa28d7181a5bbb0da8f4dd3b120",
@@ -6843,7 +7040,7 @@
 			"tall": "recorded",
 			"thick": "pages",
 			"sized": "library-of-congress",
-			"tint": "green-1",
+			"tint": "red-1",
 			"shelf": "LR003",
 			"position": 13,
 			"face": "league-gothic"
@@ -11760,6 +11957,41 @@
 			"shelf": null,
 			"position": null,
 			"face": "gentium"
+		},
+		{
+			"id": "42955aa28d7181d89ae5cfae7a17e013",
+			"slug": "introduction-to-differential-equations-and-dynamical-systems",
+			"title": "Introduction to differential equations and dynamical systems",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Richard E. Williamson"
+			],
+			"publishers": [
+				"McGraw-Hill"
+			],
+			"tags": [],
+			"year": "2001",
+			"isbn10": "0072325739",
+			"isbn13": "9780072325737",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 745,
+			"height": 10.24,
+			"thickness": 2.01,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "brown-3",
+			"shelf": "GT1S3",
+			"position": 35,
+			"face": "bricolage"
 		},
 		{
 			"id": "14a55aa28d7181399c91cbdff2e91b67",
