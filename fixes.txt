@@ -96,5 +96,15 @@ isbn: How to Thrive in the Next Economy → 9780500518083
 isbn: Leap Dialogues: Career Pathways in Design for Social Innovation → 9780996196420
 isbn: New British Design → 9780500274460
 isbn: The Poetics of Space → 9780807064733
-isbn: The Uninhabitable Earth: Life After Warming → 9780525576709
+isbn: The Uninhabitable Earth → 9780525576709
 isbn: Third Generation: The Changing Meaning of Architecture → 9783775700238
+
+# checked against the copy, 2026-11-30
+isbn: Natur und Bauen → 9783782820264
+isbn: CULT-URE → 9781906863289
+isbn: Critical Response Process → 9780972738507
+isbn: Caps Lock → 9789492095817
+isbn: Blueprint for Counter Education → 9781941753095
+isbn: Blank Canvas → 9780877739388
+isbn: A History of Visual Communication → 9783721201888
+isbn: 365: AIGA Year in Design 28 → 9781884081101

@@ -1786,5 +1786,67 @@
 	"9780993351143": {
 		"pages": null,
 		"dimensions": null
+	},
+	"9780520273689": {
+		"pages": 205,
+		"dimensions": null
+	},
+	"9780807765647": {
+		"pages": 176,
+		"dimensions": null
+	},
+	"9780764569111": {
+		"pages": 344,
+		"dimensions": null
+	},
+	"9780760392461": {
+		"pages": 216,
+		"dimensions": null
+	},
+	"9780787955113": {
+		"pages": 224,
+		"dimensions": "9.3 x 7.3 x 1 inches"
+	},
+	"9781874719182": {
+		"pages": 222,
+		"dimensions": null
+	},
+	"9780812993523": {
+		"pages": 274,
+		"dimensions": null
+	},
+	"9780262049641": null,
+	"9780070049086": {
+		"pages": 484,
+		"dimensions": null
+	},
+	"9780972738507": {
+		"pages": 62,
+		"dimensions": null
+	},
+	"9781941753095": {
+		"pages": 272,
+		"dimensions": null
+	},
+	"9780877739388": {
+		"pages": 109,
+		"dimensions": null
+	},
+	"9780847821846": {
+		"pages": 176,
+		"dimensions": null
+	},
+	"9781884081101": null,
+	"9783721201888": {
+		"pages": 168,
+		"dimensions": "11.2 x 8.9 x 0.8 inches"
+	},
+	"9783782820264": {
+		"pages": 270,
+		"dimensions": null
+	},
+	"9789492095817": {
+		"pages": 528,
+		"dimensions": null
 	}
 }

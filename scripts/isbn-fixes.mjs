@@ -79,7 +79,10 @@ for (const [n, b] of todo.entries()) {
 	if (NO_ISBN(b)) { rows.push({ ...b, verdict: 'none-needed' }); continue; }
 	if (as13(b.old)) { rows.push({ ...b, verdict: 'sure', isbn: as13(b.old), why: 'the old ISBN column has it' }); continue; }
 
-	const q = new URLSearchParams({ title: b.title.replace(/\s*[:|].*$/, ''), fields: 'key,title', limit: '3' });
+	// The title before its colon, unless that's too short to mean anything
+	// ("365: AIGA Year in Design 28" would find a book called "365 Days").
+	const short = b.title.replace(/\s*[:|].*$/, '');
+	const q = new URLSearchParams({ title: short.replace(/[^A-Za-z]/g, '').length < 5 ? b.title.replace(/[:|,/]/g, ' ') : short, fields: 'key,title', limit: '3' });
 	if (b.authors[0]) q.set('author', b.authors[0].split(' ').pop());
 	const docs = (await ol(`/search.json?${q}`))?.docs ?? [];
 	const editions = [];
