@@ -5,6 +5,7 @@
 kind   = "shelf"
 title  = "A Library"
 author = "Kristian Bjørnard"
+number = "BMB 009"   # in the Bjorn Means Book series
 
 [page]                  # half letter; margins are for the essay, index and colophon
 width   = "5.5in"

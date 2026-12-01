@@ -6,4 +6,4 @@ It is also a miniature type specimen. Each spine is set in one of thirteen free/
 
 {faces}
 
-All the info was drawn from library.wjerk.shop on {date}; my whole catalog as a usable data source is open at library.wjerk.shop/library.json. The line across the top of the shelf is from Terry Pratchett’s *Soul Music* (1994). The engraving of a book is in the public domain. Typeset with Bjook (HTML and CSS, pdf-ed by WeasyPrint), bjornmeansbook.com. Any new text by Kristian Bjørnard is CC BY-SA 4.0. The books themselves, their titles and everything else about them, belong to their authors and publishers. A Wjerk project.
+All the info was drawn from library.wjerk.shop on {date}; my whole catalog as a usable data source is open at library.wjerk.shop/library.json. The line across the top of the shelf is from Terry Pratchett’s *Soul Music* (1994). The engraving of a book is in the public domain. Typeset with Bjook (HTML and CSS, pdf-ed by WeasyPrint), bjornmeansbook.com. Any new text by Kristian Bjørnard is CC BY-SA 4.0. The books themselves, their titles and everything else about them, belong to their authors and publishers. A Wjerk project. {number}.
