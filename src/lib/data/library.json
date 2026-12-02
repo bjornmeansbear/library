@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-01",
+	"generated": "2026-12-02",
 	"shelves": [
 		{
 			"id": "14a55aa28d71817cb7ebc05d94efa1d3",
@@ -247,7 +247,8 @@
 			"books": [
 				"seeing-making",
 				"plan-b-4-0",
-				"sacred-instructions"
+				"sacred-instructions",
+				"richard-avedon-portraits"
 			]
 		},
 		{
@@ -316,6 +317,15 @@
 				"north-wild-kitchen",
 				"isbn-9798390595701",
 				"an-edge-in-the-kitchen"
+			]
+		},
+		{
+			"id": "14a55aa28d718127bf39dfe6a8269fb2",
+			"name": "KS02",
+			"room": "Kitchen",
+			"books": [
+				"the-italian-cooking-encyclopedia",
+				"the-best-ever-vegetarian-cookbook"
 			]
 		},
 		{
@@ -2856,6 +2866,41 @@
 			"shelf": "GT1S2",
 			"position": 5,
 			"face": "fraunces"
+		},
+		{
+			"id": "42a55aa28d7181fa927ff48b044a0643",
+			"slug": "the-best-ever-vegetarian-cookbook",
+			"title": "The best-ever vegetarian cookbook",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Nicola Graimes"
+			],
+			"publishers": [
+				"Hermes House"
+			],
+			"tags": [],
+			"year": "2002",
+			"isbn10": "1843092298",
+			"isbn13": "9781843092292",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 512,
+			"height": 7.6,
+			"thickness": 1.43,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "pink-1",
+			"shelf": "KS02",
+			"position": 2,
+			"face": "young-serif"
 		},
 		{
 			"id": "14a55aa28d7181c8a395dd6e7c2e705a",
@@ -12679,6 +12724,39 @@
 			"face": "crimson-pro"
 		},
 		{
+			"id": "42a55aa28d7181d6a132f15f66da6c94",
+			"slug": "the-italian-cooking-encyclopedia",
+			"title": "The Italian Cooking Encyclopedia",
+			"format": "book",
+			"subtitle": null,
+			"authors": [],
+			"publishers": [
+				"Anness Publishing"
+			],
+			"tags": [],
+			"year": "2001",
+			"isbn10": "1843092271",
+			"isbn13": "9781843092278",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 7.67,
+			"thickness": 1,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "blue-2",
+			"shelf": "KS02",
+			"position": 1,
+			"face": "basteleur"
+		},
+		{
 			"id": "42555aa28d718126b095ca55804a70ef",
 			"slug": "a-journey-to-the-far-canine-range-and-the-unexplored-territo",
 			"title": "A journey to the Far Canine Range and the unexplored territory beyond Terrier Pass",
@@ -12708,10 +12786,10 @@
 			"tall": "recorded",
 			"thick": "guessed",
 			"sized": "library-of-congress",
-			"tint": "green-2",
+			"tint": "red-2",
 			"shelf": "LR003",
 			"position": 4,
-			"face": "basteleur"
+			"face": "crimson-pro"
 		},
 		{
 			"id": "42855aa28d7181dfaf7ac3ba863cdc60",
@@ -16905,6 +16983,41 @@
 			"shelf": "BR04",
 			"position": 11,
 			"face": "libre-franklin"
+		},
+		{
+			"id": "42a55aa28d7181f9ae9ce7ecd4630756",
+			"slug": "richard-avedon-portraits",
+			"title": "Richard Avedon portraits",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Richard Avedon"
+			],
+			"publishers": [
+				"Harry N. Abrams : Metropolitan Museum of Art"
+			],
+			"tags": [],
+			"year": "2002",
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 10.63,
+			"thickness": 0.54,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "guessed",
+			"sized": "library-of-congress",
+			"tint": "pink-2",
+			"shelf": "GT2S4",
+			"position": 4,
+			"face": "fraunces"
 		},
 		{
 			"id": "42555aa28d7181e19628e45d30ad0a8c",
