@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-02",
+	"generated": "2026-12-03",
 	"shelves": [
 		{
 			"id": "14a55aa28d71817cb7ebc05d94efa1d3",
@@ -986,39 +986,6 @@
 			"tint": "orange-1",
 			"shelf": "LR001",
 			"position": 3,
-			"face": "work-sans"
-		},
-		{
-			"id": "14a55aa28d718124af8ff27d89a98342",
-			"slug": "about-a-boy-2",
-			"title": "About a Boy",
-			"format": "book",
-			"subtitle": null,
-			"authors": [
-				"Nick Hornby"
-			],
-			"publishers": [],
-			"tags": [],
-			"year": null,
-			"isbn10": null,
-			"isbn13": null,
-			"bookshopIsbn": null,
-			"onBookshop": null,
-			"copies": null,
-			"series": null,
-			"where": "Home",
-			"notes": null,
-			"bjornpaedia": null,
-			"pages": null,
-			"height": 9.54,
-			"thickness": 0.63,
-			"measured": false,
-			"tall": "guessed",
-			"thick": "guessed",
-			"sized": "guessed",
-			"tint": "orange-1",
-			"shelf": null,
-			"position": null,
 			"face": "work-sans"
 		},
 		{
