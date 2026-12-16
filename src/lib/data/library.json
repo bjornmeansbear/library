@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-03",
+	"generated": "2026-12-16",
 	"shelves": [
 		{
 			"id": "14a55aa28d71817cb7ebc05d94efa1d3",
@@ -12,7 +12,8 @@
 				"stranger-in-a-strange-land",
 				"slaughterhouse-five-or-the-children-s-crusade",
 				"the-sioux-chef-s-indigenous-kitchen",
-				"the-moosewood-cookbook"
+				"the-moosewood-cookbook",
+				"the-reverse-centaur-s-guide-to-life-after-ai"
 			]
 		},
 		{
@@ -224,7 +225,8 @@
 			"room": "Office (BR319)",
 			"books": [
 				"lo-tek-design-by-radical-indigenism",
-				"linear-algebra-and-its-applications"
+				"linear-algebra-and-its-applications",
+				"how-to-break-the-rules-of-brand-design-in-10-8-easy-exercise"
 			]
 		},
 		{
@@ -420,7 +422,6 @@
 				"letters-from-father-christmas",
 				"i-partridge",
 				"this-is-not-a-t-shirt",
-				"how-to-break-the-rules-of-brand-design-in-10-8-easy-exercise",
 				"what-is-post-branding-set-margins"
 			]
 		}
@@ -11405,7 +11406,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": "Home",
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": null,
@@ -11416,8 +11417,8 @@
 			"thick": "guessed",
 			"sized": "guessed",
 			"tint": "red-3",
-			"shelf": "Tsundoku (bed)",
-			"position": 9,
+			"shelf": "GT2S2",
+			"position": 3,
 			"face": "space-mono"
 		},
 		{
@@ -16952,6 +16953,41 @@
 			"face": "libre-franklin"
 		},
 		{
+			"id": "43755aa28d7181b3873cd37dc8484fbd",
+			"slug": "the-reverse-centaur-s-guide-to-life-after-ai",
+			"title": "The Reverse Centaur’s Guide to Life After AI",
+			"format": "book",
+			"subtitle": "How to Think About Artificial Intelligence Before It’s Too Late",
+			"authors": [
+				"Cory Doctorow"
+			],
+			"publishers": [
+				"MCD"
+			],
+			"tags": [],
+			"year": "2026",
+			"isbn10": "037462156X",
+			"isbn13": "9780374621568",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 225,
+			"height": 7.48,
+			"thickness": 0.55,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "pink-2",
+			"shelf": "BR01",
+			"position": 8,
+			"face": "newsreader"
+		},
+		{
 			"id": "42a55aa28d7181f9ae9ce7ecd4630756",
 			"slug": "richard-avedon-portraits",
 			"title": "Richard Avedon portraits",
@@ -16981,7 +17017,7 @@
 			"tall": "recorded",
 			"thick": "guessed",
 			"sized": "library-of-congress",
-			"tint": "pink-2",
+			"tint": "orange-2",
 			"shelf": "GT2S4",
 			"position": 4,
 			"face": "fraunces"
@@ -21633,7 +21669,7 @@
 			"sized": "library-of-congress",
 			"tint": "gray-3",
 			"shelf": "Tsundoku (bed)",
-			"position": 10,
+			"position": 9,
 			"face": "young-serif"
 		},
 		{
