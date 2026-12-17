@@ -55,9 +55,15 @@
 	let mode = $state<'add' | 'walk'>('add');
 	let walk = $state.raw<Walk | null>(null);
 	let log = $state<Entry[]>([]);
-	let pending = $state<{ have: Have; isbn: string } | null>(null);
-	// While a book waits for a decision, the camera keeps running but reads nothing.
-	let hold = false;
+	let pending = $state<Have | null>(null);
+	// The summary at the end of a shelf (see "finishing a shelf" below).
+	type Missing = Have & { hasIsbn: boolean; resolved?: 'here' | 'off' };
+	type Finish = { name: string; total: number; confirmed: number; missing: Missing[]; walked?: string };
+	let finish = $state<Finish | null>(null);
+	// The camera keeps running but reads nothing while anything waits for you:
+	// a request in flight, a book to add, a move to confirm, the summary. Derived
+	// from what's on screen, so no path can leave it stuck.
+	const hold = $derived(busy || !!pending || !!finish || !!(found?.book || found?.have));
 	// Barcodes already dealt with this walk: the same book in view for a
 	// second isn't scanned twice.
 	const handled = new Set<string>();
@@ -66,18 +72,16 @@
 	async function setMode(m: 'add' | 'walk') {
 		mode = m;
 		status = '';
-		found = added = results = pending = null;
-		hold = false;
+		found = added = results = pending = finish = null;
 		if (m === 'walk' && !walk) {
 			busy = true;
 			status = 'Loading the library…';
-			try {
-				walk = (await call('GET', undefined, 'walk=1')) as Walk;
+			const w = (await attempt(() => call('GET', undefined, 'walk=1'))) as Walk | undefined;
+			if (w) {
+				walk = w;
 				status = '';
-				if (!walk.shelves.some((s) => s.id === shelf)) shelf = '';
+				if (!w.shelves.some((s) => s.id === shelf)) shelf = '';
 				shelfPicked();
-			} catch (e) {
-				status = (e as Error).message;
 			}
 			busy = false;
 		}
@@ -90,8 +94,7 @@
 		localStorage.setItem(SHELF, shelf);
 		log = [];
 		handled.clear();
-		pending = found = null;
-		hold = false;
+		pending = found = finish = null;
 		status = '';
 	}
 
@@ -101,14 +104,14 @@
 		navigator.vibrate?.(40);
 		const have = walk.have[code];
 		if (!have) {
-			// Not in Notion: look it up (this is the slow one) and stop for it.
-			hold = true;
+			// Not in Notion: look it up (the slow one). The book card then holds the
+			// camera until it's added or skipped.
 			isbn = code;
 			await lookup();
-			if (!found?.book && !found?.have) hold = false;
+			// The request itself failed (no signal): let the same barcode try again.
+			if (!found) handled.delete(code);
 		} else if (have.shelf && have.shelf !== shelf) {
-			pending = { have, isbn: code };
-			hold = true;
+			pending = have;
 		} else {
 			record(have, 'match');
 		}
@@ -122,86 +125,57 @@
 	}
 	async function stamp(e: Entry) {
 		if (!e.id) return;
-		try {
-			await call('POST', { seen: e.id, shelf, where, today: today() });
-			e.failed = false;
-		} catch (err) {
-			e.failed = true;
-			status = (err as Error).message;
-		}
+		e.failed = (await attempt(() => call('POST', seenBody(e.id!)))) === undefined;
 	}
 	function moveHere() {
-		if (!pending) return;
-		record(pending.have, 'moved', walk?.shelves.find((s) => s.id === pending!.have.shelf)?.name);
+		const have = pending;
 		pending = null;
-		hold = false;
+		if (have) record(have, 'moved', shelfName(have.shelf));
 	}
 	function leaveIt() {
 		pending = null;
-		hold = false;
 	}
 	// Not adding the book in front of you: back to the camera.
 	function skipIt() {
 		found = null;
 		status = '';
-		hold = false;
 	}
 
 	// ---- finishing a shelf ----
 	// Worked out from Notion (Last seen = today, on this shelf), so it's the
 	// same after a reload. What it lists is what Notion expects here and you
 	// didn't scan; each is either here after all, or not on this shelf.
-	type Missing = Have & { hasIsbn: boolean; resolved?: 'here' | 'off' };
-	type Finish = { name: string; total: number; confirmed: number; missing: Missing[]; walked?: string };
-	let finish = $state<Finish | null>(null);
-
 	async function finishShelf() {
 		if (!shelf) return;
 		busy = true;
 		status = 'Checking the shelf against Notion…';
-		try {
-			const r = (await call('GET', undefined, `shelf=${encodeURIComponent(shelf)}&today=${today()}`)) as Finish & { error?: string };
-			if (r.error) status = r.error;
-			else {
-				finish = r;
-				status = '';
-				hold = true;
-			}
-		} catch (e) {
-			status = (e as Error).message;
+		const r = (await attempt(() => call('GET', undefined, `shelf=${encodeURIComponent(shelf)}&today=${today()}`))) as (Finish & { error?: string }) | undefined;
+		if (r?.error) status = r.error;
+		else if (r) {
+			finish = r;
+			status = '';
 		}
 		busy = false;
 	}
 	function closeFinish() {
 		finish = null;
-		hold = false;
 	}
 	async function hereAfterAll(m: Missing) {
-		try {
-			await call('POST', { seen: m.id, shelf, where, today: today() });
-			m.resolved = 'here';
-			finish!.confirmed++;
-		} catch (e) {
-			status = (e as Error).message;
-		}
+		if (!(await attempt(() => call('POST', seenBody(m.id))))) return;
+		m.resolved = 'here';
+		if (finish) finish.confirmed++;
 	}
 	async function notHere(m: Missing) {
-		try {
-			await call('POST', { unshelve: m.id });
-			m.resolved = 'off';
-			finish!.total--;
-		} catch (e) {
-			status = (e as Error).message;
-		}
+		if (!(await attempt(() => call('POST', { unshelve: m.id })))) return;
+		m.resolved = 'off';
+		if (finish) finish.total--;
 	}
 	async function markWalked() {
 		busy = true;
-		try {
-			const r = (await call('POST', { walked: shelf, today: today() })) as { walked: string };
-			finish!.walked = r.walked;
+		const r = (await attempt(() => call('POST', { walked: shelf, today: today() }))) as { walked: string } | undefined;
+		if (r) {
+			if (finish) finish.walked = r.walked;
 			if (walk) walk = { ...walk, shelves: walk.shelves.map((s) => (s.id === shelf ? { ...s, walked: r.walked } : s)) };
-		} catch (e) {
-			status = (e as Error).message;
 		}
 		busy = false;
 	}
@@ -223,7 +197,14 @@
 			]);
 			setZXingModuleOverrides({ locateFile: (path: string, prefix: string) => (path.endsWith('.wasm') ? wasmUrl : prefix + path) });
 			const detector = new BarcodeDetector({ formats: ['ean_13'] });
-			stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+			stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+			// A sharper picture reads small barcodes from farther away. Where the
+			// browser lets us (Chrome on Android), ask for continuous autofocus;
+			// iPhone Safari focuses by itself and has no setting to ask for.
+			const track = stream.getVideoTracks()[0];
+			if ((track.getCapabilities?.() as { focusMode?: string[] } | undefined)?.focusMode?.includes('continuous')) {
+				track.applyConstraints({ advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet] }).catch(() => {});
+			}
 			scanning = true;
 			await Promise.resolve();
 			if (!video) return;
@@ -289,17 +270,29 @@
 		return res.json();
 	}
 
+	// Run a request. If it fails, its message becomes the status line and the
+	// result is undefined.
+	async function attempt<T>(run: () => Promise<T>): Promise<T | undefined> {
+		try {
+			return await run();
+		} catch (e) {
+			status = (e as Error).message;
+		}
+	}
+
+	// The request that stamps a book "seen" on the picked shelf, today.
+	const seenBody = (id: string, extra: object = {}) => ({ seen: id, shelf, where, today: today(), ...extra });
+
 	async function lookup() {
 		if (!isbn.trim()) return;
 		busy = true;
 		found = added = results = null;
 		status = 'Looking it up…';
-		try {
-			found = (await call('GET')) as Found;
-			status = found?.error ?? '';
+		const r = (await attempt(() => call('GET'))) as Found | undefined;
+		if (r) {
+			found = r;
+			status = r.error ?? '';
 			keepChoices();
-		} catch (e) {
-			status = (e as Error).message;
 		}
 		busy = false;
 	}
@@ -323,12 +316,10 @@
 		busy = true;
 		found = added = results = null;
 		status = 'Searching the Library of Congress and Open Library…';
-		try {
-			const r = (await call('GET', undefined, `q=${encodeURIComponent(words)}`)) as Results & { error?: string };
+		const r = (await attempt(() => call('GET', undefined, `q=${encodeURIComponent(words)}`))) as (Results & { error?: string }) | undefined;
+		if (r) {
 			status = r.error ?? (r.results?.length ? '' : 'Nothing found. Try fewer words, or the author’s last name.');
 			if (!r.error) results = r;
-		} catch (e) {
-			status = (e as Error).message;
 		}
 		busy = false;
 	}
@@ -343,26 +334,19 @@
 		if (!found?.isbn && !found?.picked) return;
 		busy = adding = true;
 		status = '';
-		try {
-			// Walking a shelf, a book added from it has been seen there today.
-			const seenToday = mode === 'walk' ? { today: today() } : {};
-			const body = found.picked ? { book: found.book, where, shelf, format, ...seenToday } : { isbn: found.isbn, where, shelf, format, ...seenToday };
-			const r = (await call('POST', body)) as { error?: string; added: { title: string; url: string; authors: string[]; publisher: string | null } };
-			if (r.error) status = r.error;
-			else {
-				added = r.added;
-				localStorage.setItem(WHERE, where);
-				localStorage.setItem(SHELF, shelf);
-				if (mode === 'walk') {
-					log.push({ title: r.added.title, kind: 'new' });
-					hold = false;
-				}
-				found = null;
-				status = `Added “${r.added.title}”.`;
-				isbn = words = '';
-			}
-		} catch (e) {
-			status = (e as Error).message;
+		// Walking a shelf, a book added from it has been seen there today.
+		const seenToday = mode === 'walk' ? { today: today() } : {};
+		const body = { ...(found.picked ? { book: found.book } : { isbn: found.isbn }), where, shelf, format, ...seenToday };
+		const r = (await attempt(() => call('POST', body))) as { error?: string; added: { title: string; url: string; authors: string[]; publisher: string | null } } | undefined;
+		if (r?.error) status = r.error;
+		else if (r) {
+			added = r.added;
+			localStorage.setItem(WHERE, where);
+			localStorage.setItem(SHELF, shelf);
+			if (mode === 'walk') log.push({ title: r.added.title, kind: 'new' });
+			found = null;
+			status = `Added “${r.added.title}”.`;
+			isbn = words = '';
 		}
 		busy = adding = false;
 	}
@@ -373,23 +357,18 @@
 	async function markSeen(book: Have, withIsbn = false) {
 		busy = adding = true;
 		status = '';
-		try {
-			const r = (await call('POST', { seen: book.id, shelf, where, today: today(), isbn: withIsbn ? found?.isbn : undefined })) as {
-				seen: { title: string; isbnSet: boolean };
-			};
+		const r = (await attempt(() => call('POST', seenBody(book.id, { isbn: withIsbn ? found?.isbn : undefined })))) as { seen: { title: string; isbnSet: boolean } } | undefined;
+		if (r) {
 			localStorage.setItem(WHERE, where);
 			localStorage.setItem(SHELF, shelf);
-			const on = shelfList.find((s) => s.id === shelf)?.name;
+			const on = shelfName(shelf);
 			status = `Seen: “${r.seen.title}”${on ? `, on ${on}` : ''}${r.seen.isbnSet ? ', with its ISBN' : ''}. Next one.`;
 			if (mode === 'walk') {
-				const from = book.shelf && book.shelf !== shelf ? shelfList.find((s) => s.id === book.shelf)?.name : undefined;
-				log.push({ title: r.seen.title, kind: book.shelf && book.shelf !== shelf ? 'moved' : 'match', from });
-				hold = false;
+				const moved = !!book.shelf && book.shelf !== shelf;
+				log.push({ title: r.seen.title, kind: moved ? 'moved' : 'match', from: moved ? shelfName(book.shelf) : undefined });
 			}
 			found = null;
 			isbn = '';
-		} catch (e) {
-			status = (e as Error).message;
 		}
 		busy = adding = false;
 	}
@@ -481,7 +460,7 @@
 				<input type="password" bind:value={keyInput} autocomplete="current-password" required
 					class="w-full border-2 border-text bg-bg px-2 py-2 text-base" />
 			</label>
-			<button class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg">Unlock</button>
+			<button class="btn">Unlock</button>
 		</form>
 		<p class="mt-3 text-sm">This phone remembers it.</p>
 	{:else}
@@ -581,17 +560,17 @@
 		{#if pending}
 			<!-- A book Notion has on another shelf. The camera waits. -->
 			<div class="mt-4 border-2 border-text p-3" role="alert">
-				<p class="m-0"><a href={pending.have.url}>{pending.have.title}</a></p>
-				<p class="mt-1 mb-3 text-sm">Notion has it on {shelfName(pending.have.shelf) ?? 'another shelf'}.</p>
+				<p class="m-0"><a href={pending.url}>{pending.title}</a></p>
+				<p class="mt-1 mb-3 text-sm">Notion has it on {shelfName(pending.shelf) ?? 'another shelf'}.</p>
 				<div class="flex flex-wrap gap-3">
 					<button type="button" class="stamp-all" onclick={moveHere}>Move it here</button>
-					<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={leaveIt}>Leave it</button>
+					<button type="button" class="btn" onclick={leaveIt}>Leave it</button>
 				</div>
 			</div>
 		{/if}
 
 		{#if mode === 'walk' && shelf && walk && !finish}
-			<button type="button" class="mt-4 border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={finishShelf} disabled={busy}>
+			<button type="button" class="btn mt-4" onclick={finishShelf} disabled={busy}>
 				Finish this shelf
 			</button>
 		{/if}
@@ -612,8 +591,8 @@
 								<span class="block">{m.resolved === 'here' ? 'Marked seen here.' : 'Taken off this shelf. Notion has no shelf for it now.'}</span>
 							{:else}
 								<span class="mt-1 flex flex-wrap gap-2">
-									<button type="button" class="border-2 border-text bg-bg px-3 py-1 font-semibold hover:bg-text hover:text-bg" onclick={() => hereAfterAll(m)}>It’s here</button>
-									<button type="button" class="border-2 border-text bg-bg px-3 py-1 font-semibold hover:bg-text hover:text-bg" onclick={() => notHere(m)}>Not on this shelf</button>
+									<button type="button" class="btn btn-sm" onclick={() => hereAfterAll(m)}>It’s here</button>
+									<button type="button" class="btn btn-sm" onclick={() => notHere(m)}>Not on this shelf</button>
 								</span>
 							{/if}
 						</li>
@@ -621,11 +600,11 @@
 				</ul>
 				{#if finish.walked}
 					<p class="mt-0 mb-3 text-sm">Walked {when(finish.walked)}.</p>
-					<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={closeFinish}>Back to scanning</button>
+					<button type="button" class="btn" onclick={closeFinish}>Back to scanning</button>
 				{:else}
 					<div class="flex flex-wrap gap-3">
 						<button type="button" class="stamp-all" onclick={markWalked} aria-busy={busy} disabled={busy}>Mark {finish.name} walked</button>
-						<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={closeFinish}>Keep scanning</button>
+						<button type="button" class="btn" onclick={closeFinish}>Keep scanning</button>
 					</div>
 				{/if}
 			</section>
@@ -748,7 +727,7 @@
 				{#if counts.unshelved.total}
 					<p class="mt-0 mb-3 text-sm">{counts.unshelved.total} books have no shelf ({counts.unshelved.seen} seen).</p>
 				{/if}
-				<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={loadCounts} aria-busy={countsBusy} disabled={countsBusy}>
+				<button type="button" class="btn" onclick={loadCounts} aria-busy={countsBusy} disabled={countsBusy}>
 					{countsBusy ? 'Counting…' : 'Refresh'}
 				</button>
 			{:else if countsBusy}
@@ -855,6 +834,10 @@
 	.key-moved { background: var(--color-text); }
 	.key-new { background: var(--color-accent); }
 	/* The Add / Walk switch: the chosen half is inked. */
+	/* The standard button: ink border, inks in when pressed. */
+	.btn { border: 2px solid var(--color-text); background: var(--color-bg); color: var(--color-text); padding: 0.5rem 1rem; font-size: 1rem; font-weight: 600; }
+	.btn:hover { background: var(--color-text); color: var(--color-bg); }
+	.btn-sm { padding: 0.25rem 0.75rem; font-size: inherit; }
 	.mode { flex: 1 1 0; padding: 0.5rem 0.75rem; font-size: 1rem; font-weight: 600; background: var(--color-bg); color: var(--color-text); }
 	.mode[aria-pressed='true'] { background: var(--color-text); color: var(--color-bg); }
 	.mode:hover { background: var(--color-text); color: var(--color-bg); }
