@@ -13,7 +13,7 @@
 	/** A book already in Notion. */
 	type Have = { id: string; title: string; url: string; shelf: string | null; seen: string | null };
 	type Result = Book_ & { source: string; twin: Have | null };
-	type ShelfOption = { id: string; name: string; room: string; where: string };
+	type ShelfOption = { id: string; name: string; room: string; where: string; walked?: string | null };
 	type Found = {
 		isbn?: string;
 		/** picked from a title search: no ISBN */
@@ -145,6 +145,65 @@
 		found = null;
 		status = '';
 		hold = false;
+	}
+
+	// ---- finishing a shelf ----
+	// Worked out from Notion (Last seen = today, on this shelf), so it's the
+	// same after a reload. What it lists is what Notion expects here and you
+	// didn't scan; each is either here after all, or not on this shelf.
+	type Missing = Have & { hasIsbn: boolean; resolved?: 'here' | 'off' };
+	type Finish = { name: string; total: number; confirmed: number; missing: Missing[]; walked?: string };
+	let finish = $state<Finish | null>(null);
+
+	async function finishShelf() {
+		if (!shelf) return;
+		busy = true;
+		status = 'Checking the shelf against Notion…';
+		try {
+			const r = (await call('GET', undefined, `shelf=${encodeURIComponent(shelf)}&today=${today()}`)) as Finish & { error?: string };
+			if (r.error) status = r.error;
+			else {
+				finish = r;
+				status = '';
+				hold = true;
+			}
+		} catch (e) {
+			status = (e as Error).message;
+		}
+		busy = false;
+	}
+	function closeFinish() {
+		finish = null;
+		hold = false;
+	}
+	async function hereAfterAll(m: Missing) {
+		try {
+			await call('POST', { seen: m.id, shelf, where, today: today() });
+			m.resolved = 'here';
+			finish!.confirmed++;
+		} catch (e) {
+			status = (e as Error).message;
+		}
+	}
+	async function notHere(m: Missing) {
+		try {
+			await call('POST', { unshelve: m.id });
+			m.resolved = 'off';
+			finish!.total--;
+		} catch (e) {
+			status = (e as Error).message;
+		}
+	}
+	async function markWalked() {
+		busy = true;
+		try {
+			const r = (await call('POST', { walked: shelf, today: today() })) as { walked: string };
+			finish!.walked = r.walked;
+			if (walk) walk = { ...walk, shelves: walk.shelves.map((s) => (s.id === shelf ? { ...s, walked: r.walked } : s)) };
+		} catch (e) {
+			status = (e as Error).message;
+		}
+		busy = false;
 	}
 
 	// ---- the camera ----
@@ -443,7 +502,7 @@
 					<option value="">{walk ? 'Pick a shelf' : 'Loading the shelves…'}</option>
 					{#each rooms(walk?.shelves ?? []) as [room, list] (room)}
 						<optgroup label={room || 'No room set'}>
-							{#each list as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
+							{#each list as s (s.id)}<option value={s.id}>{s.name}{s.walked ? ` · walked ${when(s.walked)}` : ''}</option>{/each}
 						</optgroup>
 					{/each}
 				</select>
@@ -537,6 +596,49 @@
 					<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={leaveIt}>Leave it</button>
 				</div>
 			</div>
+		{/if}
+
+		{#if mode === 'walk' && shelf && walk && !finish}
+			<button type="button" class="mt-4 border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={finishShelf} disabled={busy}>
+				Finish this shelf
+			</button>
+		{/if}
+
+		{#if finish}
+			<!-- The close of a walk: what Notion has here, what you saw, and what
+			     it expected that you didn't scan. -->
+			<section class="mt-4 border-2 border-text p-3" aria-label="Shelf summary">
+				<p class="m-0 font-semibold tabular-nums">{finish.name}: {finish.confirmed} of {finish.total} seen today</p>
+				{#if finish.missing.some((m) => !m.resolved)}
+					<p class="mt-1 mb-2 text-sm">Notion has these on {finish.name} and you didn’t scan them. Is each one here?</p>
+				{:else if !finish.walked}
+					<p class="mt-1 mb-2 text-sm">Every book Notion has here is accounted for.</p>
+				{/if}
+				<ul class="m-0 mb-3 list-none p-0 text-sm">
+					{#each finish.missing as m (m.id)}
+						<li class="border-t border-text py-2">
+							<a href={m.url}>{m.title}</a>{m.hasIsbn ? '' : ' · no ISBN, so no barcode to scan'}
+							{#if m.resolved}
+								<span class="block">{m.resolved === 'here' ? 'Marked seen here.' : 'Taken off this shelf. Notion has no shelf for it now.'}</span>
+							{:else}
+								<span class="mt-1 flex flex-wrap gap-2">
+									<button type="button" class="border-2 border-text bg-bg px-3 py-1 font-semibold hover:bg-text hover:text-bg" onclick={() => hereAfterAll(m)}>It’s here</button>
+									<button type="button" class="border-2 border-text bg-bg px-3 py-1 font-semibold hover:bg-text hover:text-bg" onclick={() => notHere(m)}>Not on this shelf</button>
+								</span>
+							{/if}
+						</li>
+					{/each}
+				</ul>
+				{#if finish.walked}
+					<p class="mt-0 mb-3 text-sm">Walked {when(finish.walked)}. Notion has the date.</p>
+					<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={closeFinish}>Back to scanning</button>
+				{:else}
+					<div class="flex flex-wrap gap-3">
+						<button type="button" class="stamp-all" onclick={markWalked} aria-busy={busy} disabled={busy}>Mark {finish.name} walked</button>
+						<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={closeFinish}>Keep scanning</button>
+					</div>
+				{/if}
+			</section>
 		{/if}
 
 		<!-- The backups. Each opens under its own heading. -->
@@ -634,7 +736,8 @@
 							<tr class="border-b-2 border-text">
 								<th scope="col" class="py-1 pr-2 font-normal">Shelf</th>
 								<th scope="col" class="py-1 pr-2 text-right font-normal">In Notion</th>
-								<th scope="col" class="py-1 text-right font-normal">Seen</th>
+								<th scope="col" class="py-1 pr-2 text-right font-normal">Seen</th>
+									<th scope="col" class="py-1 text-right font-normal">Walked</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -642,7 +745,8 @@
 								<tr class="border-b border-text">
 									<th scope="row" class="py-1 pr-2 font-normal">{s.name}</th>
 									<td class="py-1 pr-2 text-right">{s.total}</td>
-									<td class="py-1 text-right">{s.seen}{s.total > 0 && s.seen === s.total ? ' ✓' : ''}</td>
+									<td class="py-1 pr-2 text-right">{s.seen}{s.total > 0 && s.seen === s.total ? ' ✓' : ''}</td>
+										<td class="py-1 text-right">{s.walked ? when(s.walked) : ''}</td>
 								</tr>
 							{/each}
 						</tbody>

@@ -82,7 +82,7 @@ async function context(n: ReturnType<typeof notion>) {
 	const shelves = shelfPages
 		.map((p) => {
 			const room = roomOf(p, roomNames) as string;
-			return { id: p.id, name: titleOf(p), room, where: whereOf(room) as string };
+			return { id: p.id, name: titleOf(p), room, where: whereOf(room) as string, walked: (p.properties['Last walked']?.date?.start as string) ?? null };
 		})
 		.filter((s) => s.name)
 		.sort((a, b) => a.room.localeCompare(b.room) || a.name.localeCompare(b.name, 'en', { numeric: true }));
@@ -125,6 +125,33 @@ export async function walkContext(token: string) {
 		if (isbn) have[isbn] = pageInfo(p);
 	}
 	return { where, formats, shelves, have };
+}
+
+// Finishing a shelf: Notion's own books for it, and which of them were seen
+// today. Worked out from Notion rather than the phone's memory, so a reload
+// halfway through a walk can't change the answer. What's left is the books
+// Notion has here that you didn't scan: not on this shelf, or no barcode.
+export async function shelfWalk(token: string, o: { shelf: string; today: string }) {
+	const { books, shelves } = await context(notion(token));
+	const s = shelves.find((x) => x.id === o.shelf);
+	if (!s) return { error: 'That shelf isn’t in Notion.' };
+	const on = books.filter((p) => p.properties['🗄️ Shelf']?.relation?.some((r: any) => r.id === o.shelf));
+	const missing = on
+		.filter((p) => p.properties['Last seen']?.date?.start !== o.today)
+		.map((p) => ({ ...pageInfo(p), hasIsbn: !!isbn13(plain(p.properties['ISBN-13'])) }));
+	return { name: s.name, total: on.length, confirmed: on.length - missing.length, missing };
+}
+
+// The shelf's been walked: its Last walked date.
+export async function walked(token: string, o: { shelf: string; today: string }) {
+	await notion(token).api('PATCH', `pages/${o.shelf}`, { properties: { 'Last walked': { date: { start: o.today } } } });
+	return { walked: o.today };
+}
+
+// A book Notion has on a shelf it isn't on: take it off, so Notion stops saying so.
+export async function unshelve(token: string, o: { id: string }) {
+	await notion(token).api('PATCH', `pages/${o.id}`, { properties: { '🗄️ Shelf': { relation: [] } } });
+	return { unshelved: true };
 }
 
 // The page already here under a title that looks like the same book.
