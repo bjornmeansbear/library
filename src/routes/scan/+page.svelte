@@ -471,8 +471,8 @@
 </svelte:head>
 
 <main class="mx-auto max-w-tablet px-6 pt-[clamp(1.5rem,5vw,4rem)] pb-24">
-	<p class="m-0 text-sm"><a href="/">Library</a></p>
-	<h1 class="mt-2 mb-4 text-[clamp(2rem,1rem+5vw,3.5rem)] leading-[0.95] tracking-[-0.02em]">{mode === 'walk' ? 'Walk a shelf' : 'Add a book'}</h1>
+	<p class="mb-4 mt-0 text-sm"><a href="/">Library</a></p>
+	<h1 class="sr-only">{mode === 'walk' ? 'Walk a shelf' : 'Add a book'}</h1>
 
 	{#if !key}
 		<form class="flex flex-wrap items-end gap-x-4 gap-y-2" onsubmit={saveKey}>
@@ -483,7 +483,7 @@
 			</label>
 			<button class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg">Unlock</button>
 		</form>
-		<p class="mt-3 text-sm">Only for adding books to Kristian’s library. This phone remembers it.</p>
+		<p class="mt-3 text-sm">This phone remembers it.</p>
 	{:else}
 		<!-- The camera is the page. An ink bar says which shelf the book is going
 		     on; the panel is the camera (tap to start); under it the shelf as a
@@ -496,7 +496,7 @@
 
 		{#if mode === 'walk'}
 			<label class="mb-4 flex flex-col gap-1 text-sm">
-				Which shelf are you standing at?
+				Shelf
 				<select bind:value={shelf} onchange={walkShelfPicked} disabled={!walk}
 					class="w-full border-2 border-text bg-bg px-2 py-2 text-base text-text">
 					<option value="">{walk ? 'Pick a shelf' : 'Loading the shelves…'}</option>
@@ -513,7 +513,6 @@
 			<p class="m-0 flex items-baseline justify-between gap-3 bg-text px-3 py-2 text-sm text-bg">
 				{#if mode === 'walk'}
 					<span>{shelfInfo ? shelfInfo.name : 'No shelf yet'}{shelfInfo?.room ? ` · ${shelfInfo.room}` : ''}</span>
-					<span class="tabular-nums">{log.length} scanned</span>
 				{:else}
 					{#if shelfInfo}
 						<span>Going on <b class="font-semibold">{shelfInfo.name}</b>{shelfInfo.room ? ` · ${shelfInfo.room}` : ''}</span>
@@ -555,13 +554,6 @@
 			</div>
 			<div class="strip-board" aria-hidden="true"></div>
 		</section>
-		<p class="mt-2 mb-0 text-sm">
-			{#if mode === 'walk'}
-				{scanning ? 'Start at the left end and take each book in turn. Books Notion has go in by themselves; the camera stops only for one that’s new or on another shelf.' : 'Pick the shelf, start the camera, then hold each barcode in the frame.'}
-			{:else}
-				{scanning ? 'Hold the barcode on the back of the book in the middle of the frame.' : 'Allow the camera when your phone asks.'}
-			{/if}
-		</p>
 
 		{#if mode === 'walk' && log.length}
 			<!-- The tally says what this shelf turned up; the list names the
@@ -590,7 +582,7 @@
 			<!-- A book Notion has on another shelf. The camera waits. -->
 			<div class="mt-4 border-2 border-text p-3" role="alert">
 				<p class="m-0"><a href={pending.have.url}>{pending.have.title}</a></p>
-				<p class="mt-1 mb-3 text-sm">Notion has it on {shelfName(pending.have.shelf) ?? 'another shelf'}. Is it on {shelfInfo?.name} now?</p>
+				<p class="mt-1 mb-3 text-sm">Notion has it on {shelfName(pending.have.shelf) ?? 'another shelf'}.</p>
 				<div class="flex flex-wrap gap-3">
 					<button type="button" class="stamp-all" onclick={moveHere}>Move it here</button>
 					<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={leaveIt}>Leave it</button>
@@ -610,9 +602,7 @@
 			<section class="mt-4 border-2 border-text p-3" aria-label="Shelf summary">
 				<p class="m-0 font-semibold tabular-nums">{finish.name}: {finish.confirmed} of {finish.total} seen today</p>
 				{#if finish.missing.some((m) => !m.resolved)}
-					<p class="mt-1 mb-2 text-sm">Notion has these on {finish.name} and you didn’t scan them. Is each one here?</p>
-				{:else if !finish.walked}
-					<p class="mt-1 mb-2 text-sm">Every book Notion has here is accounted for.</p>
+					<p class="mt-1 mb-2 text-sm">Not scanned:</p>
 				{/if}
 				<ul class="m-0 mb-3 list-none p-0 text-sm">
 					{#each finish.missing as m (m.id)}
@@ -630,7 +620,7 @@
 					{/each}
 				</ul>
 				{#if finish.walked}
-					<p class="mt-0 mb-3 text-sm">Walked {when(finish.walked)}. Notion has the date.</p>
+					<p class="mt-0 mb-3 text-sm">Walked {when(finish.walked)}.</p>
 					<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={closeFinish}>Back to scanning</button>
 				{:else}
 					<div class="flex flex-wrap gap-3">
@@ -650,7 +640,7 @@
 					<input bind:value={isbn} autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="978…"
 						class="w-full border-2 border-text bg-bg px-2 py-2 text-base tabular-nums" />
 				</label>
-				<p class="m-0 text-sm">Type it as printed. Books from before about 1974 have a 9-character SBN instead (like 460 01336 X): that works too.</p>
+				<p class="m-0 text-sm">An old book’s 9-character SBN works too.</p>
 				<button class="w-full border-2 border-text bg-bg px-2 py-2 text-base font-semibold hover:bg-text hover:text-bg" disabled={busy}>Look it up</button>
 			</form>
 		</details>
@@ -721,13 +711,13 @@
 		<!-- Shelf check: is each shelf's count in Notion what's on the shelf?
 		     Opening it loads the numbers; "Refresh" after some stamping. -->
 		<details class="mt-10 border-t-2 border-text pt-2" ontoggle={(e) => e.currentTarget.open && !counts && loadCounts()}>
-			<summary class="cursor-pointer py-2 text-sm">Shelf check: seen so far, shelf by shelf</summary>
+			<summary class="cursor-pointer py-2 text-sm">Shelf check</summary>
 			{#if countsError}
 				<p class="mt-2 text-sm" role="alert">{countsError}</p>
 			{/if}
 			{#if counts}
 				<p class="mt-2 mb-3 text-sm" aria-live="polite">
-					{counts.seen} of {counts.total} books seen. Count the books on a shelf and compare it to “in Notion”: if they match, the shelf is done.
+					{counts.seen} of {counts.total} books seen.
 				</p>
 				{#each rooms(counts.shelves.filter((s) => s.total > 0)) as [room, list] (room)}
 					<table class="mb-6 w-full border-collapse text-left text-sm tabular-nums">
@@ -753,10 +743,10 @@
 					</table>
 				{/each}
 				{#if counts.shelves.some((s) => s.total === 0)}
-					<p class="mt-0 mb-3 text-sm">Nothing in Notion yet on: {counts.shelves.filter((s) => s.total === 0).map((s) => s.name).join(', ')}. If books are on any of these, they aren’t in the library yet.</p>
+					<p class="mt-0 mb-3 text-sm">No books in Notion on: {counts.shelves.filter((s) => s.total === 0).map((s) => s.name).join(', ')}.</p>
 				{/if}
 				{#if counts.unshelved.total}
-					<p class="mt-0 mb-3 text-sm">{counts.unshelved.total} books have no shelf in Notion ({counts.unshelved.seen} seen). They’re easiest to find by scanning them onto a shelf.</p>
+					<p class="mt-0 mb-3 text-sm">{counts.unshelved.total} books have no shelf ({counts.unshelved.seen} seen).</p>
 				{/if}
 				<button type="button" class="border-2 border-text bg-bg px-4 py-2 text-base font-semibold hover:bg-text hover:text-bg" onclick={loadCounts} aria-busy={countsBusy} disabled={countsBusy}>
 					{countsBusy ? 'Counting…' : 'Refresh'}
