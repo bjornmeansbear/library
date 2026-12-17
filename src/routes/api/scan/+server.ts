@@ -1,12 +1,14 @@
 // GET  /api/scan?isbn=…   the book for an ISBN, and whether it's already here
 // GET  /api/scan?q=…      no ISBN: editions matching a title (and author)
+// GET  /api/scan?counts=1 inventory progress: books and books seen, per shelf
+// GET  /api/scan?walk=1   everything /scan needs to walk a shelf: shelves, options, every ISBN in Notion
 // POST /api/scan          { isbn, where, format }: add it, whatever is or isn't known
 // POST /api/scan          { book, where, format }: add an edition picked from a search
 // POST /api/scan          { seen, shelf, where, isbn?, today }: inventory, a book already here is on this shelf
 // All need the passphrase (the Worker secret SCAN_KEY) in the x-scan-key header.
 import { json, error } from '@sveltejs/kit';
 import { env as workerEnv } from 'cloudflare:workers';
-import { lookup, add, search, addFound, seen } from '#lib/server/scan.ts';
+import { lookup, add, search, addFound, seen, shelfCounts, walkContext } from '#lib/server/scan.ts';
 import type { RequestHandler } from './$types';
 
 // The Worker's own variables (its secrets), straight from the runtime.
@@ -27,6 +29,8 @@ function secrets(request: Request) {
 
 export const GET: RequestHandler = async ({ url, request }) => {
 	const token = secrets(request);
+	if (url.searchParams.has('counts')) return json(await shelfCounts(token));
+	if (url.searchParams.has('walk')) return json(await walkContext(token));
 	const q = url.searchParams.get('q');
 	return json(q != null ? await search(token, q) : await lookup(token, url.searchParams.get('isbn') ?? ''));
 };

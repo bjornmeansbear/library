@@ -89,6 +89,44 @@ async function context(n: ReturnType<typeof notion>) {
 	return { books, where: options('Where'), formats: options('Format'), shelves };
 }
 
+// Inventory progress: for each shelf, how many books Notion puts on it and
+// how many of those have a Last seen date (the same test as the "Not seen
+// yet" view in Notion). A shelf where "have" matches the books in your hands
+// is done; one that's off is where to look. Books with no shelf are counted
+// apart, since there's nowhere to look for them.
+export async function shelfCounts(token: string) {
+	const { books, shelves } = await context(notion(token));
+	const tally = new Map<string | null, { total: number; seen: number }>();
+	for (const p of books) {
+		const id = (p.properties['🗄️ Shelf']?.relation?.[0]?.id as string) ?? null;
+		const t = tally.get(id) ?? { total: 0, seen: 0 };
+		t.total++;
+		if (p.properties['Last seen']?.date?.start) t.seen++;
+		tally.set(id, t);
+	}
+	const count = (id: string | null) => tally.get(id) ?? { total: 0, seen: 0 };
+	return {
+		shelves: shelves.map((s) => ({ ...s, ...count(s.id) })),
+		unshelved: count(null),
+		total: books.length,
+		seen: books.filter((p) => p.properties['Last seen']?.date?.start).length
+	};
+}
+
+// Walking a shelf: the whole library in one go, keyed by ISBN-13, so the
+// phone can tell "already here" from "not in Notion" the instant a barcode
+// is read, without a round trip per book. Books Notion holds without an
+// ISBN can't be scanned and aren't in it.
+export async function walkContext(token: string) {
+	const { books, where, formats, shelves } = await context(notion(token));
+	const have: Record<string, ReturnType<typeof pageInfo>> = {};
+	for (const p of books) {
+		const isbn = isbn13(plain(p.properties['ISBN-13']));
+		if (isbn) have[isbn] = pageInfo(p);
+	}
+	return { where, formats, shelves, have };
+}
+
 // The page already here under a title that looks like the same book.
 function twinOf(books: Page[], title: string | null) {
 	if (!title) return null;
@@ -161,7 +199,7 @@ export async function search(token: string, words: string) {
 async function createBook(
 	n: ReturnType<typeof notion>,
 	b: Known,
-	o: { isbn?: string; where?: string; shelf?: string; format?: string; lcc?: string | null; sizes?: Record<string, any> }
+	o: { isbn?: string; where?: string; shelf?: string; format?: string; today?: string; lcc?: string | null; sizes?: Record<string, any> }
 ) {
 	const [people, publishers] = await Promise.all([n.queryAll(DS.people), n.queryAll(DS.publishers)]);
 	async function findOrCreate(kind: 'people' | 'publishers', name: string, pages: Page[]) {
@@ -194,6 +232,8 @@ async function createBook(
 	if (o.lcc) props['LOC Call Number'] = rich(o.lcc);
 	if (o.where) props['Where'] = { select: { name: o.where } };
 	if (o.shelf) props['🗄️ Shelf'] = { relation: [{ id: o.shelf }] };
+	// Walking a shelf: a book added from the shelf has been seen there today.
+	if (o.today) props['Last seen'] = { date: { start: o.today } };
 	const page = await n.api('POST', 'pages', {
 		parent: { type: 'data_source_id', data_source_id: DS.books },
 		properties: props
@@ -209,7 +249,7 @@ async function createBook(
 }
 
 // Add by ISBN, whatever is or isn't known about it.
-export async function add(token: string, o: { isbn: string; where?: string; shelf?: string; format?: string }) {
+export async function add(token: string, o: { isbn: string; where?: string; shelf?: string; format?: string; today?: string }) {
 	const isbn = isbn13(o.isbn);
 	if (!isbn) return { error: 'Not a valid ISBN.' };
 	const n = notion(token);
@@ -224,7 +264,7 @@ export async function add(token: string, o: { isbn: string; where?: string; shel
 }
 
 // Add an edition picked from a title search (no ISBN).
-export async function addFound(token: string, o: { book: Known; where?: string; shelf?: string; format?: string }) {
+export async function addFound(token: string, o: { book: Known; where?: string; shelf?: string; format?: string; today?: string }) {
 	const b = o.book;
 	if (!b?.title) return { error: 'Pick a book from the search first.' };
 	const sizes: Record<string, any> = {};
@@ -234,5 +274,5 @@ export async function addFound(token: string, o: { book: Known; where?: string; 
 		sizes['Size from'] = { select: { name: 'Library of Congress' } };
 	}
 	if (b.pages && b.pages < 5000) sizes['Pages'] = { number: b.pages };
-	return createBook(notion(token), b, { where: o.where, shelf: o.shelf, format: o.format, sizes });
+	return createBook(notion(token), b, { where: o.where, shelf: o.shelf, format: o.format, today: o.today, sizes });
 }
