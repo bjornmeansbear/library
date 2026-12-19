@@ -18,21 +18,18 @@ export function roomOf(shelf, roomNames) {
 	return linked.join(' / ') || shelf.properties['Room']?.select?.name || '';
 }
 
-// Each room's Where: picking a shelf says where the book lives. A room
-// missing here leaves Where for you to pick. Add a room here when you add
+// Each room's Where: picking a shelf says where the book lives. Any
+// "Bedroom" or "Bedroom 2" is Home, so none is listed. A room missing here leaves Where for you to pick. Add a room here when you add
 // one to Rooms in Notion.
 export const WHERE_OF_ROOM = {
 	'Office (BR319)': 'GD Office',
 	'GD Office (BR303)': 'GD Office',
 	'Decker Library': 'MICA Decker',
-	Bedroom: 'Home',
 	Kitchen: 'Home',
-	'Living Room': 'Home',
-	'Solveig’s Room': 'Home',
-	"Lachlan's Room": 'Home'
+	'Living Room': 'Home'
 };
 // A shelf's Where, from its room; '' when its rooms disagree or aren't mapped.
 export function whereOf(room) {
-	const all = new Set((room ?? '').split(' / ').map((r) => WHERE_OF_ROOM[r] ?? ''));
+	const all = new Set((room ?? '').split(' / ').map((r) => (/^Bedroom( \d+)?$/.test(r) ? 'Home' : (WHERE_OF_ROOM[r] ?? ''))));
 	return all.size === 1 ? [...all][0] : '';
 }
