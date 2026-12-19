@@ -1904,5 +1904,53 @@
 	"9780374621568": {
 		"pages": 225,
 		"dimensions": "19 x 12.7 x 1.4 centimeters"
+	},
+	"9781684129836": {
+		"pages": 176,
+		"dimensions": null
+	},
+	"9781936493081": {
+		"pages": null,
+		"dimensions": null
+	},
+	"9781580083591": {
+		"pages": null,
+		"dimensions": null
+	},
+	"9781401301941": {
+		"pages": 321,
+		"dimensions": null
+	},
+	"9781401300227": {
+		"pages": 333,
+		"dimensions": null
+	},
+	"9780714865492": {
+		"pages": 207,
+		"dimensions": null
+	},
+	"9780393061789": {
+		"pages": 384,
+		"dimensions": null
+	},
+	"9780786867554": {
+		"pages": 285,
+		"dimensions": "9.8 x 7.7 x 1.1 inches"
+	},
+	"9783945852262": {
+		"pages": 392,
+		"dimensions": null
+	},
+	"9780847823871": {
+		"pages": 176,
+		"dimensions": "9.8 x 8.3 x 0.4 inches"
+	},
+	"9780367244255": {
+		"pages": 166,
+		"dimensions": null
+	},
+	"9781576750247": {
+		"pages": 175,
+		"dimensions": null
 	}
 }

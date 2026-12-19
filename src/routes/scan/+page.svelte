@@ -449,8 +449,8 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<main class="mx-auto max-w-tablet px-6 pt-[clamp(1.5rem,5vw,4rem)] pb-24">
-	<p class="mb-4 mt-0 text-sm"><a href="/">Library</a></p>
+<main class="mx-auto max-w-tablet p-0">
+		<p class="mx-3 my-2 text-sm"><a href="/">Library</a></p>
 	<h1 class="sr-only">{mode === 'walk' ? 'Walk a shelf' : 'Add a book'}</h1>
 
 	{#if !key}
@@ -468,7 +468,7 @@
 		     on; the panel is the camera (tap to start); under it the shelf as a
 		     strip of real spines, with the new book as a dashed one at the end.
 		     Typing an ISBN and searching by title are the backups, below. -->
-		<div class="mb-4 flex border-2 border-text" role="group" aria-label="What to do">
+		<div class="flex border-1 border-text border-b-0" role="group" aria-label="What to do">
 			<button type="button" class="mode" aria-pressed={mode === 'add'} onclick={() => setMode('add')}>Add a book</button>
 			<button type="button" class="mode border-l-2 border-text" aria-pressed={mode === 'walk'} onclick={() => setMode('walk')}>Walk a shelf</button>
 		</div>
@@ -488,15 +488,15 @@
 			</label>
 		{/if}
 
-		<section aria-label="Scan a barcode" class="border-2 border-text">
-			<p class="m-0 flex items-baseline justify-between gap-3 bg-text px-3 py-2 text-sm text-bg">
+		<section aria-label="Scan a barcode" class="border-1 border-text">
+			<p class="m-0 flex items-baseline justify-between gap-3 bg-text px-3 py-1 text-sm text-bg">
 				{#if mode === 'walk'}
 					<span>{shelfInfo ? shelfInfo.name : 'No shelf yet'}{shelfInfo?.room ? ` · ${shelfInfo.room}` : ''}</span>
 				{:else}
 					{#if shelfInfo}
 						<span>Going on <b class="font-semibold">{shelfInfo.name}</b>{shelfInfo.room ? ` · ${shelfInfo.room}` : ''}</span>
 					{:else}
-						<span>You pick the shelf after you scan</span>
+						<span>Pick the shelf after you scan</span>
 					{/if}
 					<span class="tabular-nums">{stripBooks.length ? `${stripBooks.length} books` : ''}</span>
 				{/if}
@@ -611,7 +611,7 @@
 		{/if}
 
 		<!-- The backups. Each opens under its own heading. -->
-		<details class="mt-3 border-t-2 border-text" open={!!isbn}>
+		<details class="px-3 m-0 border-t-1 border-text" open={!!isbn}>
 			<summary class="cursor-pointer py-2 text-sm">Type an ISBN</summary>
 			<form class="flex flex-col gap-3 pb-2" onsubmit={(e) => (e.preventDefault(), lookup())}>
 				<label class="flex flex-col gap-1 text-sm">
@@ -624,7 +624,7 @@
 			</form>
 		</details>
 		<!-- For a book printed before ISBNs (about 1970): search by title. -->
-		<details class="border-t-2 border-text" open={!!words}>
+		<details class="px-3 m-0 border-t-1 border-text" open={!!words}>
 			<summary class="cursor-pointer py-2 text-sm">No ISBN? Search by title</summary>
 			<form class="flex flex-col gap-3 pb-2" onsubmit={(e) => (e.preventDefault(), searchTitles())}>
 				<label class="flex flex-col gap-1 text-sm">
@@ -637,7 +637,7 @@
 		</details>
 		<div class="border-t-2 border-text"></div>
 
-		<p class="mt-4 min-h-6 text-sm" aria-live="polite">{status}</p>
+		<p class="min-h-6 text-sm" aria-live="polite">{status}</p>
 
 		{#if found?.have}
 			<div class="mt-2">

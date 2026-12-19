@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-16",
+	"generated": "2026-12-18",
 	"shelves": [
 		{
 			"id": "14a55aa28d71817cb7ebc05d94efa1d3",
@@ -12,8 +12,7 @@
 				"stranger-in-a-strange-land",
 				"slaughterhouse-five-or-the-children-s-crusade",
 				"the-sioux-chef-s-indigenous-kitchen",
-				"the-moosewood-cookbook",
-				"the-reverse-centaur-s-guide-to-life-after-ai"
+				"the-moosewood-cookbook"
 			]
 		},
 		{
@@ -239,7 +238,8 @@
 				"perspectives-in-vernacular-architecture-iv",
 				"perspectives-in-vernacular-architecture-ii",
 				"perspecta-the-yale-architectural-journal",
-				"physics-for-scientist-and-engineers-with-modern-physics-5th"
+				"physics-for-scientist-and-engineers-with-modern-physics-5th",
+				"open-space-technology"
 			]
 		},
 		{
@@ -262,7 +262,6 @@
 				"the-essential-earthman",
 				"the-design-of-everyday-things",
 				"the-business-guide-to-sustainability",
-				"traditional-ecological-knowledge",
 				"design-history-reader"
 			]
 		},
@@ -281,10 +280,11 @@
 			"name": "GT3S2",
 			"room": "Office (BR319)",
 			"books": [
-				"thinking-today-as-if-tomorrow-mattered",
 				"the-web-of-life",
 				"the-shape-of-time",
-				"the-soul-of-a-new-cuisine"
+				"the-soul-of-a-new-cuisine",
+				"right-way-to-flourish",
+				"thinkertoys"
 			]
 		},
 		{
@@ -292,13 +292,34 @@
 			"name": "GT3S3",
 			"room": "Office (BR319)",
 			"books": [
-				"thinkertoys",
 				"unstuck",
 				"unjustified-texts-perspectives-on-typography",
 				"we-do-our-part",
 				"upsizing",
 				"value-based-fees",
-				"universal-principles-of-storytelling-for-designers"
+				"universal-principles-of-storytelling-for-designers",
+				"type-on-screen-a-critical-guide-for-designers-writers-develo",
+				"thinking-today-as-if-tomorrow-mattered",
+				"thinking-with-type-a-critical-guide-for-designers-writers-ed",
+				"this-means-this-this-means-that-a-user-s-guide-to-semiotics",
+				"third-generation",
+				"tomorrow-now-envisioning-the-next-50-years",
+				"towards-a-new-architecture",
+				"traditional-ecological-knowledge",
+				"twentieth-century-type-and-beyond",
+				"type-in-motion",
+				"typographic-systems",
+				"graphic-design-in-context-typography",
+				"universal-principles-of-design",
+				"vernacular-architecture-of-the-lake-counties",
+				"victor-papanek",
+				"visual-communication-and-the-graphic-arts",
+				"visual-explanations-images-and-quantities-evidence-and-narra",
+				"visual-grammar",
+				"wabi-sabi-for-artists-designers-poets-and-philosophers",
+				"walden-and-other-writings",
+				"water-efficient-technologies-a-catalog-for-the-residential-l",
+				"ways-of-seeing"
 			]
 		},
 		{
@@ -315,10 +336,8 @@
 			"name": "KS01",
 			"room": "Kitchen",
 			"books": [
-				"faviken",
 				"north-wild-kitchen",
-				"isbn-9798390595701",
-				"an-edge-in-the-kitchen"
+				"isbn-9798390595701"
 			]
 		},
 		{
@@ -326,8 +345,17 @@
 			"name": "KS02",
 			"room": "Kitchen",
 			"books": [
-				"the-italian-cooking-encyclopedia",
-				"the-best-ever-vegetarian-cookbook"
+				"the-naked-chef-takes-off",
+				"knife-skills-illustrated",
+				"cook-it-raw",
+				"jamie-s-kitchen",
+				"the-beekeeper-s-bible",
+				"an-edge-in-the-kitchen",
+				"jamie-s-dinners",
+				"bitters",
+				"the-america-s-test-kitchen-do-it-yourself-cookbook",
+				"how-winston-delivered-christmas",
+				"faviken"
 			]
 		},
 		{
@@ -414,7 +442,6 @@
 			"name": "Tsundoku (bed)",
 			"room": "Bedroom",
 			"books": [
-				"every-farm-a-factory",
 				"the-courage-to-be-disliked",
 				"where-good-ideas-come-from",
 				"wool-tv-tie-in",
@@ -422,7 +449,9 @@
 				"letters-from-father-christmas",
 				"i-partridge",
 				"this-is-not-a-t-shirt",
-				"what-is-post-branding-set-margins"
+				"what-is-post-branding-set-margins",
+				"notes-on-the-synthesis-of-form",
+				"the-reverse-centaur-s-guide-to-life-after-ai"
 			]
 		}
 	],
@@ -1059,7 +1088,7 @@
 			"sized": "library-of-congress",
 			"tint": "orange-2",
 			"shelf": "Tsundoku (bed)",
-			"position": 5,
+			"position": 4,
 			"face": "crimson-pro"
 		},
 		{
@@ -1352,6 +1381,41 @@
 			"face": "libre-franklin"
 		},
 		{
+			"id": "43a55aa28d7181139f84fe9dbf71b175",
+			"slug": "the-america-s-test-kitchen-do-it-yourself-cookbook",
+			"title": "The America’s test kitchen do it yourself cookbook",
+			"format": "book",
+			"subtitle": "can it, cure it, churn it, brew it : more than 100 of the test kitchen’s favorite projects for the adventurous home cook",
+			"authors": [
+				"America’s Test Kitchen Staff"
+			],
+			"publishers": [
+				"America’s Test Kitchen"
+			],
+			"tags": [],
+			"year": "2012",
+			"isbn10": "193649308X",
+			"isbn13": "9781936493081",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 360,
+			"height": 9.45,
+			"thickness": 1.05,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "cornflower-2",
+			"shelf": "KS02",
+			"position": 9,
+			"face": "work-sans"
+		},
+		{
 			"id": "14a55aa28d7181569a80e3857c49b390",
 			"slug": "american-architecture-since-1970-a-guide-to-the-styles",
 			"title": "American Architecture Since 1970: A Guide to the Styles",
@@ -1383,7 +1447,7 @@
 			"tall": "guessed",
 			"thick": "guessed",
 			"sized": "guessed",
-			"tint": "cornflower-2",
+			"tint": "gray-2",
 			"shelf": "GT1S1",
 			"position": 33,
 			"face": "bricolage"
@@ -1421,7 +1485,7 @@
 			"tall": "recorded",
 			"thick": "pages",
 			"sized": "library-of-congress",
-			"tint": "gray-3",
+			"tint": "goldenrod-3",
 			"shelf": "GT1S1",
 			"position": 12,
 			"face": "libre-franklin"
@@ -2784,7 +2848,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": "GD Office",
+			"where": "Home",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 413,
@@ -2795,8 +2859,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "goldenrod-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "KS02",
+			"position": 5,
 			"face": "libre-franklin"
 		},
 		{
@@ -2866,8 +2930,8 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "pink-1",
-			"shelf": "KS02",
-			"position": 2,
+			"shelf": null,
+			"position": null,
 			"face": "young-serif"
 		},
 		{
@@ -3053,6 +3117,41 @@
 			"shelf": "GT1S2",
 			"position": 6,
 			"face": "libre-franklin"
+		},
+		{
+			"id": "43a55aa28d7181df92cac8e59f239a90",
+			"slug": "bitters",
+			"title": "Bitters",
+			"format": "book",
+			"subtitle": "a spirited history of a classic cure-all, with cocktails, recipes, and formulas",
+			"authors": [
+				"Brad Thomas Parsons"
+			],
+			"publishers": [
+				"Ten Speed Press"
+			],
+			"tags": [],
+			"year": "2011",
+			"isbn10": "1580083595",
+			"isbn13": "9781580083591",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 231,
+			"height": 9.45,
+			"thickness": 0.73,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "orange-2",
+			"shelf": "KS02",
+			"position": 8,
+			"face": "plex-mono"
 		},
 		{
 			"id": "14055aa28d7180d1a7a9dc64b7144a71",
@@ -4501,6 +4600,41 @@
 			"face": "space-mono"
 		},
 		{
+			"id": "43a55aa28d7181c386dffe7a487623b1",
+			"slug": "cook-it-raw",
+			"title": "Cook it Raw",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Alessandro Porcelli"
+			],
+			"publishers": [
+				"Phaidon"
+			],
+			"tags": [],
+			"year": "2013",
+			"isbn10": "0714865494",
+			"isbn13": "9780714865492",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 207,
+			"height": 11.42,
+			"thickness": 0.67,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "purple-1",
+			"shelf": "KS02",
+			"position": 3,
+			"face": "fraunces"
+		},
+		{
 			"id": "14755aa28d718016ad97ed92981b32bd",
 			"slug": "copy-this-book",
 			"title": "Copy This Book",
@@ -4685,7 +4819,7 @@
 			"sized": "pages",
 			"tint": "blue-1",
 			"shelf": "Tsundoku (bed)",
-			"position": 2,
+			"position": 1,
 			"face": "fraunces"
 		},
 		{
@@ -5738,7 +5872,7 @@
 			"sized": "library-of-congress",
 			"tint": "blue-1",
 			"shelf": "GT2S5",
-			"position": 6,
+			"position": 5,
 			"face": "work-sans"
 		},
 		{
@@ -7602,8 +7736,8 @@
 			"thick": "recorded",
 			"sized": "open-library",
 			"tint": "orange-1",
-			"shelf": "KS01",
-			"position": 4,
+			"shelf": "KS02",
+			"position": 6,
 			"face": "newsreader"
 		},
 		{
@@ -8338,8 +8472,8 @@
 			"thick": "guessed",
 			"sized": "guessed",
 			"tint": "pink-2",
-			"shelf": "Tsundoku (bed)",
-			"position": 1,
+			"shelf": null,
+			"position": null,
 			"face": "libre-franklin"
 		},
 		{
@@ -8595,8 +8729,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "purple-2",
-			"shelf": "KS01",
-			"position": 1,
+			"shelf": "KS02",
+			"position": 11,
 			"face": "fraunces"
 		},
 		{
@@ -9978,7 +10112,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 256,
@@ -9989,8 +10123,8 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "pink-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 18,
 			"face": "gentium"
 		},
 		{
@@ -11715,6 +11849,41 @@
 			"face": "fraunces"
 		},
 		{
+			"id": "43a55aa28d71814595e0cbee7c6e1ae9",
+			"slug": "how-winston-delivered-christmas",
+			"title": "How Winston Delivered Christmas",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Alex T. Smith"
+			],
+			"publishers": [
+				"Silver Dolphin Books"
+			],
+			"tags": [],
+			"year": "2019",
+			"isbn10": "1684129834",
+			"isbn13": "9781684129836",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 176,
+			"height": 7.72,
+			"thickness": 0.59,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "blue-2",
+			"shelf": "KS02",
+			"position": 10,
+			"face": "crimson-pro"
+		},
+		{
 			"id": "14a55aa28d718141a2c6e990b8e88c34",
 			"slug": "humanscale-1-2-3",
 			"title": "Humanscale 1/2/3",
@@ -11890,7 +12059,7 @@
 			"sized": "guessed",
 			"tint": "yellow-3",
 			"shelf": "Tsundoku (bed)",
-			"position": 7,
+			"position": 6,
 			"face": "newsreader"
 		},
 		{
@@ -12578,7 +12747,7 @@
 			"sized": "guessed",
 			"tint": "brown-1",
 			"shelf": "KS01",
-			"position": 3,
+			"position": 2,
 			"face": "eb-garamond"
 		},
 		{
@@ -12720,9 +12889,79 @@
 			"thick": "guessed",
 			"sized": "guessed",
 			"tint": "blue-2",
-			"shelf": "KS02",
-			"position": 1,
+			"shelf": null,
+			"position": null,
 			"face": "basteleur"
+		},
+		{
+			"id": "43a55aa28d7181a7a11bc69880b8c3a4",
+			"slug": "jamie-s-dinners",
+			"title": "Jamie’s dinners",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Jamie Oliver"
+			],
+			"publishers": [
+				"Hyperion"
+			],
+			"tags": [],
+			"year": "2004",
+			"isbn10": "1401301940",
+			"isbn13": "9781401301941",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 321,
+			"height": 10.24,
+			"thickness": 0.95,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "green-1",
+			"shelf": "KS02",
+			"position": 7,
+			"face": "eb-garamond"
+		},
+		{
+			"id": "43a55aa28d7181f78fcbfe705d8cbf29",
+			"slug": "jamie-s-kitchen",
+			"title": "Jamie’s kitchen",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Jamie Oliver"
+			],
+			"publishers": [
+				"Hyperion"
+			],
+			"tags": [],
+			"year": "2002",
+			"isbn10": "1401300227",
+			"isbn13": "9781401300227",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 333,
+			"height": 11.42,
+			"thickness": 0.98,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "pink-2",
+			"shelf": "KS02",
+			"position": 4,
+			"face": "young-serif"
 		},
 		{
 			"id": "42555aa28d718126b095ca55804a70ef",
@@ -12757,7 +12996,7 @@
 			"tint": "red-2",
 			"shelf": "LR003",
 			"position": 4,
-			"face": "crimson-pro"
+			"face": "basteleur"
 		},
 		{
 			"id": "42855aa28d7181dfaf7ac3ba863cdc60",
@@ -12905,6 +13144,41 @@
 			"shelf": "LR001",
 			"position": 4,
 			"face": "eb-garamond"
+		},
+		{
+			"id": "43a55aa28d7181fabf5df94bb4404ae9",
+			"slug": "knife-skills-illustrated",
+			"title": "Knife Skills Illustrated",
+			"format": "book",
+			"subtitle": "A User’s Manual",
+			"authors": [
+				"Peter Hertzmann"
+			],
+			"publishers": [
+				"W.W. Norton"
+			],
+			"tags": [],
+			"year": "2007",
+			"isbn10": "0393061787",
+			"isbn13": "9780393061789",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 384,
+			"height": 10.24,
+			"thickness": 1.11,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "cornflower-3",
+			"shelf": "KS02",
+			"position": 2,
+			"face": "gentium"
 		},
 		{
 			"id": "42455aa28d7181dbb3a5e50ee9562f0a",
@@ -13312,7 +13586,7 @@
 			"sized": "guessed",
 			"tint": "yellow-2",
 			"shelf": "Tsundoku (bed)",
-			"position": 6,
+			"position": 5,
 			"face": "work-sans"
 		},
 		{
@@ -14308,6 +14582,41 @@
 			"face": "young-serif"
 		},
 		{
+			"id": "43a55aa28d7181ea87d6fafed2a354c0",
+			"slug": "the-naked-chef-takes-off",
+			"title": "The NAKED CHEF TAKES OFF",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"Jamie Oliver"
+			],
+			"publishers": [
+				"Hyperion"
+			],
+			"tags": [],
+			"year": "2001",
+			"isbn10": "0786867558",
+			"isbn13": "9780786867554",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "Home",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 285,
+			"height": 9.8,
+			"thickness": 1.1,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "green-1",
+			"shelf": "KS02",
+			"position": 1,
+			"face": "eb-garamond"
+		},
+		{
 			"id": "42555aa28d7181c1877ed5d535e76aaf",
 			"slug": "narrative-of-the-life-of-frederick-douglass-an-american-slav",
 			"title": "Narrative of the life of Frederick Douglass, an American slave",
@@ -14946,7 +15255,7 @@
 			"sized": "library-of-congress",
 			"tint": "cornflower-1",
 			"shelf": "KS01",
-			"position": 2,
+			"position": 1,
 			"face": "young-serif"
 		},
 		{
@@ -15007,7 +15316,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "Home",
 			"notes": null,
 			"bjornpaedia": "https://bjornpaedia.wjerk.shop/static/Notes%2520on%2520the%2520Synthesis%2520of%2520Form.html",
 			"pages": 216,
@@ -15018,8 +15327,8 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "cornflower-1",
-			"shelf": null,
-			"position": null,
+			"shelf": "Tsundoku (bed)",
+			"position": 9,
 			"face": "newsreader"
 		},
 		{
@@ -15247,6 +15556,41 @@
 			"face": "basteleur"
 		},
 		{
+			"id": "43955aa28d7181e5963acc8cc787854a",
+			"slug": "open-space-technology",
+			"title": "Open space technology",
+			"format": "book",
+			"subtitle": "a user’s guide",
+			"authors": [
+				"Owen, Harrison"
+			],
+			"publishers": [
+				"Berrett-Koehler Publishers"
+			],
+			"tags": [],
+			"year": "1997",
+			"isbn10": "1576750248",
+			"isbn13": "9781576750247",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 175,
+			"height": 9.45,
+			"thickness": 0.59,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "pink-2",
+			"shelf": "GT2S3",
+			"position": 7,
+			"face": "young-serif"
+		},
+		{
 			"id": "14a55aa28d718139b30dcf114435e3a7",
 			"slug": "operating-manual-for-spaceship-earth",
 			"title": "Operating Manual for Spaceship Earth",
@@ -15282,7 +15626,7 @@
 			"tint": "cornflower-1",
 			"shelf": null,
 			"position": null,
-			"face": "young-serif"
+			"face": "work-sans"
 		},
 		{
 			"id": "14a55aa28d71813c8a41c0942db11e2c",
@@ -16983,8 +17327,8 @@
 			"thick": "recorded",
 			"sized": "open-library",
 			"tint": "pink-2",
-			"shelf": "BR01",
-			"position": 8,
+			"shelf": "Tsundoku (bed)",
+			"position": 10,
 			"face": "newsreader"
 		},
 		{
@@ -17021,6 +17365,41 @@
 			"shelf": "GT2S4",
 			"position": 4,
 			"face": "fraunces"
+		},
+		{
+			"id": "43955aa28d7181abb6dbec0ebe4ef1e3",
+			"slug": "right-way-to-flourish",
+			"title": "Right Way to Flourish",
+			"format": "book",
+			"subtitle": null,
+			"authors": [
+				"John Ehrenfeld"
+			],
+			"publishers": [
+				"Taylor & Francis Group"
+			],
+			"tags": [],
+			"year": "2019",
+			"isbn10": "036724425X",
+			"isbn13": "9780367244255",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 166,
+			"height": 9.61,
+			"thickness": 0.57,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "pages",
+			"sized": "pages",
+			"tint": "cornflower-2",
+			"shelf": "GT3S2",
+			"position": 4,
+			"face": "newsreader"
 		},
 		{
 			"id": "42555aa28d7181e19628e45d30ad0a8c",
@@ -17601,7 +17980,7 @@
 			"sized": "library-of-congress",
 			"tint": "brown-2",
 			"shelf": "GT3S2",
-			"position": 3,
+			"position": 2,
 			"face": "crimson-pro"
 		},
 		{
@@ -18397,7 +18776,7 @@
 			"sized": "library-of-congress",
 			"tint": "blue-3",
 			"shelf": "GT3S2",
-			"position": 4,
+			"position": 3,
 			"face": "space-mono"
 		},
 		{
@@ -19517,8 +19896,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "orange-1",
-			"shelf": "GT3S3",
-			"position": 1,
+			"shelf": "GT3S2",
+			"position": 5,
 			"face": "libre-franklin"
 		},
 		{
@@ -19663,8 +20042,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "brown-3",
-			"shelf": "GT3S2",
-			"position": 1,
+			"shelf": "GT3S3",
+			"position": 8,
 			"face": "crimson-pro"
 		},
 		{
@@ -19692,7 +20071,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": "Design Briefs",
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 224,
@@ -19703,9 +20082,44 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "pink-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 9,
 			"face": "league-gothic"
+		},
+		{
+			"id": "43955aa28d7181b4a83de989ed3fa333",
+			"slug": "third-generation",
+			"title": "Third generation",
+			"format": "book",
+			"subtitle": "the changing meaning of architecture",
+			"authors": [
+				"Philip Drew"
+			],
+			"publishers": [
+				"Praeger Publishers"
+			],
+			"tags": [],
+			"year": "1972",
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 175,
+			"height": 10.24,
+			"thickness": 0.59,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "red-2",
+			"shelf": "GT3S3",
+			"position": 11,
+			"face": "gentium"
 		},
 		{
 			"id": "14a55aa28d7181819c56d57e5ead56ff",
@@ -19776,7 +20190,7 @@
 			"sized": "library-of-congress",
 			"tint": "pink-1",
 			"shelf": "Tsundoku (bed)",
-			"position": 8,
+			"position": 7,
 			"face": "newsreader"
 		},
 		{
@@ -19802,7 +20216,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 176,
@@ -19813,8 +20227,8 @@
 			"thick": "recorded",
 			"sized": "open-library",
 			"tint": "cornflower-2",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 10,
 			"face": "fraunces"
 		},
 		{
@@ -19991,7 +20405,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": "https://bjornpaedia.wjerk.shop/static/Tomorrow%2520Now.html",
 			"pages": 368,
@@ -20002,8 +20416,8 @@
 			"thick": "recorded",
 			"sized": "open-library",
 			"tint": "blue-2",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 12,
 			"face": "crimson-pro"
 		},
 		{
@@ -20174,7 +20588,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 289,
@@ -20185,8 +20599,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "cornflower-2",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 13,
 			"face": "young-serif"
 		},
 		{
@@ -20221,8 +20635,8 @@
 			"thick": "guessed",
 			"sized": "guessed",
 			"tint": "blue-2",
-			"shelf": "GT2S5",
-			"position": 5,
+			"shelf": "GT3S3",
+			"position": 14,
 			"face": "gentium"
 		},
 		{
@@ -20248,7 +20662,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": null,
@@ -20259,8 +20673,8 @@
 			"thick": "guessed",
 			"sized": "guessed",
 			"tint": "cornflower-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 15,
 			"face": "fraunces"
 		},
 		{
@@ -20308,6 +20722,42 @@
 			"face": "basteleur"
 		},
 		{
+			"id": "43955aa28d7181a8924be6f54d707e1a",
+			"slug": "type-in-motion",
+			"title": "Type in Motion",
+			"format": "book",
+			"subtitle": "Innovations in Digital Graphics",
+			"authors": [
+				"Matt Woolman",
+				"Jeffrey Bellantoni"
+			],
+			"publishers": [
+				"Rizzoli International Publications"
+			],
+			"tags": [],
+			"year": "2001",
+			"isbn10": "0847823873",
+			"isbn13": "9780847823871",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 176,
+			"height": 9.8,
+			"thickness": 0.39,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "recorded",
+			"sized": "open-library",
+			"tint": "brown-3",
+			"shelf": "GT3S3",
+			"position": 16,
+			"face": "plex-mono"
+		},
+		{
 			"id": "14a55aa28d71819f9b05d830b7d04553",
 			"slug": "type-in-motion-innovations-in-digital-graphics",
 			"title": "Type in Motion: Innovations in Digital Graphics",
@@ -20340,7 +20790,7 @@
 			"tall": "guessed",
 			"thick": "pages",
 			"sized": "pages",
-			"tint": "cornflower-3",
+			"tint": "brown-3",
 			"shelf": null,
 			"position": null,
 			"face": "plex-mono"
@@ -20369,7 +20819,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": "Design Briefs",
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 208,
@@ -20380,8 +20830,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "pink-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 7,
 			"face": "league-gothic"
 		},
 		{
@@ -20445,7 +20895,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": "Design Briefs",
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 159,
@@ -20456,8 +20906,8 @@
 			"thick": "recorded",
 			"sized": "open-library",
 			"tint": "pink-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 17,
 			"face": "league-gothic"
 		},
 		{
@@ -20638,7 +21088,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 272,
@@ -20649,8 +21099,8 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "orange-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 19,
 			"face": "eb-garamond"
 		},
 		{
@@ -20685,7 +21135,7 @@
 			"sized": "library-of-congress",
 			"tint": "gray-1",
 			"shelf": "GT3S3",
-			"position": 7,
+			"position": 6,
 			"face": "gentium"
 		},
 		{
@@ -20761,7 +21211,7 @@
 			"sized": "open-library",
 			"tint": "goldenrod-3",
 			"shelf": "GT3S3",
-			"position": 3,
+			"position": 2,
 			"face": "libre-franklin"
 		},
 		{
@@ -20796,7 +21246,7 @@
 			"sized": "library-of-congress",
 			"tint": "orange-3",
 			"shelf": "GT3S3",
-			"position": 2,
+			"position": 1,
 			"face": "bricolage"
 		},
 		{
@@ -20871,7 +21321,7 @@
 			"sized": "library-of-congress",
 			"tint": "cornflower-1",
 			"shelf": "GT3S3",
-			"position": 5,
+			"position": 4,
 			"face": "league-gothic"
 		},
 		{
@@ -20946,7 +21396,7 @@
 			"sized": "open-library",
 			"tint": "goldenrod-1",
 			"shelf": "GT3S3",
-			"position": 6,
+			"position": 5,
 			"face": "work-sans"
 		},
 		{
@@ -20972,7 +21422,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 164,
@@ -20983,9 +21433,47 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "red-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 20,
 			"face": "fraunces"
+		},
+		{
+			"id": "43955aa28d71814fb092e332df69b76e",
+			"slug": "victor-papanek",
+			"title": "Victor Papanek",
+			"format": "book",
+			"subtitle": "The Politics of Design",
+			"authors": [
+				"Victor Papanek",
+				"Alison Clarke",
+				"Amelie Klein",
+				"Mateo Kries"
+			],
+			"publishers": [
+				"Vitra Design Museum"
+			],
+			"tags": [],
+			"year": "2018",
+			"isbn10": "3945852269",
+			"isbn13": "9783945852262",
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": 392,
+			"height": 9.84,
+			"thickness": 1.13,
+			"measured": false,
+			"tall": "recorded",
+			"thick": "pages",
+			"sized": "library-of-congress",
+			"tint": "yellow-3",
+			"shelf": "GT3S3",
+			"position": 21,
+			"face": "eb-garamond"
 		},
 		{
 			"id": "42555aa28d7181959b6cfe9bac4530a9",
@@ -21044,7 +21532,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 364,
@@ -21055,8 +21543,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "green-2",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 22,
 			"face": "space-mono"
 		},
 		{
@@ -21118,7 +21606,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 151,
@@ -21129,8 +21617,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "purple-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 23,
 			"face": "young-serif"
 		},
 		{
@@ -21155,7 +21643,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": "Design Briefs",
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 95,
@@ -21166,8 +21654,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "pink-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 24,
 			"face": "league-gothic"
 		},
 		{
@@ -21231,7 +21719,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 96,
@@ -21242,8 +21730,8 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "cornflower-1",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 25,
 			"face": "bricolage"
 		},
 		{
@@ -21342,7 +21830,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 802,
@@ -21353,8 +21841,8 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "blue-3",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 26,
 			"face": "space-mono"
 		},
 		{
@@ -21393,6 +21881,39 @@
 			"shelf": null,
 			"position": null,
 			"face": "gentium"
+		},
+		{
+			"id": "43955aa28d7181a28470fe83684e7fc7",
+			"slug": "water-efficient-technologies-a-catalog-for-the-residential-l",
+			"title": "Water Efficient Technologies a Catalog for the Residential Light Community",
+			"format": "book",
+			"subtitle": null,
+			"authors": [],
+			"publishers": [
+				"Rocky Mountain Arms & Antiques"
+			],
+			"tags": [],
+			"year": "1992",
+			"isbn10": null,
+			"isbn13": null,
+			"bookshopIsbn": null,
+			"onBookshop": null,
+			"copies": null,
+			"series": null,
+			"where": "GD Office",
+			"notes": null,
+			"bjornpaedia": null,
+			"pages": null,
+			"height": 9.84,
+			"thickness": 0.6,
+			"measured": false,
+			"tall": "guessed",
+			"thick": "guessed",
+			"sized": "guessed",
+			"tint": "goldenrod-2",
+			"shelf": "GT3S3",
+			"position": 27,
+			"face": "newsreader"
 		},
 		{
 			"id": "14a55aa28d7181d4a2e0f28d29aa46dd",
@@ -21517,7 +22038,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": null,
+			"where": "GD Office",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 176,
@@ -21528,8 +22049,8 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "goldenrod-2",
-			"shelf": null,
-			"position": null,
+			"shelf": "GT3S3",
+			"position": 28,
 			"face": "space-mono"
 		},
 		{
@@ -21564,7 +22085,7 @@
 			"sized": "library-of-congress",
 			"tint": "blue-1",
 			"shelf": "GT3S3",
-			"position": 4,
+			"position": 3,
 			"face": "crimson-pro"
 		},
 		{
@@ -21599,7 +22120,7 @@
 			"sized": "pages",
 			"tint": "cornflower-3",
 			"shelf": "GT3S2",
-			"position": 2,
+			"position": 1,
 			"face": "gentium"
 		},
 		{
@@ -21669,7 +22190,7 @@
 			"sized": "library-of-congress",
 			"tint": "gray-3",
 			"shelf": "Tsundoku (bed)",
-			"position": 9,
+			"position": 8,
 			"face": "young-serif"
 		},
 		{
@@ -21781,7 +22302,7 @@
 			"sized": "pages",
 			"tint": "orange-2",
 			"shelf": "Tsundoku (bed)",
-			"position": 3,
+			"position": 2,
 			"face": "work-sans"
 		},
 		{
@@ -22248,7 +22769,7 @@
 			"sized": "guessed",
 			"tint": "cornflower-1",
 			"shelf": "Tsundoku (bed)",
-			"position": 4,
+			"position": 3,
 			"face": "work-sans"
 		},
 		{

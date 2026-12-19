@@ -6735,5 +6735,455 @@
 		"pages": 528,
 		"dimensions": null,
 		"lcc": null
+	},
+	"9781684129836": {
+		"key": "/books/OL32268924M",
+		"title": "How Winston Delivered Christmas",
+		"subtitle": null,
+		"authors": [
+			"Alex T. Smith"
+		],
+		"publishers": [
+			"Silver Dolphin Books"
+		],
+		"year": "2019",
+		"pages": 176,
+		"dimensions": null,
+		"lcc": null
+	},
+	"9781936493081": {
+		"key": "/books/OL25393355M",
+		"title": "The America's test kitchen do it yourself cookbook",
+		"subtitle": "can it, cure it, churn it, brew it : more than 100 of the test kitchen's favorite projects for the adventurous home cook",
+		"authors": [
+			"America's Test Kitchen Staff"
+		],
+		"publishers": [],
+		"year": "2012",
+		"pages": null,
+		"dimensions": null,
+		"lcc": "TX715 .A54884 2012"
+	},
+	"9781580083591": {
+		"key": "/books/OL25177043M",
+		"title": "Bitters",
+		"subtitle": "a spirited history of a classic cure-all, with cocktails, recipes, and formulas",
+		"authors": [
+			"Brad Thomas Parsons"
+		],
+		"publishers": [
+			"Ten Speed Press"
+		],
+		"year": "2011",
+		"pages": null,
+		"dimensions": null,
+		"lcc": "TX951 .P355 2011"
+	},
+	"9781401301941": {
+		"key": "/books/OL3345059M",
+		"title": "Jamie's dinners",
+		"subtitle": null,
+		"authors": [
+			"Jamie Oliver"
+		],
+		"publishers": [
+			"Hyperion"
+		],
+		"year": "2004",
+		"pages": 321,
+		"dimensions": null,
+		"lcc": "TX714 .O4485 2004"
+	},
+	"9781401300227": {
+		"key": "/books/OL23096660M",
+		"title": "Jamie's kitchen",
+		"subtitle": null,
+		"authors": [
+			"Jamie Oliver"
+		],
+		"publishers": [
+			"Hyperion"
+		],
+		"year": "2002",
+		"pages": 333,
+		"dimensions": null,
+		"lcc": "TX714 .O449 2002"
+	},
+	"9780714865492": {
+		"key": "/books/OL26179765M",
+		"title": "Cook it Raw",
+		"subtitle": null,
+		"authors": [
+			"Alessandro Porcelli"
+		],
+		"publishers": [
+			"Phaidon Press Ltd"
+		],
+		"year": "2013",
+		"pages": 207,
+		"dimensions": null,
+		"lcc": "TX392"
+	},
+	"9780393061789": {
+		"key": "/books/OL7452123M",
+		"title": "Knife Skills Illustrated",
+		"subtitle": "A User's Manual",
+		"authors": [
+			"Peter Hertzmann"
+		],
+		"publishers": [
+			"W. W. Norton"
+		],
+		"year": "2007",
+		"pages": 384,
+		"dimensions": null,
+		"lcc": "TX885.H47 2007"
+	},
+	"9783945852262": {
+		"key": "/books/OL27764837M",
+		"title": "Victor Papanek",
+		"subtitle": "The Politics of Design",
+		"authors": [
+			"Victor Papanek",
+			"Alison Clarke",
+			"Amelie Klein",
+			"Mateo Kries"
+		],
+		"publishers": [
+			"Vitra Design Museum"
+		],
+		"year": "2018",
+		"pages": 392,
+		"dimensions": null,
+		"lcc": "NK1448.Z9"
+	},
+	"9780367244255": {
+		"key": "/books/OL34657598M",
+		"title": "Right Way to Flourish",
+		"subtitle": null,
+		"authors": [
+			"John Ehrenfeld"
+		],
+		"publishers": [
+			"Taylor & Francis Group"
+		],
+		"year": "2019",
+		"pages": 166,
+		"dimensions": null,
+		"lcc": "HC79.E5E36466 2019"
+	},
+	"9781576750247": {
+		"key": "/books/OL671801M",
+		"title": "Open space technology",
+		"subtitle": "a user's guide",
+		"authors": [
+			"Owen, Harrison"
+		],
+		"publishers": [
+			"Berrett-Koehler Publishers"
+		],
+		"year": "1997",
+		"pages": 175,
+		"dimensions": null,
+		"lcc": "HD30.23 .O927 1997"
+	},
+	"9781843092292": {
+		"key": "/books/OL36695411M",
+		"title": "The best-ever vegetarian cookbook",
+		"subtitle": null,
+		"authors": [
+			"Nicola Graimes"
+		],
+		"publishers": [
+			"Hermes House"
+		],
+		"year": "2002",
+		"pages": 512,
+		"dimensions": null,
+		"lcc": null
+	},
+	"9781843092278": {
+		"key": "/books/OL8928680M",
+		"title": "The Italian Cooking Encyclopedia",
+		"subtitle": null,
+		"authors": [],
+		"publishers": [
+			"Anness Publishing Limited"
+		],
+		"year": "2001",
+		"pages": null,
+		"dimensions": null,
+		"lcc": null
+	},
+	"9780767908177": {
+		"key": "/books/OL49640351M",
+		"title": "A short history of nearly everything",
+		"subtitle": null,
+		"authors": [
+			"Bill Bryson"
+		],
+		"publishers": [
+			"Broadway Books"
+		],
+		"year": "2003",
+		"pages": 560,
+		"dimensions": null,
+		"lcc": "Q162 .B88 2003"
+	},
+	"9780061730320": {
+		"key": "/books/OL24083042M",
+		"title": "The Boy Who Harnessed the Wind",
+		"subtitle": "Creating Currents of Electricity and Hope",
+		"authors": [
+			"William Kamkwamba"
+		],
+		"publishers": [
+			"William Morrow"
+		],
+		"year": "2009",
+		"pages": 273,
+		"dimensions": null,
+		"lcc": "TJ140.K36 A3 2009"
+	},
+	"9781551114781": {
+		"key": "/books/OL28474988M",
+		"title": "Extraordinary in the Ordinary",
+		"subtitle": "The Aesthetics of Everyday Life",
+		"authors": [
+			"Thomas Leddy"
+		],
+		"publishers": [
+			"Broadview Press"
+		],
+		"year": "2012",
+		"pages": 288,
+		"dimensions": null,
+		"lcc": "BH39"
+	},
+	"9780465096985": {
+		"key": "/books/OL29583178M",
+		"title": "Children of Ash and Elm: A History of the Vikings",
+		"subtitle": null,
+		"authors": [
+			"Neil Price"
+		],
+		"publishers": [
+			"Basic Books"
+		],
+		"year": "2020",
+		"pages": null,
+		"dimensions": null,
+		"lcc": "DL65.P68 2020"
+	},
+	"9783037645215": {
+		"key": "/books/OL28328940M",
+		"title": "Design as an Attitude",
+		"subtitle": null,
+		"authors": [
+			"Alice Rawsthorn",
+			"Clément Dirié"
+		],
+		"publishers": [
+			"JRP | Ringier"
+		],
+		"year": "2018",
+		"pages": 192,
+		"dimensions": null,
+		"lcc": "NK1510"
+	},
+	"9780061703621": {
+		"key": "/books/OL35903704M",
+		"title": "Procrastination Equation",
+		"subtitle": "How to Stop Putting Things off and Start Getting Stuff Done",
+		"authors": [
+			"Piers Steel"
+		],
+		"publishers": [
+			"HarperCollins Publishers"
+		],
+		"year": "2012",
+		"pages": null,
+		"dimensions": null,
+		"lcc": null
+	},
+	"9781786636508": {
+		"key": "/books/OL28045868M",
+		"title": "Against Creativity",
+		"subtitle": null,
+		"authors": [
+			"Oli Mould"
+		],
+		"publishers": [
+			"Verso Books"
+		],
+		"year": "2020",
+		"pages": 240,
+		"dimensions": null,
+		"lcc": "B105.C74M68 2020"
+	},
+	"9781423607120": {
+		"key": "/books/OL26338794M",
+		"title": "Wilderness essays",
+		"subtitle": null,
+		"authors": [
+			"John Muir"
+		],
+		"publishers": [
+			"Gibbs Smith"
+		],
+		"year": "2011",
+		"pages": 263,
+		"dimensions": null,
+		"lcc": "QH104 .M85 2011"
+	},
+	"9781907974632": {
+		"key": "/books/OL28912620M",
+		"title": "Do Pause",
+		"subtitle": "You Are Not a to Do List",
+		"authors": [
+			"Robert Poynton"
+		],
+		"publishers": [
+			"Do Book Co."
+		],
+		"year": "2019",
+		"pages": 144,
+		"dimensions": null,
+		"lcc": ""
+	},
+	"9781571313560": {
+		"key": "/books/OL26434282M",
+		"title": "Braiding Sweetgrass",
+		"subtitle": "Indigenous Wisdom, Scientific Knowledge, and the Teachings of Plants",
+		"authors": [
+			"Robin Wall Kimmerer"
+		],
+		"publishers": [
+			"Milkweed Editions"
+		],
+		"year": "2013",
+		"pages": 408,
+		"dimensions": null,
+		"lcc": "E98.P5K56 2015"
+	},
+	"9780764569111": {
+		"key": "/books/OL3412218M",
+		"title": "The soul of a new cuisine",
+		"subtitle": "a discovery of the foods and flavors of Africa",
+		"authors": [
+			"Marcus Samuelsson"
+		],
+		"publishers": [
+			"John Wiley & Sons"
+		],
+		"year": "2006",
+		"pages": 344,
+		"dimensions": null,
+		"lcc": "TX725.A4 S26 2006"
+	},
+	"9780760392461": {
+		"key": "/books/OL57537984M",
+		"title": "Universal Principles of Storytelling for Designers",
+		"subtitle": "100 Key Concepts for Bringing Good Ideas to Life",
+		"authors": [
+			"Lyle H. Sandler"
+		],
+		"publishers": [
+			"Quarto Publishing Group USA"
+		],
+		"year": "2025",
+		"pages": 216,
+		"dimensions": null,
+		"lcc": "NK1510.S27 2025"
+	},
+	"9781874719182": {
+		"key": "/books/OL3649814M",
+		"title": "Upsizing",
+		"subtitle": "the road to zero emissions ; more jobs, more income and no pollution",
+		"authors": [
+			"Gunter A. Pauli"
+		],
+		"publishers": [
+			"Greenleaf"
+		],
+		"year": "1998",
+		"pages": 222,
+		"dimensions": null,
+		"lcc": "HD30.255 .P38 1998"
+	},
+	"9780812993523": {
+		"key": "/books/OL27235317M",
+		"title": "We do our part",
+		"subtitle": "toward a fairer and more equal America",
+		"authors": [
+			"Peters, Charles"
+		],
+		"publishers": [
+			"Random House"
+		],
+		"year": "2017",
+		"pages": 274,
+		"dimensions": null,
+		"lcc": "JC575 .P44 2017"
+	},
+	"9780143130444": {
+		"key": "/books/OL26497978M",
+		"title": "Drawdown",
+		"subtitle": "The Most Comprehensive Plan Ever Proposed to Reverse Global Warming",
+		"authors": [
+			"Paul Hawken",
+			"Christopher Solimene"
+		],
+		"publishers": [
+			"Penguin Books"
+		],
+		"year": "2017",
+		"pages": 240,
+		"dimensions": null,
+		"lcc": "TD171.75.D73 2017"
+	},
+	"9780135334805": {
+		"key": "/books/OL989210M",
+		"title": "Chemistry",
+		"subtitle": "the central science",
+		"authors": [
+			"Theodore L. Brown"
+		],
+		"publishers": [
+			"Prentice Hall"
+		],
+		"year": "1997",
+		"pages": 991,
+		"dimensions": null,
+		"lcc": "QD31.2 .B78 1997"
+	},
+	"9783836578189": {
+		"key": "/books/OL30906914M",
+		"title": "Lo-TEK Design by Radical Indigenism",
+		"subtitle": null,
+		"authors": [
+			"Julia Watson"
+		],
+		"publishers": [
+			"Taschen"
+		],
+		"year": "2020",
+		"pages": 419,
+		"dimensions": null,
+		"lcc": "NA208 .W38 2019"
+	},
+	"9798995641803": null,
+	"9780993351112": null,
+	"9780993351150": null,
+	"9780993351143": {
+		"key": "/books/OL42997098M",
+		"title": "Dirty Furniture 5/6",
+		"subtitle": "Telephone",
+		"authors": [],
+		"publishers": [],
+		"year": null,
+		"pages": null,
+		"dimensions": null,
+		"lcc": null
 	}
 }
