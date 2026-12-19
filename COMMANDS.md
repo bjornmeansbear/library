@@ -147,7 +147,7 @@ in Notion and set "Size from" to Measured.
 ### Where, from the shelf
 
 Every shelf is in a room, and every room means a Where (Office (BR319) is
-GD Office; Bedroom, Kitchen and Living Room are Home). /scan fills it in;
+GD Office; bedrooms, Kitchen and Living Room are Home). /scan fills it in;
 this catches books shelved by hand in Notion.
 
 1. `npm run where`
