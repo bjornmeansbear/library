@@ -1,40 +1,6 @@
 {
-	"generated": "2026-12-18",
+	"generated": "2026-12-20",
 	"shelves": [
-		{
-			"id": "14a55aa28d71817cb7ebc05d94efa1d3",
-			"name": "BR01",
-			"room": "Bedroom",
-			"books": [
-				"the-hobbit",
-				"a-wizard-of-earthsea",
-				"the-electric-kool-aid-acid-test",
-				"stranger-in-a-strange-land",
-				"slaughterhouse-five-or-the-children-s-crusade",
-				"the-sioux-chef-s-indigenous-kitchen",
-				"the-moosewood-cookbook"
-			]
-		},
-		{
-			"id": "14a55aa28d7181e2aaf1c30c7a403da2",
-			"name": "BR04",
-			"room": "Bedroom",
-			"books": [
-				"braiding-sweetgrass",
-				"do-pause",
-				"wilderness-essays",
-				"against-creativity",
-				"procrastination-equation",
-				"design-as-an-attitude",
-				"children-of-ash-and-elm-a-history-of-the-vikings",
-				"the-impossible-will-take-a-little-while",
-				"extraordinary-in-the-ordinary",
-				"the-uninhabitable-earth",
-				"the-rest-is-noise",
-				"the-boy-who-harnessed-the-wind",
-				"a-short-history-of-nearly-everything"
-			]
-		},
 		{
 			"id": "14a55aa28d718078974adc87fb068e0c",
 			"name": "GT1S1",
@@ -438,9 +404,43 @@
 			]
 		},
 		{
+			"id": "14a55aa28d71817cb7ebc05d94efa1d3",
+			"name": "MB01",
+			"room": "Bedroom 3",
+			"books": [
+				"the-hobbit",
+				"a-wizard-of-earthsea",
+				"the-electric-kool-aid-acid-test",
+				"stranger-in-a-strange-land",
+				"slaughterhouse-five-or-the-children-s-crusade",
+				"the-sioux-chef-s-indigenous-kitchen",
+				"the-moosewood-cookbook"
+			]
+		},
+		{
+			"id": "14a55aa28d7181e2aaf1c30c7a403da2",
+			"name": "MB04",
+			"room": "Bedroom 3",
+			"books": [
+				"braiding-sweetgrass",
+				"do-pause",
+				"wilderness-essays",
+				"against-creativity",
+				"procrastination-equation",
+				"design-as-an-attitude",
+				"children-of-ash-and-elm-a-history-of-the-vikings",
+				"the-impossible-will-take-a-little-while",
+				"extraordinary-in-the-ordinary",
+				"the-uninhabitable-earth",
+				"the-rest-is-noise",
+				"the-boy-who-harnessed-the-wind",
+				"a-short-history-of-nearly-everything"
+			]
+		},
+		{
 			"id": "15055aa28d718007a20fd4d6ee73e2ce",
 			"name": "Tsundoku (bed)",
-			"room": "Bedroom",
+			"room": "Bedroom 3",
 			"books": [
 				"the-courage-to-be-disliked",
 				"where-good-ideas-come-from",
@@ -451,7 +451,8 @@
 				"this-is-not-a-t-shirt",
 				"what-is-post-branding-set-margins",
 				"notes-on-the-synthesis-of-form",
-				"the-reverse-centaur-s-guide-to-life-after-ai"
+				"the-reverse-centaur-s-guide-to-life-after-ai",
+				"karl-gerstner"
 			]
 		}
 	],
@@ -1232,7 +1233,7 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "yellow-3",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 4,
 			"face": "work-sans"
 		},
@@ -3401,7 +3402,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "purple-3",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 12,
 			"face": "libre-franklin"
 		},
@@ -3436,7 +3437,7 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "red-3",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 1,
 			"face": "league-gothic"
 		},
@@ -4078,7 +4079,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "pink-2",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 7,
 			"face": "basteleur"
 		},
@@ -5417,7 +5418,7 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "orange-1",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 6,
 			"face": "libre-franklin"
 		},
@@ -7265,7 +7266,7 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "pink-2",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 2,
 			"face": "space-mono"
 		},
@@ -7849,7 +7850,7 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "brown-3",
-			"shelf": "BR01",
+			"shelf": "MB01",
 			"position": 3,
 			"face": "basteleur"
 		},
@@ -8656,7 +8657,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "pink-3",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 9,
 			"face": "work-sans"
 		},
@@ -11225,7 +11226,7 @@
 			"thick": "recorded",
 			"sized": "open-library",
 			"tint": "cornflower-2",
-			"shelf": "BR01",
+			"shelf": "MB01",
 			"position": 1,
 			"face": "bricolage"
 		},
@@ -12236,7 +12237,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "pink-3",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 8,
 			"face": "basteleur"
 		},
@@ -13095,7 +13096,7 @@
 			"onBookshop": null,
 			"copies": null,
 			"series": null,
-			"where": "GD Office",
+			"where": "Home",
 			"notes": null,
 			"bjornpaedia": null,
 			"pages": 120,
@@ -13106,8 +13107,8 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "red-2",
-			"shelf": null,
-			"position": null,
+			"shelf": "Tsundoku (bed)",
+			"position": 11,
 			"face": "crimson-pro"
 		},
 		{
@@ -14432,7 +14433,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "blue-1",
-			"shelf": "BR01",
+			"shelf": "MB01",
 			"position": 7,
 			"face": "libre-franklin"
 		},
@@ -16871,7 +16872,7 @@
 			"thick": "guessed",
 			"sized": "guessed",
 			"tint": "yellow-3",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 5,
 			"face": "work-sans"
 		},
@@ -17292,7 +17293,7 @@
 			"thick": "recorded",
 			"sized": "open-library",
 			"tint": "cornflower-3",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 11,
 			"face": "libre-franklin"
 		},
@@ -18090,7 +18091,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "blue-2",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 13,
 			"face": "newsreader"
 		},
@@ -18232,7 +18233,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "gray-3",
-			"shelf": "BR01",
+			"shelf": "MB01",
 			"position": 6,
 			"face": "bricolage"
 		},
@@ -18417,7 +18418,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "goldenrod-2",
-			"shelf": "BR01",
+			"shelf": "MB01",
 			"position": 5,
 			"face": "newsreader"
 		},
@@ -19140,7 +19141,7 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "cornflower-3",
-			"shelf": "BR01",
+			"shelf": "MB01",
 			"position": 4,
 			"face": "work-sans"
 		},
@@ -21058,7 +21059,7 @@
 			"thick": "pages",
 			"sized": "pages",
 			"tint": "red-2",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 10,
 			"face": "fraunces"
 		},
@@ -22518,7 +22519,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "brown-2",
-			"shelf": "BR04",
+			"shelf": "MB04",
 			"position": 3,
 			"face": "gentium"
 		},
@@ -22588,7 +22589,7 @@
 			"thick": "pages",
 			"sized": "library-of-congress",
 			"tint": "orange-2",
-			"shelf": "BR01",
+			"shelf": "MB01",
 			"position": 2,
 			"face": "newsreader"
 		},
